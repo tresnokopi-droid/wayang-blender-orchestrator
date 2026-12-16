@@ -1,0 +1,56 @@
+name: Render Wayang Blender Pipeline
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *" # Otomatis jalan setiap jam 08.00 WIB
+
+jobs:
+  build-and-render-wayang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg & Library Grafis Headless untuk Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg wget xz-utils libx11-6 libxi6 libxrender1 libxfixes3 libgl1 libglu1-mesa libsm6 libxkbcommon0
+
+      - name: Cache & Install Blender 4.2 LTS Linux Headless
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-4.2.3-linux-x64
+          key: blender-4.2.3-linux-x64
+
+      - name: Download Blender jika belum ada di cache
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -O /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C ~
+          rm /tmp/blender.tar.xz
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-genai gspread google-auth google-api-python-client edge-tts numpy
+
+      - name: Jalankan Orchestrator Wayang (RAG + Gemini + Blender + Drive)
+        env:
+          BLENDER_BIN: ${{ github.workspace }}/../../blender-4.2.3-linux-x64/blender
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          WAYANG_SHEET_TAB: "Wayang"
+        run: |
+          export BLENDER_BIN="$HOME/blender-4.2.3-linux-x64/blender"
+          python scripts/orchestrator.py
