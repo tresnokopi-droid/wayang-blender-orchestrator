@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "tradition": "Pedalangan Jawa (Gagrag Surakarta & Yogyakarta)",
+    "purpose": "Anti-hallucination RAG knowledge base for RemenJawa YouTube scripts"
+  },
+  "punakawan": {
+    "semar": {
+      "nama_lain": ["Ki Lurah Semar Badranaya", "Sang Hyang Ismaya"],
+      "watak": "Bijaksana, rendah hati, pengasuh trah Pandawa, penyabar namun murka bila keadilan diinjak (Tiwikrama).",
+      "filosofi_visual": "Perut buncit (menampung segala rahasia dan penderitaan), jari telunjuk menuding (penunjuk jalan kebenaran), kuncung putih (pikiran suci).",
+      "sanepa_utama": "Dudu sanak dudu kadang, yen mati melu kelangan — pemimpin sejati bukan penguasa, melainkan pamong."
+    },
+    "gareng": {
+      "nama_lain": ["Nala Gareng", "Pancalpamor"],
+      "watak": "Hati-hati, teliti, tidak serakah, selalu menghitung langkah sebelum bertindak.",
+      "filosofi_visual": "Mata juling (tidak mau melihat hal maksiat), tangan ceko/bengkok (tidak mau mengambil hak orang lain), kaki pincang (melangkah penuh kehati-hatian).",
+      "sanepa_utama": "Jangan tergesa mengejar dunia; langkah pelan yang selamat lebih mulia daripada cepat tapi tergelincir."
+    },
+    "petruk": {
+      "nama_lain": ["Kantong Bolong", "Dawala", "Welgeduwelbeh"],
+      "watak": "Jenaka, cerdas, kritis terhadap penguasa lalim, dermawan, lugas menyuarakan kebenaran rakyat kecil.",
+      "filosofi_visual": "Hidung panjang dan tubuh tinggi semampai (berpandangan jauh ke depan, tidak sempit pikiran).",
+      "sanepa_utama": "Kantong Bolong — ilmu dan rezeki sejati adalah yang mengalir bermanfaat bagi sesama, bukan ditimbun."
+    },
+    "bagong": {
+      "nama_lain": ["Bawor", "Astrajingga (versi Sunda)"],
+      "watak": "Jujur apa adanya, polos, berani bertanya hal mendasar tanpa basa-basi, setia kawan.",
+      "filosofi_visual": "Mata dan mulut lebar, tubuh gempal (lambang kejujuran batin yang tidak ditutup-tutupi kepalsuan).",
+      "sanepa_utama": "Kebenaran sering terdengar lucu dan sederhana saat diucapkan oleh hati yang tanpa pamrih."
+    }
+  },
+  "konsep_falsafah": {
+    "kiblat_papat_lima_pancer": {
+      "arti": "Empat saudara batin manusia (Mutmainah, Amarah, Supiyah, Aluamah) dengan Pancer (kesadaran sejati/ruh) sebagai pusat kendali.",
+      "kaitan_wayang": "Disimbolkan oleh empat Punakawan (Semar, Gareng, Petruk, Bagong) yang selalu mengawal sang satria (Pancer)."
+    },
+    "dewa_ruci": {
+      "tokoh": ["Werkudara (Bima)", "Dewa Ruci", "Begawan Durna"],
+      "inti_lakon": "Pencarian tirta prawitasari (air kehidupan) hingga dasar samudra Minangkalbu, yang ternyata ditemukan di dalam batin Bima sendiri.",
+      "sanepa_utama": "Jati diri dan ketenangan sejati tidak ditemukan di luar diri, melainkan saat manusia menundukkan egonya sendiri."
+    },
+    "sangkan_paraning_dumadi": {
+      "arti": "Kesadaran dari mana manusia berasal dan ke mana manusia akan kembali.",
+      "sanepa_utama": "Hidup di dunia hanyalah mampir ngombe (singgah sejenak untuk minum dan berbuat kebajikan)."
+    }
+  }
+}
