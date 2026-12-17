@@ -55,3 +55,12 @@ jobs:
         run: |
           export BLENDER_BIN="$HOME/blender-4.2.3-linux-x64/blender"
           python scripts/orchestrator.py
+              - name: Upload Video & Output sebagai Artifact (Backup)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayang-render-output
+          path: |
+            **/*.mp4
+            **/*.json
+          if-no-files-found: ignore
