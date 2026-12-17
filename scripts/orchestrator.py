@@ -244,7 +244,7 @@ def upload_to_drive(drive, folder_id: str, local_path: Path, mime_type: str, sub
             "mime_type": mime_type,
             "file_base64": base64.b64encode(local_path.read_bytes()).decode("utf-8"),
         }
-        resp = requests.post(webhook_url, json=payload, timeout=180)
+        resp = requests.post(webhook_url, json=payload, timeout=600)
         resp.raise_for_status()
         result = resp.json()
         if result.get("status") != "ok":
