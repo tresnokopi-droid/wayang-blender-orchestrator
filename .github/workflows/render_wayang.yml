@@ -22,7 +22,7 @@ jobs:
       - name: Install FFmpeg & Library Grafis Headless untuk Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg wget xz-utils libx11-6 libxi6 libxrender1 libxfixes3 libgl1 libglu1-mesa libsm6 libxkbcommon0
+          sudo apt-get install -y ffmpeg wget xz-utils libx11-6 libxi6 libxrender1 libxfixes3 libgl1 libglx-mesa0 libegl1 libgles2 libglu1-mesa libsm6 libice6 libxkbcommon0
 
       - name: Cache & Install Blender 4.2 LTS Linux Headless
         id: blender-cache
