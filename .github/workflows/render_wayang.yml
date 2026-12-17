@@ -50,6 +50,7 @@ jobs:
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GDRIVE_UPLOAD_WEBHOOK_URL: ${{ secrets.GDRIVE_UPLOAD_WEBHOOK_URL }}
           WAYANG_SHEET_TAB: "Pipeline"
         run: |
           export BLENDER_BIN="$HOME/blender-4.2.3-linux-x64/blender"
