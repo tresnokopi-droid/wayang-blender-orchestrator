@@ -227,6 +227,14 @@ def setup_camera_and_render(orient: str, fps: int, total_frames: int, output_mp4
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [
         e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items
     ] else "BLENDER_EEVEE"
+    
+    if hasattr(scene.eevee, "taa_render_samples"):
+        scene.eevee.taa_render_samples = 4
+    if hasattr(scene.eevee, "use_raytracing"):
+        scene.eevee.use_raytracing = False
+    if hasattr(scene.eevee, "use_shadows"):
+        scene.eevee.use_shadows = True
+
 
     if orient == "vertical":
         scene.render.resolution_x = 1080
@@ -235,7 +243,7 @@ def setup_camera_and_render(orient: str, fps: int, total_frames: int, output_mp4
         scene.render.resolution_x = 1920
         scene.render.resolution_y = 1080
 
-    scene.render.resolution_percentage = 100
+    scene.render.resolution_percentage = 50
     scene.render.fps = fps
     scene.frame_start = 1
     scene.frame_end = total_frames
@@ -276,7 +284,7 @@ def animate_scene(cam, blencong, actors, envelope: np.ndarray, fps: int):
 
 def main():
     args = parse_args()
-    fps = 24
+    fps = 12
     wav_path = Path(args.audio)
     assets_dir = Path(args.assets_dir)
     output_mp4 = Path(args.output)
