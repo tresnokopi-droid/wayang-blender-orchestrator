@@ -178,12 +178,12 @@ def main():
 
     records = ws.get_all_records()
     headers = ws.row_values(1)
-    status_col = headers.index("Status") + 1 if "Status" in headers else None
+    status_col = headers.index("Status_Gate") + 1 if "Status_Gate" in headers else None
 
     target_row_idx = None
     target_row = None
     for idx, row in enumerate(records, start=2):
-        st = str(row.get("Status", "")).strip().upper()
+        st = str(row.get("Status_Gate", "")).strip().upper()
         if st in {"", "IDEA", "READY_TO_RENDER", "DRAFT"}:
             target_row_idx = idx
             target_row = row
@@ -193,7 +193,7 @@ def main():
         print("Tidak ada baris antrean baru di Google Sheets.")
         return
 
-    ep_id = str(target_row.get("ID_Episode") or f"WYG-{target_row_idx:03d}").strip()
+    ep_id = str(target_row.get("ID_Konten") or f"WYG-{target_row_idx:03d}").strip()
     topic = str(target_row.get("Topik_Masalah") or "Filosofi Punakawan Semar dan Petruk").strip()
     print(f"Memproses Episode {ep_id}: {topic}")
 
