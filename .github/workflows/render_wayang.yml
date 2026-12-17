@@ -50,7 +50,7 @@ jobs:
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
-          WAYANG_SHEET_TAB: "Wayang"
+          WAYANG_SHEET_TAB: "Pipeline"
         run: |
           export BLENDER_BIN="$HOME/blender-4.2.3-linux-x64/blender"
           python scripts/orchestrator.py
