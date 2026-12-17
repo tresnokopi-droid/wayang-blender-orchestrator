@@ -12,8 +12,10 @@ Otak produksi jangka panjang RemenJawa:
 """
 
 import asyncio
+import base64
 import json
 import os
+import requests
 import shutil
 import subprocess
 import sys
@@ -232,7 +234,24 @@ def ensure_drive_folder(drive, parent_id: str, folder_name: str) -> str:
     return created["id"]
 
 
-def upload_to_drive(drive, folder_id: str, local_path: Path, mime_type: str):
+def upload_to_drive(drive, folder_id: str, local_path: Path, mime_type: str, subfolder_name: str = ""):
+    webhook_url = os.environ.get("GDRIVE_UPLOAD_WEBHOOK_URL", "").strip()
+    if webhook_url:
+        payload = {
+            "folder_id": os.environ.get("GOOGLE_DRIVE_FOLDER_ID", "").strip(),
+            "subfolder_name": subfolder_name,
+            "file_name": local_path.name,
+            "mime_type": mime_type,
+            "file_base64": base64.b64encode(local_path.read_bytes()).decode("utf-8"),
+        }
+        resp = requests.post(webhook_url, json=payload, timeout=180)
+        resp.raise_for_status()
+        result = resp.json()
+        if result.get("status") != "ok":
+            raise RuntimeError(f"Upload via Apps Script gagal: {result}")
+        print(f"Berhasil unggah via Apps Script: {local_path.name} -> {result.get('url')}")
+        return
+
     meta = {"name": local_path.name, "parents": [folder_id]}
     media = MediaFileUpload(str(local_path), mimetype=mime_type, resumable=True)
     drive.files().create(body=meta, media_body=media, fields="id").execute()
@@ -294,7 +313,7 @@ def main():
     # 3. Render Video Utama (Horizontal 16:9) & Short (Vertical 9:16) via Blender Headless
     blender_bin = os.environ.get("BLENDER_BIN", "blender")
     ep_drive_id = ensure_drive_folder(drive, drive_root_id, ep_id)
-    upload_to_drive(drive, ep_drive_id, script_json_path, "application/json")
+    upload_to_drive(drive, ep_drive_id, script_json_path, "application/json", subfolder_name=ep_id)
 
     for variant, orient in [("L", "horizontal"), ("S1", "vertical")]:
         node = script_data["long"] if variant == "L" else script_data["short"]
@@ -329,7 +348,7 @@ def main():
             str(out_mp4),
         ]
         subprocess.run(cmd, check=True)
-        upload_to_drive(drive, ep_drive_id, out_mp4, "video/mp4")
+        upload_to_drive(drive, ep_drive_id, out_mp4, "video/mp4", subfolder_name=ep_id)
 
     if status_col:
         ws.update_cell(target_row_idx, status_col, "VIDEO_READY")
