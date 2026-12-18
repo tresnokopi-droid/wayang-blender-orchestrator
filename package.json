@@ -1,0 +1,9 @@
+{
+  "name": "wayang-hyperframes",
+  "private": true,
+  "scripts": {
+    "preview": "npx hyperframes preview",
+    "render": "npx hyperframes render --output out/contoh-wayang.mp4",
+    "skills": "npx skills add heygen-com/hyperframes"
+  }
+}

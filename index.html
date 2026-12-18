@@ -1,0 +1,40 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<link rel="stylesheet" href="assets/wayang.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script></head><body>
+<div class="stage" data-composition-id="contoh-wayang" data-width="1080" data-height="1920" data-start="0" data-duration="15" data-track-index="0">
+ <img class="layer" data-start="0" data-duration="15" data-track-index="1" src="assets/landscape/kelir.webp">
+ <div class="blencong" id="blencong" data-start="0" data-duration="15" data-track-index="2"></div>
+ <img id="gunungan" data-start="0" data-duration="15" data-track-index="3" src="assets/properti/gunungan.png">
+ <img class="tokoh" id="arjuna" data-start="2" data-duration="13" data-track-index="4" src="assets/tokoh/arjuna.png">
+ <img class="tokoh" id="bima" data-start="2.4" data-duration="12.6" data-track-index="5" src="assets/tokoh/bima.png">
+ <div id="particles" data-start="0" data-duration="15" data-track-index="6"></div>
+ <div class="vignette" data-start="0" data-duration="15" data-track-index="7"></div>
+ <div class="captionbar" data-start="0" data-duration="15" data-track-index="8">
+  <h1 id="title">ARJUNA vs BIMA</h1><p class="caption" id="caption">Gunungan membuka <b>kelir</b></p>
+ </div>
+</div>
+<script>
+// partikel deterministik: posisi dari index, bukan Math.random
+const box=document.getElementById('particles');
+for(let i=0;i<60;i++){const p=document.createElement('div');p.className='particle';
+ p.style.left=((i*137)%1080)+'px';p.style.top=((i*251)%1500)+'px';p.style.opacity=.25+(i%5)*.12;box.appendChild(p);}
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.from('#gunungan',{scale:.75,opacity:0,duration:1.4,ease:'power3.out'},0)
+  .to('#gunungan',{scale:.82,opacity:.32,y:-90,duration:1.2,ease:'power2.inOut'},1.8)
+  .from('#arjuna',{x:-520,duration:1.1,ease:'power3.out'},2)
+  .from('#bima',{x:520,duration:1.1,ease:'power3.out'},2.4)
+  .from('#title',{y:40,opacity:0,duration:.8},3)
+  .to('.particle',{y:-260,duration:12,ease:'none',stagger:{each:.04,from:'random'}},0)
+  .to('#blencong',{opacity:.55,duration:1.8,yoyo:true,repeat:7,ease:'sine.inOut'},0)
+  .to('#arjuna',{rotation:1.2,transformOrigin:'50% 100%',duration:2.2,yoyo:true,repeat:5,ease:'sine.inOut'},3.2)
+  .to('#bima',{rotation:-1.2,transformOrigin:'50% 100%',duration:2.2,yoyo:true,repeat:5,ease:'sine.inOut'},3.2)
+  .call(()=>{document.getElementById('caption').innerHTML='Dua satria, satu <b>pitutur</b>';},null,7)
+  .to('#arjuna',{x:55,duration:.35,yoyo:true,repeat:1},10)
+  .to('#bima',{x:-55,duration:.35,yoyo:true,repeat:1},10)
+  .to('#gunungan',{scale:1.05,opacity:1,y:0,duration:1.4,ease:'power3.inOut'},13.2)
+  .to({}, {duration:.2},14.8);
+window.__timelines['contoh-wayang']=tl;
+// preview di browser biasa: putar sekali. Saat render, HyperFrames men-seek timeline paused ini.
+if(!window.__hyperframes) tl.play(0);
+</script></body></html>

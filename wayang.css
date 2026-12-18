@@ -1,0 +1,11 @@
+*{margin:0;box-sizing:border-box}body{background:#120a04;font-family:Georgia,serif}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#f3d9a4}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.blencong{position:absolute;inset:0;background:radial-gradient(circle at 50% 32%,rgba(247,215,116,.55),transparent 55%);mix-blend-mode:screen}
+.tokoh{position:absolute;bottom:300px;height:980px;filter:drop-shadow(28px 20px 18px rgba(18,10,4,.45))}
+#arjuna{left:40px}#bima{right:40px;transform:scaleX(-1)}
+#gunungan{position:absolute;left:50%;top:180px;height:1150px;transform:translateX(-50%);filter:drop-shadow(0 24px 30px rgba(18,10,4,.4))}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(20,8,0,.55))}
+.captionbar{position:absolute;left:0;right:0;bottom:0;height:300px;background:#140800;color:#fff3c4;text-align:center;padding:54px 70px}
+h1{color:#f7d774;font-size:76px;letter-spacing:4px}.caption{font-size:42px;margin-top:24px}.caption b{color:#f7d774}
+.particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#f7d774}
