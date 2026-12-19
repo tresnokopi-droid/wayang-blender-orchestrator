@@ -1,0 +1,25 @@
+{
+  "episode": 1,
+  "judul": "Ikan Naik Gunung",
+  "pathet_musim": "nem",
+  "fakta_inti": "Fosil ikan di bukit karena dasar laut terangkat",
+  "mitos_awal": "Ikan bisa terbang naik gunung",
+  "kritik_sosial": "Membangun di tanah bekas laut lalu kaget air kembali",
+  "parikan": "Tuku sate ning pinggir segara, iwak adoh kok ning gunung kana",
+  "petak_peta": 1,
+  "shots": [
+    {
+      "shot": 1,
+      "durasi_detik": 4,
+      "pathet": "nem",
+      "lokasi": "warung",
+      "tokoh": [
+        "bagong"
+      ],
+      "pose": "kaget",
+      "gerak": "masuk_dari_bawah",
+      "dialog": "Ikan naik gunung! Bisa terbang iki!",
+      "musik": "motif_bagong"
+    }
+  ]
+}
