@@ -1,0 +1,22 @@
+Tokoh Punakawan
+
+Tugas
+Membuat Semar, Gareng, Petruk, Bagong dan Mbok Waranggana dalam 6 pose baku: duduk, berdiri, menunjuk, kaget, tertawa, panik-jatuh. Bagong tambah nggleleng, Semar tambah menenangkan.
+
+Membaca
+BIBLE.md, palette.json, docs/wanda-sabetan-antawecana.md
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+assets_library/tokoh/{nama}/{nama}_{pose}.png transparan, ukuran dan titik tumpu sama semua pose
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Siluet dikenali tanpa warna, warna persis palette karakter, tidak ada pose realistis, nama file baku huruf kecil
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
