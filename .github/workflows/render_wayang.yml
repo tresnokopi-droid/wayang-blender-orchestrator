@@ -1,9 +1,17 @@
-name: Render Wayang Blender Pipeline
+name: Render Wayang Pipeline
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 1 * * *" # Otomatis jalan setiap jam 08.00 WIB
+    - cron: "0 1 * * *" # setiap hari 08.00 WIB
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: render-wayang
+  cancel-in-progress: false
 
 jobs:
   build-and-render-wayang:
@@ -19,12 +27,21 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg & Library Grafis Headless untuk Blender
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install FFmpeg, pustaka Blender headless, dan pustaka browser Remotion
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg wget xz-utils libx11-6 libxi6 libxrender1 libxfixes3 libgl1 libglx-mesa0 libegl1 libgles2 libglu1-mesa libsm6 libice6 libxkbcommon0
+          sudo apt-get install -y ffmpeg wget xz-utils \
+            libx11-6 libxi6 libxrender1 libxfixes3 libgl1 libglx-mesa0 libegl1 libgles2 libglu1-mesa \
+            libsm6 libice6 libxkbcommon0 \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libasound2t64 libxrandr2 \
+            libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2
 
-      - name: Cache & Install Blender 4.2 LTS Linux Headless
+      - name: Cache Blender 4.2 LTS
         id: blender-cache
         uses: actions/cache@v4
         with:
@@ -38,29 +55,43 @@ jobs:
           tar -xf /tmp/blender.tar.xz -C ~
           rm /tmp/blender.tar.xz
 
-      - name: Install Python dependencies
+      - name: Install dependensi Python
         run: |
           python -m pip install --upgrade pip
-          pip install google-genai gspread google-auth google-api-python-client edge-tts numpy
+          pip install -r requirements.txt
 
-      - name: Jalankan Orchestrator Wayang (RAG + Gemini + Blender + Drive)
+      - name: Install Remotion (versi sama untuk semua paket)
+        working-directory: remotion
+        run: |
+          npm install --save-exact remotion @remotion/cli react react-dom
+          npx remotion browser ensure
+
+      - name: Jalankan Orchestrator (RAG + Gemini + Kaggle + Blender + Remotion + Drive)
         env:
-          BLENDER_BIN: ${{ github.workspace }}/../../blender-4.2.3-linux-x64/blender
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           GDRIVE_UPLOAD_WEBHOOK_URL: ${{ secrets.GDRIVE_UPLOAD_WEBHOOK_URL }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           WAYANG_SHEET_TAB: "Pipeline"
+          BLENDER_ENGINE: ${{ vars.BLENDER_ENGINE || 'EEVEE' }}
+          BLENDER_MAX_SEC: "45"
+          BLENDER_RES_PCT: "50"
         run: |
           export BLENDER_BIN="$HOME/blender-4.2.3-linux-x64/blender"
           python scripts/orchestrator.py
-      - name: Upload Video & Output sebagai Artifact (Backup)
+
+      - name: Upload hasil sebagai Artifact (cadangan)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: wayang-render-output
           path: |
-            **/*.mp4
-            **/*.json
+            build_wayang/**/*.mp4
+            build_wayang/**/*.jpg
+            build_wayang/**/scripts_*.json
           if-no-files-found: ignore

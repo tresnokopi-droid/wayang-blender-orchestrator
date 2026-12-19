@@ -12,6 +12,7 @@ Engine render Blender Headless (EEVEE) untuk animasi wayang 2.5D/3D:
 import argparse
 import json
 import math
+import os
 import sys
 import wave
 from pathlib import Path
@@ -224,17 +225,23 @@ def setup_camera_and_render(orient: str, fps: int, total_frames: int, output_mp4
     bpy.context.scene.camera = cam
 
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [
-        e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items
-    ] else "BLENDER_EEVEE"
-    
-    if hasattr(scene.eevee, "taa_render_samples"):
-        scene.eevee.taa_render_samples = 4
-    if hasattr(scene.eevee, "use_raytracing"):
-        scene.eevee.use_raytracing = False
-    if hasattr(scene.eevee, "use_shadows"):
-        scene.eevee.use_shadows = True
-
+    engine_choice = os.environ.get("BLENDER_ENGINE", "EEVEE").upper()
+    enum_ids = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+    if engine_choice == "WORKBENCH":
+        scene.render.engine = "BLENDER_WORKBENCH"
+    elif engine_choice == "CYCLES":
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = int(os.environ.get("BLENDER_CYCLES_SAMPLES", "16"))
+        scene.cycles.use_denoising = False
+    else:
+        scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in enum_ids else "BLENDER_EEVEE"
+        if hasattr(scene.eevee, "taa_render_samples"):
+            scene.eevee.taa_render_samples = 4
+        if hasattr(scene.eevee, "use_raytracing"):
+            scene.eevee.use_raytracing = False
+        if hasattr(scene.eevee, "use_shadows"):
+            scene.eevee.use_shadows = True
 
     if orient == "vertical":
         scene.render.resolution_x = 1080
@@ -243,7 +250,7 @@ def setup_camera_and_render(orient: str, fps: int, total_frames: int, output_mp4
         scene.render.resolution_x = 1920
         scene.render.resolution_y = 1080
 
-    scene.render.resolution_percentage = 50
+    scene.render.resolution_percentage = int(os.environ.get("BLENDER_RES_PCT", "50"))
     scene.render.fps = fps
     scene.frame_start = 1
     scene.frame_end = total_frames
@@ -291,6 +298,8 @@ def main():
 
     clear_scene()
     envelope = extract_audio_envelope(wav_path, fps=fps)
+    max_sec = float(os.environ.get("BLENDER_MAX_SEC", "45"))
+    envelope = envelope[: int(max_sec * fps)]
     total_frames = max(24, len(envelope))
 
     blencong = create_kelir_stage()
@@ -315,6 +324,7 @@ def main():
             "-c:a", "aac",
             "-b:a", "192k",
             "-shortest",
+            "-t", str(total_frames / fps),
             str(output_mp4),
         ],
         check=True,
