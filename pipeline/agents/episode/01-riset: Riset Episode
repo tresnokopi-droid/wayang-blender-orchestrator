@@ -1,0 +1,22 @@
+Riset Episode
+
+Tugas
+Mencari satu fakta inti, satu mitos awal yang salah, dan satu kritik sosial yang aman tanpa menyebut orang nyata.
+
+Membaca
+docs/musim-01-outline.md, BIBLE.md
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+episodes/{episode}/riset.md berisi fakta, sumber, mitos, kritik, parikan awal
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Fakta bisa dicek dari sumber tertulis, kritik menyerang keadaan bukan orang, satu fakta saja
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
