@@ -1,0 +1,22 @@
+Dunia Warung
+
+Tugas
+Membuat interior dan eksterior warung Semar: kelir, meja, lampu, rak, papan menu, gunungan pembuka dan penutup.
+
+Membaca
+BIBLE.md, palette.json
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+assets_library/warung/ berisi layer belakang, tengah, depan terpisah
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Layer bisa digeser parallax, warna kelir_warung dan tanah_kayu, area tengah kosong untuk tokoh
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
