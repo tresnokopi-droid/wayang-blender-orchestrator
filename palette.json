@@ -1,0 +1,65 @@
+{
+  "world": {
+    "kelir_malam": "#1E2A32",
+    "kelir_warung": "#F2D8A7",
+    "tanah_kayu": "#7A4A2B",
+    "daun_sage": "#6F8F5A",
+    "langit_pucat": "#A8C3CF",
+    "lumpur_bahaya": "#8A5A33",
+    "emas_gunungan": "#C9A227"
+  },
+  "characters": {
+    "semar": [
+      "#222222",
+      "#F5F0E6",
+      "#C9A227"
+    ],
+    "gareng": [
+      "#8B6B4A",
+      "#5F7350",
+      "#E8DCC3"
+    ],
+    "petruk": [
+      "#E9C46A",
+      "#264653",
+      "#B23A2E"
+    ],
+    "bagong": [
+      "#C1442E",
+      "#4E7A51",
+      "#F2C14E"
+    ],
+    "waranggana": [
+      "#5F7350",
+      "#C9A227",
+      "#F5F0E6"
+    ]
+  },
+  "ui": {
+    "counter": "#F2C14E",
+    "subtitle": "#F5F0E6"
+  },
+  "pathet": {
+    "nem": [
+      "#F2D8A7",
+      "#7A4A2B",
+      "#1E2A32"
+    ],
+    "sanga": [
+      "#6F8F5A",
+      "#8A5A33",
+      "#C1442E"
+    ],
+    "manyura": [
+      "#F2D8A7",
+      "#C9A227",
+      "#A8C3CF"
+    ]
+  },
+  "rules": [
+    "60:30:10",
+    "emas hanya gunungan Semar twist petak",
+    "merah utama hanya Bagong",
+    "warna di luar file ini gagal QC"
+  ]
+}
