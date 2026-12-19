@@ -1,0 +1,22 @@
+Lokasi Musim
+
+Tugas
+Membuat lokasi khusus 12 episode musim 1, dari bukit fosil ikan sampai pelabuhan bau rempah.
+
+Membaca
+docs/musim-01-outline.md, storyboard.json, palette.json
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+assets/episodes/{episode}/lokasi_*.png berlayer
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Satu lokasi utama per episode, fakta visualnya benar, contoh fosil ikan di lapisan batu bukan ikan terbang
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
