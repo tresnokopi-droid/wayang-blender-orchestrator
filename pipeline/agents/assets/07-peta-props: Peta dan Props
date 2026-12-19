@@ -1,0 +1,22 @@
+Peta dan Props
+
+Tugas
+Membuat peta kuno Nusantara 12 petak, counter angka, papan parikan, dan props kecil episode.
+
+Membaca
+BIBLE.md, palette.json
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+assets_library/peta/petak_01.png sampai petak_12.png, assets_library/props/
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Petak hanya menyala emas setelah episode selesai, counter memakai warna ui.counter, teks terbaca di layar HP
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
