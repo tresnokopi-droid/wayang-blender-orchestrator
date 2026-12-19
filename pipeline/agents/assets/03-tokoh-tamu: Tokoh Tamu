@@ -1,0 +1,22 @@
+Tokoh Tamu
+
+Tugas
+Membuat tamu carangan tiap episode: manusia, hewan, atau makhluk mitos, tetap dalam gaya wayang berlayer.
+
+Membaca
+storyboard.json episode, palette.json, docs/style-lock.md
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+assets/episodes/{episode}/tamu_{nama}_{pose}.png transparan
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Tidak meniru wajah orang nyata, tidak memakai merah utama Bagong dan emas Semar, siluet beda dari Punakawan
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
