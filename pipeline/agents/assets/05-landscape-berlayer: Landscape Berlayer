@@ -1,0 +1,22 @@
+Landscape Berlayer
+
+Tugas
+Membuat scenery perjalanan: gunung, laut, hutan, sungai, desa, langit, dalam layer jauh-tengah-dekat.
+
+Membaca
+palette.json, docs/musim-01-outline.md
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+assets_library/landscape/{nama}_layer1.png sampai layer3.png
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Minimal 3 layer, pathet warna sesuai nem/sanga/manyura, tidak ada detail foto realistis
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
