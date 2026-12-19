@@ -1,0 +1,22 @@
+Storyboard Episode
+
+Tugas
+Mengubah naskah jadi shot list JSON yang bisa dirender mesin: durasi, pathet, lokasi, tokoh, pose, gerak, dialog, musik.
+
+Membaca
+naskah.md, pipeline/schemas/storyboard.schema.json, daftar aset library
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+episodes/{episode}/storyboard.json
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Lolos validate-storyboard.py, total durasi 100-120 detik, pose hanya dari pose baku, aset yang disebut benar-benar ada
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
