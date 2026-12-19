@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "required": [
+    "episode",
+    "judul",
+    "pathet_musim",
+    "fakta_inti",
+    "shots"
+  ],
+  "properties": {
+    "episode": {
+      "type": "integer"
+    },
+    "judul": {
+      "type": "string"
+    },
+    "pathet_musim": {
+      "enum": [
+        "nem",
+        "sanga",
+        "manyura"
+      ]
+    },
+    "fakta_inti": {
+      "type": "string"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot",
+          "durasi_detik",
+          "pathet",
+          "lokasi",
+          "tokoh",
+          "pose",
+          "gerak",
+          "dialog",
+          "musik"
+        ]
+      }
+    }
+  }
+}
