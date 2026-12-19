@@ -1,0 +1,6 @@
+node_modules/
+build_wayang/
+remotion/out/
+remotion/public/ep/
+__pycache__/
+*.pyc

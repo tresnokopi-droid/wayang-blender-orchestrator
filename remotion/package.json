@@ -1,0 +1,6 @@
+{
+  "name": "remenjawa-remotion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Komposisi Remotion untuk perakitan episode RemenJawa. Dependensi dipasang oleh workflow dengan --save-exact."
+}

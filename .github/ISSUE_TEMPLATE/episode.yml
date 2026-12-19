@@ -1,0 +1,26 @@
+name: Episode baru
+description: Antrekan satu episode wayang ke pipeline render
+title: "[Episode] "
+labels: ["episode"]
+body:
+  - type: input
+    id: topik
+    attributes:
+      label: Topik Masalah
+      description: 'Lakon atau tema, contoh: Filosofi Semar sebagai pamong'
+    validations:
+      required: true
+  - type: input
+    id: tokoh
+    attributes:
+      label: Tokoh Utama
+      description: Mis. Semar
+    validations:
+      required: false
+  - type: textarea
+    id: catatan
+    attributes:
+      label: Catatan
+      description: Opsional. Arahan tambahan untuk naskah.
+    validations:
+      required: false
