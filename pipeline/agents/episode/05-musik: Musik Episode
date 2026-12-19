@@ -1,0 +1,22 @@
+Musik Episode
+
+Tugas
+Menyusun musik per pathet: nem tenang, sanga tegang, manyura lega, plus motif tokoh dan tembang penutup.
+
+Membaca
+storyboard.json, assets_library/audio/
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+episodes/{episode}/musik.wav dan cue sheet per shot
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Musik tidak menutup dialog, gara-gara paling ramai, tembang hanya di penutup
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
