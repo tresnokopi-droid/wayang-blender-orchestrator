@@ -1,0 +1,22 @@
+Audio Library
+
+Tugas
+Menyiapkan library suara: motif tiap tokoh, suluk pendek, tembang penutup, gara-gara, efek warung, dan stinger twist Semar.
+
+Membaca
+BIBLE.md, docs/wanda-sabetan-antawecana.md
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+assets_library/audio/{kategori}_{nama}.wav dan daftar lisensi/sumbernya
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Tes tanpa gambar tahu tokoh dari motifnya, tidak memakai rekaman dalang nyata tanpa izin, volume rata antar file
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
