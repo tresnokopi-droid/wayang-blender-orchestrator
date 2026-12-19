@@ -1,0 +1,22 @@
+Render Episode
+
+Tugas
+Merender episode dari storyboard: Remotion/HyperFrames untuk komposisi cepat, Blender hanya untuk aset berat yang sudah jadi.
+
+Membaca
+storyboard.json, aset-manifest.json, voice, musik, index.html template
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+episodes/{episode}/render.mp4 vertikal dan versi YouTube bila lakon penuh
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Subtitle terbaca, timing data-start/data-duration cocok storyboard, tidak ada layer kosong atau tokoh melayang
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
