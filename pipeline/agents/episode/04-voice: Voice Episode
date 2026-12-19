@@ -1,0 +1,22 @@
+Voice Episode
+
+Tugas
+Membuat suara dialog per tokoh sesuai antawecana: Semar rendah pelan, Gareng sengau ragu, Petruk cepat jelas, Bagong cempreng meledak.
+
+Membaca
+storyboard.json, BIBLE.md, assets_library/audio/
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+episodes/{episode}/voice/{shot}_{tokoh}.wav
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Tes buta 2 detik tahu siapa bicara, tidak meniru suara dalang nyata, dialog persis storyboard
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
