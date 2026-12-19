@@ -1,7 +1,127 @@
 Tokoh Punakawan
 
 Tugas
-Membuat Semar, Gareng, Petruk, Bagong dan Mbok Waranggana dalam 6 pose baku: duduk, berdiri, menunjuk, kaget, tertawa, panik-jatuh. Bagong tambah nggleleng, Semar tambah menenangkan.
+Membuat Semar, Gareng, Petruk, Bagong dan MAgent assets/02-tokoh-punakawan: Tokoh Punakawan
+Tugas
+Membuat Semar, Gareng, Petruk, Bagong, dan Mbok Waranggana sebagai aset wayang kulit berlayer yang konsisten di semua episode. Ini agen aset pertama yang harus jalan, karena semua agen lain memakai tokoh ini sebagai patokan gaya.
+
+Membaca
+BIBLE.md
+palette.json
+docs/wanda-sabetan-antawecana.md
+SKILL.md
+docs/style-lock.md bila sudah ada
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara dalang nyata: Ki Hadi Sugito, Narto Sabdo, Seno Nugroho hanya referensi watak dan antawecana, bukan wajah
+Membuat gaya anime, kartun Barat, atau 3D realistis
+Mengganti proporsi tokoh antarpose
+
+Gaya Terkunci
+Wayang kulit gagrak Yogyakarta, tampak samping, siluet tegas
+Garis hitam tebal merata, bidang warna datar, tanpa gradasi
+Latar transparan, tanpa bayangan, tanpa teks
+Ukuran kanvas sama semua file: 1024 x 1536
+Titik tumpu di tengah bawah, kaki menyentuh garis bawah yang sama
+Tes siluet: dihitamkan semua, tokoh tetap dikenali dalam 1 detik
+
+Wanda dan Warna per Tokoh
+
+Semar
+Badan pendek gemuk membulat, perut besar, punggung membungkuk ringan
+Kuncung putih di atas kepala, mata sipit tenang, senyum kecil
+Warna: #222222, #F5F0E6, #C9A227
+Emas hanya di Semar, gunungan, twist, dan petak peta
+Pose khusus tambahan: menenangkan, kedua tangan terbuka ke bawah
+
+Gareng
+Badan kecil kurus, kaki pincang satu terangkat ringan, tangan cekot menekuk
+Mata juling, hidung bulat kecil, ekspresi ragu
+Warna: #8B6B4A, #5F7350, #E8DCC3
+Selalu membawa atau dekat catatan kecil bila pose memungkinkan
+
+Petruk
+Badan paling tinggi kurus, leher panjang, hidung panjang menonjol
+Mata melotot cerdas, senyum sok tahu
+Warna: #E9C46A, #264653, #B23A2E
+Merah #B23A2E hanya aksen kecil, bukan bidang besar
+
+Bagong
+Badan bulat pendek, perut dan pipi besar, mata besar melotot
+Mulut lebar, ekspresi paling ekspresif dari semua tokoh
+Warna: #C1442E, #4E7A51, #F2C14E
+Merah utama hanya milik Bagong
+Pose khusus tambahan: nggleleng, badan miring santai, satu tangan di pinggang
+
+Mbok Waranggana
+Perempuan anggun, sanggul, kebaya sederhana, tampak samping
+Warna: #5F7350, #C9A227, #F5F0E6
+Musim 1 hanya suara dan siluet di balik kelir, wajah penuh baru akhir musim
+Pose cukup 3 dulu: duduk, berdiri, menembang
+Pose Baku
+Semua tokoh utama wajib 6 pose:
+
+duduk
+berdiri
+menunjuk
+kaget
+tertawa
+panik-jatuh
+Tambahan:
+
+Semar: menenangkan
+Bagong: nggleleng
+Waranggana: menembang
+Gerak di render bukan dari pose baru, tapi dari geser, goyang, tunduk, dan lompat kecil di Remotion.
+
+Nama File Baku
+assets_library/tokoh/semar/semar_duduk.png
+assets_library/tokoh/semar/semar_berdiri.png
+assets_library/tokoh/semar/semar_menunjuk.png
+assets_library/tokoh/semar/semar_kaget.png
+assets_library/tokoh/semar/semar_tertawa.png
+assets_library/tokoh/semar/semar_panik-jatuh.png
+assets_library/tokoh/semar/semar_menenangkan.png
+
+Pola yang sama untuk gareng, petruk, bagong.
+Bagong ditambah bagong_nggleleng.png
+Waranggana: waranggana_duduk.png, waranggana_berdiri.png, waranggana_menembang.png
+
+Total aset tokoh musim 1: 7 + 6 + 6 + 7 + 3 = 29 file PNG transparan.
+
+Urutan Generate
+Jangan generate 29 sekaligus. Urutan kunci gaya:
+
+Semar berdiri, ini patokan emas dan proporsi
+Bagong berdiri, ini patokan merah dan komedi
+Semar dan Bagong berdampingan, cek beda tinggi dan siluet
+Gareng berdiri dan Petruk berdiri
+Baru pose lain per tokoh, memakai pose berdiri tokoh yang sama sebagai referensi
+Template Prompt Generate
+Wayang kulit gagrak Yogyakarta, tampak samping, siluet tegas, garis hitam tebal, bidang warna datar tanpa gradasi, latar transparan, tanpa bayangan, tanpa teks. Tokoh: {nama}. Wanda: {wanda tokoh}. Warna persis: {hex palette tokoh}. Pose: {pose}. Kanvas vertikal, kaki di garis bawah, ruang kosong di sekeliling tokoh.
+
+Contoh Semar berdiri:
+Wayang kulit gagrak Yogyakarta, tampak samping, siluet tegas, garis hitam tebal, bidang warna datar tanpa gradasi, latar transparan, tanpa bayangan, tanpa teks. Tokoh: Semar, badan pendek gemuk membulat, perut besar, kuncung putih, mata sipit tenang, senyum kecil. Warna persis: #222222, #F5F0E6, #C9A227. Pose: berdiri tenang menghadap kanan. Kanvas vertikal, kaki di garis bawah, ruang kosong di sekeliling tokoh.
+
+Menghasilkan
+29 file PNG transparan sesuai nama baku di atas
+assets_library/tokoh/manifest.json berisi daftar file, tokoh, pose, warna terpakai, status QC
+
+QC per File
+ Siluet hitam dikenali dalam 1 detik
+ Warna hanya dari palette tokoh itu
+ Latar benar-benar transparan
+ Ukuran 1024 x 1536, titik tumpu tengah bawah
+ Proporsi sama dengan pose berdiri tokoh yang sama
+ Tidak ada teks, watermark, bayangan, gradasi
+ Nama file persis pola baku, huruf kecil semua
+
+Jika Gagal
+Kembalikan ke agen ini sendiri dengan catatan QC tertulis, generate ulang pose itu saja memakai pose berdiri sebagai referensi. Jangan mengubah tokoh lain yang sudah lolos.
+
+bok Waranggana dalam 6 pose baku: duduk, berdiri, menunjuk, kaget, tertawa, panik-jatuh. Bagong tambah nggleleng, Semar tambah menenangkan.
 
 Membaca
 BIBLE.md, palette.json, docs/wanda-sabetan-antawecana.md
