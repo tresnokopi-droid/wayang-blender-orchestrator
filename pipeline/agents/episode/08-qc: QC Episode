@@ -1,0 +1,22 @@
+QC Episode
+
+Tugas
+Pemeriksaan akhir sebelum publish: fakta, watak, palette, suara, subtitle, durasi, petak peta, dan keamanan kritik.
+
+Membaca
+render.mp4, riset.md, BIBLE.md, palette.json
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+episodes/{episode}/qc.md keputusan publish atau revisi per bagian
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Satu fakta benar, watak tidak tertukar, kritik tanpa nama orang nyata, hook Bagong di 4 detik pertama
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
