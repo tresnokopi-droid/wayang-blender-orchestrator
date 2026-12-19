@@ -1,0 +1,22 @@
+Aset Episode
+
+Tugas
+Memastikan semua aset yang disebut storyboard tersedia, memesan yang kurang ke agen aset, tidak menggambar sendiri di luar sistem.
+
+Membaca
+storyboard.json, assets_library/
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+episodes/{episode}/aset-manifest.json berisi daftar aset terpakai
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Tidak ada aset hilang, tidak ada aset di luar palette, manifest cocok dengan storyboard
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
