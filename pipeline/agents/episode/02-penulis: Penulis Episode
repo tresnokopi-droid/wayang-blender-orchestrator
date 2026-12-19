@@ -1,0 +1,22 @@
+Penulis Episode
+
+Tugas
+Menulis naskah 110 detik: warung normal, mitos, gara-gara, perjalanan, Semar meredakan, dampak, tembang, gunungan tutup.
+
+Membaca
+riset.md, BIBLE.md
+Selalu membaca: BIBLE.md, palette.json, SKILL.md
+
+Menghasilkan
+episodes/{episode}/naskah.md dengan dialog per tokoh dan penanda pathet
+
+Dilarang
+Mengubah BIBLE.md dan palette.json
+Mengarang warna, pose, atau watak di luar bible
+Meniru wajah atau suara orang nyata
+QC
+Bahasa 70% Indonesia 25% ngoko 5% krama pura-pura, satu parikan, Bagong hook, Semar bicara paling sedikit
+
+Jika gagal
+Kembalikan ke agen pembuat dengan catatan QC tertulis. Jangan diam-diam memperbaiki hasil agen lain.
+
