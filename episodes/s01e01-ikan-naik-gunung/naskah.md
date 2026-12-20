@@ -1,36 +1,36 @@
 # Naskah s01e01: Ikan Naik Gunung
 
-Counter: 45 juta tahun lalu
+Counter: Jutaan tahun lalu
 
 ## pathet_nem
 
-- **Gareng** *(tenang, warung_normal, 5d)*: Warung Semar rame tenan dina iki, warga padha geger ana warta aneh ing dhuwur bukit.
-- **Petruk** *(ilmiah, warung_normal, 6d)*: Menurut laporan resmi dari badan geologi, warga menemukan fosil kerang dan biota laut di dataran tinggi.
-- **Bagong** *(heboh, hook, 5d)*: Wah, iwake mendaki gunung, butuh bensin piro iki tekan dhuwur?
-- **Gareng** *(penasaran, hook, 5d)*: Ora usah guyon, Gong. Iki perkara temenan sing nggawe geger.
-- **Gareng** *(waspada, mitos, 6d)*: Jarene wong sepuh, iwak munggah gunung kuwi amarga air bah jaman duka utawa disebar makhluk gaib.
-- **Petruk** *(formal, mitos, 6d)*: Ah, mitos iku ora ilmiah. Tapi ya entahlah, mosok iya dasar laut bisa pindah sakti mandraguna?
-- **Bagong** *(marah, gara-gara, 6d)*: Ssst, deloken kuwi! Bukit mburi warung dikeruk traktor raksasa, lemah e longsor kabeh!
-- **Gareng** *(panik, gara-gara, 5d)*: Waduh, wedine omah warga sekitar melu ambruk katut lemah longsor!
+- **Gareng** *(santai, warung_normal, 6d)*: Warung Semar rame tenan awan iki, kopi panas siap disruput kabeh.
+- **Warga** *(panik, tamu, 6d)*: Kula nemu fosil iwak laut ning dhuwur bukit, omah kula malah longsor.
+- **Bagong** *(heboh, hook, 5d)*: Wah, iwake mendaki, butuh bensin piro iki?
+- **Petruk** *(penasaran, respon, 5d)*: Lha kok saged iwak segara wonten teng pucuk gunung?
+- **Gareng** *(heran, mitos, 6d)*: Wah, iwak munggah gunung dhewe mergo disebar lelembut penunggu bukit.
+- **Petruk** *(ilmiah, sanggahan, 5d)*: Mboten wonten lelembut, niki murni fenomena alam.
+- **Petruk** *(ilmiah, gara-gara, 6d)*: Iku fosil invertebrata laut, buktine sejarah geologi kita.
 ## pathet_sanga
 
-- **Petruk** *(akademis, flashback, 6d)*: Mari kita tarik mundur waktu bumi bekerja lewat proses tektonik orogenesis purba.
-- **Gareng** *(polos, flashback, 5d)*: Lho, biyen kabeh iki bener-bener segara, Petruk?
-- **Petruk** *(meniru, flashback, 6d)*: Bener sekali, lempeng bumi berbenturan, dasar laut terangkat jadi pegunungan megah.
-- **Bagong** *(menyindir, kritik, 7d)*: Pembangunan infrastruktur ngeruk bukit tanpa peduli sejarah bumi, giliran rakyat kecil longsor disuruh pasrah menerima keadaan.
-- **Petruk** *(birokrat, kritik, 6d)*: Sesuai izin amdal, semua sudah sesuai prosedur administrasi pembangunan nasional.
-- **Gareng** *(prihatin, kritik, 5d)*: Prosedure bener, ning sing omah e ambruk sopo sing nanggung?
-- **Bagong** *(sinis, kritik, 5d)*: Paling ya mung ganti rugi sak mareme sing duwe modal.
+- **Gareng** *(serius, pengamatan, 5d)*: Berarti biyen gunung iki dadi dhasar segara?
+- **Bagong** *(nggleleng, gara-gara, 6d)*: Pembangunan terus dikeruk, bukit diratakan tanpa peduli sejarah bumi!
+- **Petruk** *(data, flashback, 6d)*: Berdasarkan Badan Geologi, ini proses tektonik orogenesis dasar laut purba.
+- **Gareng** *(prihatin, analisis, 6d)*: Kabeh keruk bumi gawe bencana longsor sing nyusahke warga.
+- **Bagong** *(meniru_penguasa, kritik, 7d)*: Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan!
+- **Petruk** *(sarkas, reaksi, 5d)*: Wah, omonganmu persis pejabat sing mung mikir proyek.
+- **Gareng** *(bijak, klarifikasi, 5d)*: Kita kudu ngerti yen bumi iku titipan, dudu komoditas.
 ## pathet_manyura
 
-- **Semar** *(wibawa, semar, 6d)*: Nduk, anak prabu, alam ora pernah salah, sing salah sing gawe aturan sak penake dhewe.
-- **Semar** *(wibawa, semar, 6d)*: Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.
-- **Mbok Waranggana** *(tembang, penutup, 6d)*: Bumi molah, manungsa tansah lumrah, kabeh mung titipan.
+- **Semar** *(tenang, semar, 6d)*: Kabeh iki mung tatanan alam, aja padha daksiwa marang bumi.
+- **Semar** *(nasihat, semar, 6d)*: Jaga alam supaya anak putu isih iso ngrasakake tentrem.
+- **Gareng** *(pantun, parikan, 6d)*: Tuku kopi ning pinggir segara,iwak adoh kok ning gunung kana.
+- **Mbok Waranggana** *(tembang, penutup, 6d)*: Bumi gedhe papan titipan manungsa, segara lan gunung siji tataran.
 
 ## Parikan
-Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.
+Tuku kopi ning pinggir segara,iwak adoh kok ning gunung kana.
 
 ## Tembang Penutup
-Bumi molah, manungsa tansah lumrah, kabeh mung titipan.
+Bumi gedhe papan titipan manungsa, segara lan gunung siji tataran
 
 Petak peta: 1
