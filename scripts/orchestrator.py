@@ -318,16 +318,6 @@ def upload_to_drive(drive, folder_id: str, local_path: Path, mime_type: str, sub
 
 
 # ----------------------------------------------------------------------------- Utama
-def pick_target_row(records):
-    for idx, row in enumerate(records, start=2):
-        st = str(row.get("Status_Gate", "")).strip().upper()
-        has_topic = bool(str(row.get("Topik_Masalah", "")).strip())
-        if has_topic and st in {"", "IDEA", "READY_TO_RENDER", "DRAFT"}:
-            return idx, row
-    return None, None
-
-
-# ----------------------------------------------------------------------------- Utama
 APPROVED_VALUES = {"ACC", "DISETUJUI", "APPROVED", "YES", "YA"}
 
 
