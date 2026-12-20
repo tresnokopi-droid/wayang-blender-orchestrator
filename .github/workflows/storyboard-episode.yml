@@ -1,0 +1,33 @@
+name: Storyboard Episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "ID episode, contoh s01e01"
+        required: true
+      judul:
+        description: "Judul episode, contoh Ikan Naik Gunung"
+        required: true
+permissions:
+  contents: write
+jobs:
+  storyboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Agen storyboard
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python pipeline/scripts/run_storyboard.py --episode-id "${{ inputs.episode_id }}" --judul "${{ inputs.judul }}"
+      - name: Validasi storyboard
+        run: python pipeline/scripts/validate_storyboard.py --episode-id "${{ inputs.episode_id }}"
+      - name: Commit hasil
+        run: |
+          git config user.name "warung-semar-bot"
+          git config user.email "bot@warung-semar.local"
+          git add episodes/
+          git diff --cached --quiet || git commit -m "storyboard ${{ inputs.episode_id }} ${{ inputs.judul }}"
+          git push
