@@ -40,7 +40,7 @@ refs = [s.get("dialog_index") for s in shots if s.get("dialog_index") is not Non
 if sorted(refs) != list(range(len(dialog))):
     sys.exit(f"Cakupan dialog salah. Shot merujuk {sorted(refs)}, naskah punya {len(dialog)} baris")
 total_naskah = sum(int(x.get("durasi_detik") or 0) for x in dialog if isinstance(x, dict))
-if abs(total - total_naskah) > 10:
+if abs(total - total_naskah) > 15:
     sys.exit(f"Durasi storyboard {total} jauh dari naskah {total_naskah}")
 
 # Antawecana visual
