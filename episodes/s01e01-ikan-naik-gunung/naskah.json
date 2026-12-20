@@ -1,98 +1,90 @@
 {
   "episode_id": "s01e01",
   "judul": "Ikan Naik Gunung",
-  "total_durasi_detik": 112,
+  "total_durasi_detik": 110,
   "counter": "Jutaan tahun lalu",
-  "parikan": "Tuku kopi ning pinggir segara,iwak adoh kok ning gunung kana.",
-  "tembang_penutup": "Bumi gedhe papan titipan manungsa, segara lan gunung siji tataran",
+  "parikan": "Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.",
+  "tembang_penutup": "Bumi sing wus tuwa, nyimpen tilas segara lola-lola...",
   "petak_peta": 1,
   "dialog": [
     {
       "pathet": "nem",
       "beat": "warung_normal",
       "tokoh": "Gareng",
-      "register": "santai",
-      "dialog": "Warung Semar rame tenan awan iki, kopi panas siap disruput kabeh.",
-      "durasi_detik": 6
+      "register": "sengau",
+      "dialog": "Warunge adem banget awan iki, Petruk.",
+      "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "tamu",
       "tokoh": "Warga",
-      "register": "panik",
-      "dialog": "Kula nemu fosil iwak laut ning dhuwur bukit, omah kula malah longsor.",
-      "durasi_detik": 6
+      "register": "biasa",
+      "dialog": "Lapor, Lurah, warga nemokake balung iwak gede banget nang tengah alas pegunungan!",
+      "durasi_detik": 8
     },
     {
       "pathet": "nem",
       "beat": "hook",
       "tokoh": "Bagong",
-      "register": "heboh",
+      "register": "cempreng",
       "dialog": "Wah, iwake mendaki, butuh bensin piro iki?",
-      "durasi_detik": 5
-    },
-    {
-      "pathet": "nem",
-      "beat": "respon",
-      "tokoh": "Petruk",
-      "register": "penasaran",
-      "dialog": "Lha kok saged iwak segara wonten teng pucuk gunung?",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "mitos",
       "tokoh": "Gareng",
-      "register": "heran",
-      "dialog": "Wah, iwak munggah gunung dhewe mergo disebar lelembut penunggu bukit.",
+      "register": "sengau",
+      "dialog": "Napa iwak niku munggah gunung dewe mergo ana bensin?",
       "durasi_detik": 6
     },
     {
       "pathet": "nem",
-      "beat": "sanggahan",
+      "beat": "mitos",
       "tokoh": "Petruk",
-      "register": "ilmiah",
-      "dialog": "Mboten wonten lelembut, niki murni fenomena alam.",
+      "register": "resmi",
+      "dialog": "Ora mungkin, Gareng. Iwak ora iso mlaku.",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
-      "beat": "gara-gara",
-      "tokoh": "Petruk",
-      "register": "ilmiah",
-      "dialog": "Iku fosil invertebrata laut, buktine sejarah geologi kita.",
-      "durasi_detik": 6
-    },
-    {
-      "pathet": "sanga",
-      "beat": "pengamatan",
-      "tokoh": "Gareng",
-      "register": "serius",
-      "dialog": "Berarti biyen gunung iki dadi dhasar segara?",
-      "durasi_detik": 5
-    },
-    {
-      "pathet": "sanga",
       "beat": "gara-gara",
       "tokoh": "Bagong",
-      "register": "nggleleng",
-      "dialog": "Pembangunan terus dikeruk, bukit diratakan tanpa peduli sejarah bumi!",
+      "register": "cempreng",
+      "dialog": "Wee, piring warung malah padha mencolot kabeh amarga gempa cilik!",
+      "durasi_detik": 7
+    },
+    {
+      "pathet": "nem",
+      "beat": "gara-gara",
+      "tokoh": "Gareng",
+      "register": "sengau",
+      "dialog": "Wah, lindu! Ayo padha metu soko warung!",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "sanga",
+      "beat": "flashback",
+      "tokoh": "Petruk",
+      "register": "resmi",
+      "dialog": "Miturut data Badan Geologi, iki proses orogenesis utawa pengangkatan kerak bumi.",
+      "durasi_detik": 8
+    },
+    {
+      "pathet": "sanga",
+      "beat": "flashback",
+      "tokoh": "Gareng",
+      "register": "sengau",
+      "dialog": "Dadi dhisik kene iki beneran segara ya, Petruk?",
       "durasi_detik": 6
     },
     {
       "pathet": "sanga",
       "beat": "flashback",
       "tokoh": "Petruk",
-      "register": "data",
-      "dialog": "Berdasarkan Badan Geologi, ini proses tektonik orogenesis dasar laut purba.",
-      "durasi_detik": 6
-    },
-    {
-      "pathet": "sanga",
-      "beat": "analisis",
-      "tokoh": "Gareng",
-      "register": "prihatin",
-      "dialog": "Kabeh keruk bumi gawe bencana longsor sing nyusahke warga.",
+      "register": "resmi",
+      "dialog": "Bener, lapisan sedimentasi segara keangkat dadi daratan dhuwur.",
       "durasi_detik": 6
     },
     {
@@ -100,56 +92,64 @@
       "beat": "kritik",
       "tokoh": "Bagong",
       "register": "meniru_penguasa",
-      "dialog": "Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan!",
-      "durasi_detik": 7
+      "dialog": "Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan, yang penting proyek perbukitan jalan terus!",
+      "durasi_detik": 10
     },
     {
       "pathet": "sanga",
-      "beat": "reaksi",
-      "tokoh": "Petruk",
-      "register": "sarkas",
-      "dialog": "Wah, omonganmu persis pejabat sing mung mikir proyek.",
-      "durasi_detik": 5
-    },
-    {
-      "pathet": "sanga",
-      "beat": "klarifikasi",
+      "beat": "kritik",
       "tokoh": "Gareng",
-      "register": "bijak",
-      "dialog": "Kita kudu ngerti yen bumi iku titipan, dudu komoditas.",
+      "register": "sengau",
+      "dialog": "Wah, omongane kok malah koyo pejabat korup.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "sanga",
+      "beat": "kritik",
+      "tokoh": "Petruk",
+      "register": "resmi",
+      "dialog": "Aja ngawur, Bagong. Iki fenomena alam, dudu proyek.",
       "durasi_detik": 5
     },
     {
       "pathet": "manyura",
       "beat": "semar",
       "tokoh": "Semar",
-      "register": "tenang",
-      "dialog": "Kabeh iki mung tatanan alam, aja padha daksiwa marang bumi.",
+      "register": "berat",
+      "dialog": "HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell.",
       "durasi_detik": 6
     },
     {
       "pathet": "manyura",
       "beat": "semar",
       "tokoh": "Semar",
-      "register": "nasihat",
-      "dialog": "Jaga alam supaya anak putu isih iso ngrasakake tentrem.",
-      "durasi_detik": 6
+      "register": "berat",
+      "dialog": "Kabeh iki mung tatanan alam sing kudu disadari manungsa.",
+      "durasi_detik": 5
     },
     {
       "pathet": "manyura",
       "beat": "parikan",
       "tokoh": "Gareng",
-      "register": "pantun",
-      "dialog": "Tuku kopi ning pinggir segara,iwak adoh kok ning gunung kana.",
-      "durasi_detik": 6
+      "register": "sengau",
+      "dialog": "Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.",
+      "durasi_detik": 5
     },
     {
       "pathet": "manyura",
       "beat": "penutup",
       "tokoh": "Mbok Waranggana",
       "register": "tembang",
-      "dialog": "Bumi gedhe papan titipan manungsa, segara lan gunung siji tataran.",
-      "durasi_detik": 6
+      "dialog": "Bumi sing wus tuwa, nyimpen tilas segara lola-lola.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "manyura",
+      "beat": "penutup",
+      "tokoh": "Mbok Waranggana",
+      "register": "tembang",
+      "dialog": "Asung pitutur marang kabeh janmi.",
+      "durasi_detik": 3
     }
   ]
 }

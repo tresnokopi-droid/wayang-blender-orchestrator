@@ -4,33 +4,33 @@ Counter: Jutaan tahun lalu
 
 ## pathet_nem
 
-- **Gareng** *(santai, warung_normal, 6d)*: Warung Semar rame tenan awan iki, kopi panas siap disruput kabeh.
-- **Warga** *(panik, tamu, 6d)*: Kula nemu fosil iwak laut ning dhuwur bukit, omah kula malah longsor.
-- **Bagong** *(heboh, hook, 5d)*: Wah, iwake mendaki, butuh bensin piro iki?
-- **Petruk** *(penasaran, respon, 5d)*: Lha kok saged iwak segara wonten teng pucuk gunung?
-- **Gareng** *(heran, mitos, 6d)*: Wah, iwak munggah gunung dhewe mergo disebar lelembut penunggu bukit.
-- **Petruk** *(ilmiah, sanggahan, 5d)*: Mboten wonten lelembut, niki murni fenomena alam.
-- **Petruk** *(ilmiah, gara-gara, 6d)*: Iku fosil invertebrata laut, buktine sejarah geologi kita.
+- **Gareng** *(sengau, warung_normal, 5d)*: Warunge adem banget awan iki, Petruk.
+- **Warga** *(biasa, tamu, 8d)*: Lapor, Lurah, warga nemokake balung iwak gede banget nang tengah alas pegunungan!
+- **Bagong** *(cempreng, hook, 5d)*: Wah, iwake mendaki, butuh bensin piro iki?
+- **Gareng** *(sengau, mitos, 6d)*: Napa iwak niku munggah gunung dewe mergo ana bensin?
+- **Petruk** *(resmi, mitos, 5d)*: Ora mungkin, Gareng. Iwak ora iso mlaku.
+- **Bagong** *(cempreng, gara-gara, 7d)*: Wee, piring warung malah padha mencolot kabeh amarga gempa cilik!
+- **Gareng** *(sengau, gara-gara, 5d)*: Wah, lindu! Ayo padha metu soko warung!
 ## pathet_sanga
 
-- **Gareng** *(serius, pengamatan, 5d)*: Berarti biyen gunung iki dadi dhasar segara?
-- **Bagong** *(nggleleng, gara-gara, 6d)*: Pembangunan terus dikeruk, bukit diratakan tanpa peduli sejarah bumi!
-- **Petruk** *(data, flashback, 6d)*: Berdasarkan Badan Geologi, ini proses tektonik orogenesis dasar laut purba.
-- **Gareng** *(prihatin, analisis, 6d)*: Kabeh keruk bumi gawe bencana longsor sing nyusahke warga.
-- **Bagong** *(meniru_penguasa, kritik, 7d)*: Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan!
-- **Petruk** *(sarkas, reaksi, 5d)*: Wah, omonganmu persis pejabat sing mung mikir proyek.
-- **Gareng** *(bijak, klarifikasi, 5d)*: Kita kudu ngerti yen bumi iku titipan, dudu komoditas.
+- **Petruk** *(resmi, flashback, 8d)*: Miturut data Badan Geologi, iki proses orogenesis utawa pengangkatan kerak bumi.
+- **Gareng** *(sengau, flashback, 6d)*: Dadi dhisik kene iki beneran segara ya, Petruk?
+- **Petruk** *(resmi, flashback, 6d)*: Bener, lapisan sedimentasi segara keangkat dadi daratan dhuwur.
+- **Bagong** *(meniru_penguasa, kritik, 10d)*: Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan, yang penting proyek perbukitan jalan terus!
+- **Gareng** *(sengau, kritik, 5d)*: Wah, omongane kok malah koyo pejabat korup.
+- **Petruk** *(resmi, kritik, 5d)*: Aja ngawur, Bagong. Iki fenomena alam, dudu proyek.
 ## pathet_manyura
 
-- **Semar** *(tenang, semar, 6d)*: Kabeh iki mung tatanan alam, aja padha daksiwa marang bumi.
-- **Semar** *(nasihat, semar, 6d)*: Jaga alam supaya anak putu isih iso ngrasakake tentrem.
-- **Gareng** *(pantun, parikan, 6d)*: Tuku kopi ning pinggir segara,iwak adoh kok ning gunung kana.
-- **Mbok Waranggana** *(tembang, penutup, 6d)*: Bumi gedhe papan titipan manungsa, segara lan gunung siji tataran.
+- **Semar** *(berat, semar, 6d)*: HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell.
+- **Semar** *(berat, semar, 5d)*: Kabeh iki mung tatanan alam sing kudu disadari manungsa.
+- **Gareng** *(sengau, parikan, 5d)*: Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.
+- **Mbok Waranggana** *(tembang, penutup, 5d)*: Bumi sing wus tuwa, nyimpen tilas segara lola-lola.
+- **Mbok Waranggana** *(tembang, penutup, 3d)*: Asung pitutur marang kabeh janmi.
 
 ## Parikan
-Tuku kopi ning pinggir segara,iwak adoh kok ning gunung kana.
+Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.
 
 ## Tembang Penutup
-Bumi gedhe papan titipan manungsa, segara lan gunung siji tataran
+Bumi sing wus tuwa, nyimpen tilas segara lola-lola...
 
 Petak peta: 1
