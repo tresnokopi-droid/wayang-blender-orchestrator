@@ -327,6 +327,33 @@ def pick_target_row(records):
     return None, None
 
 
+# ----------------------------------------------------------------------------- Utama
+APPROVED_VALUES = {"ACC", "DISETUJUI", "APPROVED", "YES", "YA"}
+
+
+def pick_target_row(records):
+    """Pilih baris antrean berdasarkan Status_Gate dan Human_ACC."""
+    for idx, row in enumerate(records, start=2):
+        has_topic = bool(str(row.get("Topik_Masalah", "")).strip())
+        if not has_topic:
+            continue
+
+        st = str(row.get("Status_Gate", "")).strip().upper()
+        acc = str(row.get("Human_ACC", "")).strip().upper()
+
+        # 1. Mode riset & storyboard saja (butuh Human_ACC = Disetujui/ACC)
+        if st in {"GATE_01_INIT", "GATE_02_RESEARCH"} and acc in APPROVED_VALUES:
+            return idx, row, "RESEARCH_ONLY"
+
+        # 2. Mode render penuh (lama & baru)
+        if st in {"", "IDEA", "DRAFT", "READY_TO_RENDER", "GATE_05_RENDER"}:
+            if st == "GATE_05_RENDER" and acc not in APPROVED_VALUES:
+                continue
+            return idx, row, "FULL_RENDER"
+
+    return None, None, None
+
+
 def main():
     sheet_id = os.environ.get("GOOGLE_SHEET_ID", "").strip()
     drive_root_id = os.environ.get("GOOGLE_DRIVE_FOLDER_ID", "").strip()
@@ -344,7 +371,7 @@ def main():
 
     records = ws.get_all_records()
     headers = ws.row_values(1)
-    row_idx, row = pick_target_row(records)
+    row_idx, row, mode = pick_target_row(records)
     if not row:
         print("Tidak ada baris antrean baru di Google Sheets.")
         return
@@ -353,23 +380,38 @@ def main():
     topic = str(row.get("Topik_Masalah") or "").strip()
     character = str(row.get("Tokoh_Utama") or "").strip()
     issue_no = str(row.get("Issue_No") or "").strip()
-    print(f"Memproses Episode {ep_id} | Tokoh: {character} | Topik: {topic}")
+    print(f"Memproses Episode {ep_id} [{mode}] | Tokoh: {character} | Topik: {topic}")
 
     STATE.update(ws=ws, headers=headers, row=row_idx, issue=issue_no, ep=ep_id)
-    set_cell(ws, headers, row_idx, "Status_Gate", "RENDERING")
+    set_cell(ws, headers, row_idx, "Status_Gate", "RESEARCHING" if mode == "RESEARCH_ONLY" else "RENDERING")
     set_cell(ws, headers, row_idx, "Error", "")
-    issue_comment(issue_no, f"Mulai memproses **{ep_id}**.")
+    issue_comment(issue_no, f"Mulai memproses **{ep_id}** (mode: `{mode}`).")
 
     ep_dir = WORK_DIR / ep_id
     assets_dir = ep_dir / "assets"
     ep_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. RAG + naskah + rencana adegan
+    # 1. RAG + naskah + rencana adegan (storyboard)
     rag_ctx = retrieve_rag_context(topic, character)
     client = genai.Client(api_key=gemini_key)
     script_data = normalize_script(generate_wayang_script(client, ep_id, topic, character, rag_ctx), ep_id)
     script_json = ep_dir / f"scripts_{ep_id}.json"
     script_json.write_text(json.dumps(script_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    ep_drive_id = ensure_drive_folder(drive, drive_root_id, ep_id)
+    script_url = upload_to_drive(drive, ep_drive_id, script_json, "application/json", subfolder_name=ep_id)
+    set_cell(ws, headers, row_idx, "Link_Storyboard_JSON", script_url or "")
+
+    # Berhenti di sini kalau mode hanya riset & storyboard
+    if mode == "RESEARCH_ONLY":
+        set_cell(ws, headers, row_idx, "Status_Gate", "GATE_03_ASSETS")
+        set_cell(ws, headers, row_idx, "Human_ACC", "Menunggu")
+        issue_comment(
+            issue_no,
+            f"Riset & storyboard **{ep_id}** selesai.\n- File JSON: {script_url or '(lihat Drive)'}\n- Status pindah ke `GATE_03_ASSETS` untuk persiapan aset.",
+        )
+        print(f"Mode RESEARCH_ONLY selesai untuk {ep_id}. Berhenti sebelum render.")
+        return
 
     # 2. Aset: siluet 3D + generate GPU opsional di Kaggle
     prepare_episode_assets(assets_dir, script_data, character)
@@ -382,9 +424,6 @@ def main():
         "kaggle_images": gen["images"],
         "kaggle_clips": gen["clips"],
     }
-
-    ep_drive_id = ensure_drive_folder(drive, drive_root_id, ep_id)
-    upload_to_drive(drive, ep_drive_id, script_json, "application/json", subfolder_name=ep_id)
 
     urls = {}
     for variant, orient in [("L", "horizontal"), ("S1", "vertical")]:
@@ -419,6 +458,7 @@ def main():
             upload_to_drive(drive, ep_drive_id, thumb, "image/jpeg", subfolder_name=ep_id)
 
     set_cell(ws, headers, row_idx, "Output_URL", urls.get("L") or "")
+    set_cell(ws, headers, row_idx, "Link_Hasil_Render", urls.get("L") or "")
     set_cell(ws, headers, row_idx, "Status_Gate", "VIDEO_READY")
     issue_comment(issue_no, f"**{ep_id}** selesai.\n\n- Video utama: {urls.get('L') or '(lihat Drive)'}\n- Short: {urls.get('S1') or '(lihat Drive)'}")
     print(f"Selesai merender dan mengunggah {ep_id} ke Google Drive!")
