@@ -42,7 +42,7 @@ def clean_json_text(text: str) -> str:
 def call_gemini_with_fallback(prompt: str, key: str, models: list[str]) -> dict:
     last_err = None
     for model in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+        url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){model}:generateContent?key={key}"
         body = json.dumps({
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
@@ -108,20 +108,26 @@ Struktur wajib, urut:
 4. pathet_manyura: Semar meredakan maksimal 2 baris, parikan dari riset, tembang penutup suara Mbok Waranggana, petak peta menyala, gunungan tutup
 
 Aturan:
-- Total WAJIB 18 sampai 22 baris dialog (beri nomor urut 1 sampai selesai, idealnya sekitar 20 baris), total durasi 100 sampai 120 detik
-- Bagi secara proporsional di seluruh pathet dan beat wajib (warung_normal, hook, mitos, gara-gara, flashback, kritik, semar, penutup) tanpa ada bagian yang terburu-buru atau dipotong
-- Pastikan setiap baris dialog memiliki durasi_detik yang realistis (sekitar 4 sampai 7 detik) sehingga totalnya pas 100-120 detik
+- Total WAJIB 18 sampai 24 baris dialog, total durasi 100 sampai 120 detik
 - Bahasa 70% Indonesia, 25% ngoko, 5% krama pura-pura
 - Fakta inti tidak dibocorkan Petruk sebagai ceramah textbook di awal
 - Semar bicara paling sedikit, hanya di manyura
 - Kritik menyerang keadaan, tanpa nama orang nyata
+
+KUNCI KERAS, melanggar satu saja naskah ditolak validator:
+- Counter: DILARANG mengarang angka tahun. Pakai angka hanya bila ada di riset beserta sumbernya. Bila riset tidak menyebut angka, counter wajib persis "Jutaan tahun lalu".
+- Hook: baris Bagong beat hook wajib memakai hook_bagong dari riset PERSIS kata per kata, tidak ditambah tidak dikurang.
+- Kritik: Bagong beat kritik wajib MENIRU penguasa/developer/mandor menyuruh rakyat pasrah, register wajib "meniru_penguasa". Bagong tidak boleh ceramah membela rakyat secara langsung. Register meniru hanya milik Bagong, bukan Petruk.
+- Tamu: pathet nem wajib ada satu baris tokoh "Warga" beat "tamu" yang datang membawa masalah atau benda temuan ke warung. Warga bukan Punakawan.
+- Parikan: diucapkan Gareng di manyura beat "parikan", BUKAN Semar. Semar hanya kalimat penenang.
+- Tembang penutup: minimal dua larik, menyebut bumi atau segara, dinyanyikan Mbok Waranggana.
 
 Kembalikan HANYA JSON valid:
 {{
   "episode_id": "{a.episode_id}",
   "judul": "{a.judul}",
   "total_durasi_detik": 110,
-  "counter": "teks counter angka, contoh: 15 juta tahun lalu",
+  "counter": "teks counter angka, atau Jutaan tahun lalu bila riset tidak menyebut angka",
   "parikan": "parikan persis dari riset",
   "tembang_penutup": "tembang penutup Mbok Waranggana",
   "petak_peta": 1,
@@ -129,25 +135,25 @@ Kembalikan HANYA JSON valid:
     {{"pathet": "nem", "beat": "warung_normal", "tokoh": "Bagong", "register": "heboh", "dialog": "...", "durasi_detik": 4}}
   ]
 }}
-beat yang wajib ada: warung_normal, hook, mitos, gara-gara, flashback, kritik, semar, penutup."""
+beat yang wajib ada: warung_normal, tamu, hook, mitos, gara-gara, flashback, kritik, semar, parikan, penutup."""
 
     hasil = call_gemini_with_fallback(prompt, key, models)
     for attempt in range(2):
         jml = len(hasil.get("dialog", []))
-        if 18 <= jml <= 22:
+        if 18 <= jml <= 24:
             break
-        print(f"Dialog masih {jml} baris (wajib 18-22), meminta revisi otomatis ke-{attempt + 1}...")
+        print(f"Dialog masih {jml} baris (wajib 18-24), meminta revisi otomatis ke-{attempt + 1}...")
         revisi_prompt = (
             f"Berikut draf JSON naskah yang kamu buat:\n{json.dumps(hasil, ensure_ascii=False)}\n\n"
-            f"Masalah: jumlah elemen di dalam 'dialog' sekarang {jml}, padahal WAJIB antara 18 sampai 22 baris "
+            f"Masalah: jumlah elemen di dalam 'dialog' sekarang {jml}, padahal WAJIB antara 18 sampai 24 baris "
             f"(dengan total durasi_detik 100-120 detik). "
-            f"Perbaiki draf tersebut dengan memperluas atau menyesuaikan jumlah baris di tiap beat wajib "
-            f"tanpa mengubah struktur JSON dan tanpa membuang field wajib."
+            f"Perbaiki draf tersebut tanpa melanggar KUNCI KERAS (counter, hook_bagong persis, "
+            f"Bagong kritik register meniru_penguasa, Warga beat tamu di nem, parikan milik Gareng di manyura, "
+            f"Semar maksimal 2 baris di manyura)."
         )
         hasil = call_gemini_with_fallback(revisi_prompt, key, models)
-    
-    (folder / "naskah.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    (folder / "naskah.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
     lines = [f"# Naskah {a.episode_id}: {a.judul}", "", f"Counter: {hasil.get('counter','')}", ""]
     pathet = None
     for d in hasil.get("dialog", []):
