@@ -132,6 +132,20 @@ Kembalikan HANYA JSON valid:
 beat yang wajib ada: warung_normal, hook, mitos, gara-gara, flashback, kritik, semar, penutup."""
 
     hasil = call_gemini_with_fallback(prompt, key, models)
+    for attempt in range(2):
+        jml = len(hasil.get("dialog", []))
+        if 18 <= jml <= 22:
+            break
+        print(f"Dialog masih {jml} baris (wajib 18-22), meminta revisi otomatis ke-{attempt + 1}...")
+        revisi_prompt = (
+            f"Berikut draf JSON naskah yang kamu buat:\n{json.dumps(hasil, ensure_ascii=False)}\n\n"
+            f"Masalah: jumlah elemen di dalam 'dialog' sekarang {jml}, padahal WAJIB antara 18 sampai 22 baris "
+            f"(dengan total durasi_detik 100-120 detik). "
+            f"Perbaiki draf tersebut dengan memperluas atau menyesuaikan jumlah baris di tiap beat wajib "
+            f"tanpa mengubah struktur JSON dan tanpa membuang field wajib."
+        )
+        hasil = call_gemini_with_fallback(revisi_prompt, key, models)
+    
     (folder / "naskah.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
 
     lines = [f"# Naskah {a.episode_id}: {a.judul}", "", f"Counter: {hasil.get('counter','')}", ""]
