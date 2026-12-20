@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Agen 01-riset Warung Semar. Hanya riset, bukan naskah, bukan storyboard."""
+import argparse
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+# Diurutkan dari kuota RPM/RPD terbesar pada Free Tier AI Studio
+DEFAULT_MODELS = [
+    "gemini-3.5-flash-lite",  # 15 RPM | 250K TPM | 500 RPD
+    "gemini-3.1-flash-lite",  # 15 RPM | 250K TPM | 500 RPD
+    "gemini-3.8-flash",       # 5 RPM  | 250K TPM | 20 RPD
+    "gemini-3.6-flash",       # 5 RPM  | 250K TPM | 20 RPD
+    "gemini-3-flash",         # 5 RPM  | 250K TPM | 20 RPD
+    "gemini-2.5-flash-lite",  # 10 RPM | 250K TPM | 20 RPD
+]
+
+
+def read(rel, limit=12000):
+    p = ROOT / rel
+    return p.read_text(encoding="utf-8")[:limit] if p.exists() else f"[{rel} tidak ditemukan]"
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def clean_json_text(text: str) -> str:
+    """Bersihkan pembungkus markdown ```json ... ``` bila ada."""
+    t = text.strip()
+    if t.startswith("```"):
+        t = re.sub(r"^```(?:json)?\s*", "", t, flags=re.IGNORECASE)
+        t = re.sub(r"\s*```$", "", t)
+    return t.strip()
+
+
+def call_gemini_with_fallback(prompt: str, key: str, models: list[str]) -> dict:
+    last_err = None
+    for model in models:
+        url = f"[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/){model}:generateContent?key={key}"
+        body = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "temperature": 0.4,
+            },
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+        try:
+            print(f"Mencoba model Gemini: {model}")
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(clean_json_text(raw_text))
+            print(f"Berhasil dengan model: {model}")
+            return parsed
+        except (urllib.error.HTTPError, urllib.error.URLError, KeyError, IndexError, json.JSONDecodeError) as e:
+            print(f"Model {model} gagal ({e}), lanjut ke model cadangan...")
+            last_err = e
+    raise RuntimeError(f"Semua model Gemini gagal: {last_err}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode-id", required=True)
+    ap.add_argument("--judul", required=True)
+    ap.add_argument("--topik", required=True)
+    ap.add_argument("--fakta-awal", required=True)
+    a = ap.parse_args()
+
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        sys.exit("GEMINI_API_KEY belum ada di GitHub Secrets")
+
+    # Bisa di-override via GitHub Variable GEMINI_MODELS (pisahkan koma)
+    env_models = os.environ.get("GEMINI_MODELS", "").strip()
+    if env_models:
+        models = [m.strip() for m in env_models.split(",") if m.strip()]
+    else:
+        single = os.environ.get("GEMINI_MODEL", "").strip()
+        models = ([single] + [m for m in DEFAULT_MODELS if m != single]) if single else DEFAULT_MODELS
+
+    bible = read("BIBLE.md")
+    outline = read("docs/musim-01-outline.md")
+    contract = read("pipeline/agents/episode/01-riset.md")
+    if "tidak ditemukan" in contract:
+        for p in (ROOT / "pipeline/agents").rglob("01-riset*"):
+            contract = p.read_text(encoding="utf-8")[:12000]
+            break
+
+    prompt = f"""Kamu agen 01-riset Warung Semar. Tugasmu HANYA riset satu episode.
+DILARANG membuat narasi, naskah dialog lengkap, storyboard, scenes,
+judul YouTube, deskripsi, tags, atau metadata publish. Itu gate lain.
+
+=== BIBLE ===
+{bible}
+
+=== OUTLINE MUSIM ===
+{outline}
+
+=== KONTRAK AGEN RISET ===
+{contract}
+
+=== EPISODE ===
+episode_id: {a.episode_id}
+judul: {a.judul}
+topik: {a.topik}
+fakta_awal dari tracker: {a.fakta_awal}
+
+Struktur kritik wajib: Bagong meniru penguasa, Petruk membela versi resmi,
+Gareng bertanya polos, Semar mengembalikan ke rakyat kecil.
+Kritik menyerang keadaan, tidak menyebut nama orang nyata.
+
+Kembalikan HANYA JSON valid, tanpa markdown, dengan field persis ini:
+{{
+  "episode_id": "{a.episode_id}",
+  "judul": "{a.judul}",
+  "fakta_inti": "satu fakta inti saja",
+  "sumber": ["sumber tertulis 1", "sumber tertulis 2"],
+  "mitos_awal": "mitos atau anggapan salah di awal episode",
+  "kritik_sosial": "satu kritik keadaan, tanpa nama orang nyata",
+  "parikan_awal": "satu parikan Jawa",
+  "hook_bagong": "kalimat hook Bagong 4 detik pertama",
+  "petak_peta": 1
+}}"""
+
+    hasil = call_gemini_with_fallback(prompt, key, models)
+
+    folder = ROOT / "episodes" / f"{a.episode_id}-{slug(a.judul)}"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "riset.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
+    md = f"""# Riset {a.episode_id}: {a.judul}
+
+## Fakta inti
+{hasil.get('fakta_inti','')}
+
+## Sumber
+""" + "\n".join(f"- {s}" for s in hasil.get("sumber", [])) + f"""
+
+## Mitos awal
+{hasil.get('mitos_awal','')}
+
+## Kritik sosial
+{hasil.get('kritik_sosial','')}
+
+## Parikan awal
+{hasil.get('parikan_awal','')}
+
+## Hook Bagong
+{hasil.get('hook_bagong','')}
+
+## Petak peta
+{hasil.get('petak_peta','')}
+"""
+    (folder / "riset.md").write_text(md, encoding="utf-8")
+    print("Riset ditulis ke", folder)
+
+
+if __name__ == "__main__":
+    main()
