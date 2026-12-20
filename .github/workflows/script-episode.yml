@@ -33,7 +33,7 @@ jobs:
             --episode-id "${{ inputs.episode_id }}" \
             --judul "${{ inputs.judul }}"
       - name: Validasi naskah
-        run: python pipeline/scripts/validate_script.py --episode-id "${{ inputs.episode_id }}" --judul "${{ inputs.judul }}"
+        run: python pipeline/scripts/validate_script.py --episode-id "${{ inputs.episode_id }}"
       - name: Commit naskah
         run: |
           git config user.name "github-actions[bot]"
