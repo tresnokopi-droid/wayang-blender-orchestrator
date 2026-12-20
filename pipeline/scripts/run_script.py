@@ -143,15 +143,18 @@ beat yang wajib ada: warung_normal, tamu, hook, mitos, gara-gara, flashback, kri
 
     hasil = call_gemini_with_fallback(prompt, key, models)
     for attempt in range(2):
-        jml = len(hasil.get("dialog", []))
-        if 18 <= jml <= 24:
+        dialog_list = hasil.get("dialog", [])
+        jml = len(dialog_list)
+        total_durasi = sum(int(x.get("durasi_detik") or 0) for x in dialog_list if isinstance(x, dict))
+        if 18 <= jml <= 24 and 100 <= total_durasi <= 120:
             break
-        print(f"Dialog masih {jml} baris (wajib 18-24), meminta revisi otomatis ke-{attempt + 1}...")
+        print(f"Dialog {jml} baris ({total_durasi} detik), meminta revisi otomatis ke-{attempt + 1}...")
         revisi_prompt = (
             f"Berikut draf JSON naskah yang kamu buat:\n{json.dumps(hasil, ensure_ascii=False)}\n\n"
-            f"Masalah: jumlah elemen di dalam 'dialog' sekarang {jml}, padahal WAJIB antara 18 sampai 24 baris "
-            f"(dengan total durasi_detik 100-120 detik). "
-            f"Perbaiki draf tersebut tanpa melanggar KUNCI KERAS (counter, hook_bagong persis, "
+            f"Masalah: jumlah elemen 'dialog' sekarang {jml} baris (wajib 18-24) dan total durasi_detik "
+            f"sekarang {total_durasi} detik (wajib 100-120 detik). "
+            f"Sesuaikan durasi_detik tiap baris (dan/atau jumlah baris) sehingga totalnya tepat 105-115 detik "
+            f"dan jumlah baris 18-24, tanpa melanggar KUNCI KERAS (counter, hook_bagong persis, "
             f"Bagong kritik register meniru_penguasa, Warga beat tamu di nem, parikan milik Gareng di manyura, "
             f"Semar maksimal 2 baris di manyura)."
         )
