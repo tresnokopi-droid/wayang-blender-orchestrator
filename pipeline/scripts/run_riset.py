@@ -117,16 +117,21 @@ Struktur kritik wajib: Bagong meniru penguasa, Petruk membela versi resmi,
 Gareng bertanya polos, Semar mengembalikan ke rakyat kecil.
 Kritik menyerang keadaan, tidak menyebut nama orang nyata.
 
+ATURAN KETAT (WAJIB DIIKUTI):
+1. SUMBER: Dilarang mengarang judul buku atau jurnal generik. Sebutkan lokasi/formasi geologi nyata yang terdokumentasi beserta nama lembaganya (mis. Badan Geologi, BRIN, Museum Geologi, dll.), tahun/periode, atau referensi spesifik yang bisa diverifikasi.
+2. PARIKAN: Wajib 2 baris (sampiran & isi) dengan rima akhir yang cocok (pola a-a atau a-b-a-b). Sampiran bertema warung/kopi/keseharian, isi nyambung ke topik episode.
+3. HOOK BAGONG: Maksimal 8 kata (durasi ucap ~3-4 detik). Lucu, nyeleneh, ceplas-ceplos. DILARANG membocorkan penjelasan fakta ilmiahnya di hook (itu tugas Petruk/Semar nanti).
+
 Kembalikan HANYA JSON valid, tanpa markdown, dengan field persis ini:
 {{
   "episode_id": "{a.episode_id}",
   "judul": "{a.judul}",
   "fakta_inti": "satu fakta inti saja",
-  "sumber": ["sumber tertulis 1", "sumber tertulis 2"],
+  "sumber": ["Nama lembaga/formasi/dokumen nyata + lokasi + tahun/tautan bila ada"],
   "mitos_awal": "mitos atau anggapan salah di awal episode",
   "kritik_sosial": "satu kritik keadaan, tanpa nama orang nyata",
-  "parikan_awal": "satu parikan Jawa",
-  "hook_bagong": "kalimat hook Bagong 4 detik pertama",
+  "parikan_awal": "baris 1 sampiran (warung/kopi), baris 2 isi (nyambung topik & berima)",
+  "hook_bagong": "maksimal 8 kata, tanpa bocoran fakta",
   "petak_peta": 1
 }}"""
 
