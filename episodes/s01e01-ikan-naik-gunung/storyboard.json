@@ -1,0 +1,517 @@
+{
+  "episode_id": "s01e01",
+  "judul": "Ikan Naik Gunung",
+  "total_durasi_detik": 110,
+  "shots": [
+    {
+      "shot_id": "sh01",
+      "pathet": "nem",
+      "beat": "gunungan_buka",
+      "dialog_index": null,
+      "tokoh": [],
+      "pose": "gunungan_terbuka",
+      "gerak": "membuka perlahan menampakkan kelir warung",
+      "ekspresi": "tenang",
+      "latar": [
+        "kelir",
+        "gunungan",
+        "emas_gunungan"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "zoom_out",
+      "musik": "nem",
+      "sfx": "suara angin kelir",
+      "overlay": "",
+      "durasi_detik": 4
+    },
+    {
+      "shot_id": "sh02",
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "dialog_index": 0,
+      "tokoh": [
+        "gareng"
+      ],
+      "pose": "gareng_pincang_duduk",
+      "gerak": "tangan cekot menekuk di dada, kepala miring",
+      "ekspresi": "pesimis santai",
+      "latar": [
+        "warung",
+        "tanah_kayu",
+        "daun_sage"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "nem",
+      "sfx": "suara warung sepi",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh03",
+      "pathet": "nem",
+      "beat": "tamu",
+      "dialog_index": 1,
+      "tokoh": [
+        "warga"
+      ],
+      "pose": "warga_membawa_fosil",
+      "gerak": "datang tergesa-gesa membawa replika tulang besar",
+      "ekspresi": "panik",
+      "latar": [
+        "warung",
+        "kelir_warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "pan_kanan",
+      "musik": "nem",
+      "sfx": "langkah kaki tergesa",
+      "overlay": "",
+      "durasi_detik": 6
+    },
+    {
+      "shot_id": "sh04",
+      "pathet": "nem",
+      "beat": "hook",
+      "dialog_index": 2,
+      "tokoh": [
+        "bagong"
+      ],
+      "pose": "bagong_nggleleng",
+      "gerak": "badan bergoyang miring ke belakang, tertawa",
+      "ekspresi": "jenaka mengejek",
+      "latar": [
+        "warung",
+        "tanah_kayu"
+      ],
+      "kamera": "close_up",
+      "gerak_kamera": "zoom_in",
+      "musik": "nem",
+      "sfx": "suara cekikikan",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh05",
+      "pathet": "nem",
+      "beat": "mitos",
+      "dialog_index": 3,
+      "tokoh": [
+        "gareng"
+      ],
+      "pose": "gareng_pincang_duduk",
+      "gerak": "kepala miring berpikir polos",
+      "ekspresi": "bingung",
+      "latar": [
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh06",
+      "pathet": "nem",
+      "beat": "mitos",
+      "dialog_index": 4,
+      "tokoh": [
+        "petruk"
+      ],
+      "pose": "petruk_menunjuk",
+      "gerak": "hidung panjang datang duluan, tangan melambai resmi",
+      "ekspresi": "meyakinkan",
+      "latar": [
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh07",
+      "pathet": "nem",
+      "beat": "gara-gara",
+      "dialog_index": null,
+      "tokoh": [],
+      "pose": "warung_goyang",
+      "gerak": "piring bergeser dan jatuh berderai",
+      "ekspresi": "kacau",
+      "latar": [
+        "warung",
+        "lumpur_bahaya"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "goyang_gara_gara",
+      "musik": "gara_gara",
+      "sfx": "gempa kecil dan piring pecah",
+      "overlay": "",
+      "durasi_detik": 4
+    },
+    {
+      "shot_id": "sh08",
+      "pathet": "nem",
+      "beat": "gara-gara",
+      "dialog_index": 5,
+      "tokoh": [
+        "bagong"
+      ],
+      "pose": "bagong_salto",
+      "gerak": "salto kaget karena piring mencolat",
+      "ekspresi": "kaget",
+      "latar": [
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "pan_kiri",
+      "musik": "gara_gara",
+      "sfx": "suara gebrakan",
+      "overlay": "",
+      "durasi_detik": 6
+    },
+    {
+      "shot_id": "sh09",
+      "pathet": "nem",
+      "beat": "gara-gara",
+      "dialog_index": 6,
+      "tokoh": [
+        "gareng"
+      ],
+      "pose": "gareng_pincang_masuk",
+      "gerak": "berjalan pincang panik keluar warung",
+      "ekspresi": "ketakutan",
+      "latar": [
+        "warung",
+        "tanah_kayu"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "gara_gara",
+      "sfx": "suara gemuruh kecil",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh10",
+      "pathet": "sanga",
+      "beat": "flashback",
+      "dialog_index": null,
+      "tokoh": [],
+      "pose": "segara_purba_layer",
+      "gerak": "lapisan tanah berubah menjadi dasar laut purba",
+      "ekspresi": "netral",
+      "latar": [
+        "segara_purba",
+        "langit_pucat"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "zoom_in",
+      "musik": "sanga",
+      "sfx": "suara ombak purba",
+      "overlay": "Jutaan tahun lalu",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh11",
+      "pathet": "sanga",
+      "beat": "flashback",
+      "dialog_index": 7,
+      "tokoh": [
+        "petruk"
+      ],
+      "pose": "petruk_menunjuk",
+      "gerak": "tangan panjang menunjuk lapisan tanah purba",
+      "ekspresi": "ilmiah serius",
+      "latar": [
+        "segara_purba"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "sanga",
+      "sfx": "",
+      "overlay": "Jutaan tahun lalu",
+      "durasi_detik": 6
+    },
+    {
+      "shot_id": "sh12",
+      "pathet": "sanga",
+      "beat": "flashback",
+      "dialog_index": 8,
+      "tokoh": [
+        "gareng"
+      ],
+      "pose": "gareng_pincang_duduk",
+      "gerak": "kepala miring melihat ke bawah",
+      "ekspresi": "penasaran",
+      "latar": [
+        "segara_purba"
+      ],
+      "kamera": "close_up",
+      "gerak_kamera": "diam",
+      "musik": "sanga",
+      "sfx": "",
+      "overlay": "Jutaan tahun lalu",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh13",
+      "pathet": "sanga",
+      "beat": "flashback",
+      "dialog_index": 9,
+      "tokoh": [
+        "petruk"
+      ],
+      "pose": "petruk_menunjuk",
+      "gerak": "mengangguk tegas menjelaskan sedimentasi",
+      "ekspresi": "tegas",
+      "latar": [
+        "segara_purba"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "sanga",
+      "sfx": "",
+      "overlay": "Jutaan tahun lalu",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh14",
+      "pathet": "sanga",
+      "beat": "kritik",
+      "dialog_index": 10,
+      "tokoh": [
+        "bagong"
+      ],
+      "pose": "bagong_nggleleng",
+      "gerak": "berdiri bulat dada dibeberkan meniru pejabat sombong",
+      "ekspresi": "sombong pura-pura",
+      "latar": [
+        "warung",
+        "bukit"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "zoom_in",
+      "musik": "sanga",
+      "sfx": "suara ketukan meja",
+      "overlay": "",
+      "durasi_detik": 6
+    },
+    {
+      "shot_id": "sh15",
+      "pathet": "sanga",
+      "beat": "kritik",
+      "dialog_index": 11,
+      "tokoh": [
+        "gareng"
+      ],
+      "pose": "gareng_pincang_duduk",
+      "gerak": "tangan cekot memegang jidat",
+      "ekspresi": "heran",
+      "latar": [
+        "warung"
+      ],
+      "kamera": "close_up",
+      "gerak_kamera": "diam",
+      "musik": "sanga",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh16",
+      "pathet": "sanga",
+      "beat": "kritik",
+      "dialog_index": 12,
+      "tokoh": [
+        "petruk"
+      ],
+      "pose": "petruk_menunjuk",
+      "gerak": "menyangkal dengan melambaikan tangan lurus",
+      "ekspresi": "protes",
+      "latar": [
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "sanga",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh17",
+      "pathet": "manyura",
+      "beat": "semar_masuk",
+      "dialog_index": null,
+      "tokoh": [
+        "semar"
+      ],
+      "pose": "semar_duduk",
+      "gerak": "masuk pelan, duduk berat, tangan di perut, menunduk",
+      "ekspresi": "tenang bijak",
+      "latar": [
+        "warung",
+        "tanah_kayu"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "pan_kanan",
+      "musik": "manyura",
+      "sfx": "Lo le lo le...",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh18",
+      "pathet": "manyura",
+      "beat": "semar",
+      "dialog_index": 13,
+      "tokoh": [
+        "semar"
+      ],
+      "pose": "semar_duduk",
+      "gerak": "kepala menengadah menatap tajam",
+      "ekspresi": "dualitas mesem dan nangis",
+      "latar": [
+        "warung"
+      ],
+      "kamera": "close_up",
+      "gerak_kamera": "zoom_in",
+      "musik": "manyura",
+      "sfx": "Prrrrt (kentut)",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh19",
+      "pathet": "manyura",
+      "beat": "semar",
+      "dialog_index": 14,
+      "tokoh": [
+        "semar"
+      ],
+      "pose": "semar_duduk",
+      "gerak": "suara rendah dari perut, tenang memutuskan",
+      "ekspresi": "berwibawa",
+      "latar": [
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "manyura",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh20",
+      "pathet": "manyura",
+      "beat": "parikan",
+      "dialog_index": 15,
+      "tokoh": [
+        "gareng"
+      ],
+      "pose": "gareng_pincang_duduk",
+      "gerak": "mengangguk sambil berparikan",
+      "ekspresi": "gembira",
+      "latar": [
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "manyura",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh21",
+      "pathet": "manyura",
+      "beat": "penutup",
+      "dialog_index": 16,
+      "tokoh": [
+        "waranggana"
+      ],
+      "pose": "kelir_warung",
+      "gerak": "suara Mbok Waranggana mengalun lembut",
+      "ekspresi": "tenang",
+      "latar": [
+        "kelir",
+        "daun_sage"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "zoom_out",
+      "musik": "tembang_penutup",
+      "sfx": "kecapi mengalun",
+      "overlay": "",
+      "durasi_detik": 5
+    },
+    {
+      "shot_id": "sh22",
+      "pathet": "manyura",
+      "beat": "penutup",
+      "dialog_index": 17,
+      "tokoh": [
+        "waranggana"
+      ],
+      "pose": "kelir_warung",
+      "gerak": "tembang penutup berlanjut",
+      "ekspresi": "damai",
+      "latar": [
+        "kelir",
+        "emas_gunungan"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "diam",
+      "musik": "tembang_penutup",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 4
+    },
+    {
+      "shot_id": "sh23",
+      "pathet": "manyura",
+      "beat": "petak_peta",
+      "dialog_index": null,
+      "tokoh": [],
+      "pose": "peta_menyala",
+      "gerak": "satu petak peta Nusantara menyala keemasan",
+      "ekspresi": "terang",
+      "latar": [
+        "peta",
+        "emas_gunungan"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "zoom_in",
+      "musik": "manyura",
+      "sfx": "suara kilau magis",
+      "overlay": "",
+      "durasi_detik": 4
+    },
+    {
+      "shot_id": "sh24",
+      "pathet": "manyura",
+      "beat": "gunungan_tutup",
+      "dialog_index": null,
+      "tokoh": [],
+      "pose": "gunungan_tertutup",
+      "gerak": "gunungan menutup rapat kembali ke tengah kelir",
+      "ekspresi": "tenang",
+      "latar": [
+        "kelir",
+        "gunungan",
+        "emas_gunungan"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "zoom_in",
+      "musik": "manyura",
+      "sfx": "suara kayu berderit halus",
+      "overlay": "",
+      "durasi_detik": 4
+    }
+  ]
+}
