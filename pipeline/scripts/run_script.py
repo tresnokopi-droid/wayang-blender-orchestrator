@@ -108,10 +108,9 @@ Struktur wajib, urut:
 4. pathet_manyura: Semar meredakan maksimal 2 baris, parikan dari riset, tembang penutup suara Mbok Waranggana, petak peta menyala, gunungan tutup
 
 Aturan:
-- Total 18 sampai 22 baris dialog (WAJIB tepat sekitar 20 baris!), total durasi 100 sampai 120 detik:
-  * pathet_nem: 6-7 baris
-  * gara-gara & pathet_sanga: 8-9 baris
-  * pathet_manyura: 4-5 baris
+- Total WAJIB 18 sampai 22 baris dialog (beri nomor urut 1 sampai selesai, idealnya sekitar 20 baris), total durasi 100 sampai 120 detik
+- Bagi secara proporsional di seluruh pathet dan beat wajib (warung_normal, hook, mitos, gara-gara, flashback, kritik, semar, penutup) tanpa ada bagian yang terburu-buru atau dipotong
+- Pastikan setiap baris dialog memiliki durasi_detik yang realistis (sekitar 4 sampai 7 detik) sehingga totalnya pas 100-120 detik
 - Bahasa 70% Indonesia, 25% ngoko, 5% krama pura-pura
 - Fakta inti tidak dibocorkan Petruk sebagai ceramah textbook di awal
 - Semar bicara paling sedikit, hanya di manyura
