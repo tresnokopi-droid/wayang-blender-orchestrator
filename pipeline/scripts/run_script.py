@@ -57,9 +57,13 @@ def call_gemini_with_fallback(prompt: str, key: str, models: list[str]) -> dict:
                 data = json.loads(r.read().decode("utf-8"))
             raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
             parsed = json.loads(clean_json_text(raw_text))
+            if isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
+                parsed = parsed[0]
+            if not isinstance(parsed, dict):
+                raise ValueError("Format JSON Gemini bukan object/dict")
             print(f"Berhasil dengan model: {model}")
             return parsed
-        except (urllib.error.HTTPError, urllib.error.URLError, KeyError, IndexError, json.JSONDecodeError) as e:
+        except (urllib.error.HTTPError, urllib.error.URLError, KeyError, IndexError, json.JSONDecodeError, ValueError) as e:
             print(f"Model {model} gagal ({e}), lanjut ke model cadangan...")
             last_err = e
     raise RuntimeError(f"Semua model Gemini gagal: {last_err}")
