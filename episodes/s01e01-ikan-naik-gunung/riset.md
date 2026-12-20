@@ -14,7 +14,7 @@ Ikan naik gunung sendiri karena air bah zaman dulu atau disebar oleh makhluk gai
 Pembangunan infrastruktur sering mengeruk bukit tanpa peduli sejarah bumi, sementara rakyat kecil yang rumahnya longsor disuruh pasrah menerima keadaan.
 
 ## Parikan awal
-Wedang kopi legi legi pinggir belumbang, Omah dhuwur dadi kali mergo klabang.
+​Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.
 
 ## Hook Bagong
 Wah, iwake mendaki, butuh bensin piro iki?
