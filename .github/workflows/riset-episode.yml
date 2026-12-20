@@ -1,0 +1,54 @@
+name: Riset Episode Warung Semar
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: ID episode
+        required: true
+        default: s01e01
+      judul:
+        description: Judul episode
+        required: true
+        default: Ikan Naik Gunung
+      topik:
+        description: Topik atau masalah episode
+        required: true
+        default: Fosil ikan ditemukan di bukit atau gunung
+      fakta_awal:
+        description: Fakta awal dari tracker
+        required: true
+        default: Fosil ikan di bukit karena dasar laut terangkat
+
+permissions:
+  contents: write
+
+jobs:
+  riset:
+    runs-on: ubuntu-latest
+    env:
+      SKIP_BLENDER: "1"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.6-flash,gemini-3-flash,gemini-2.5-flash-lite' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Jalankan agen riset
+        run: |
+          python pipeline/scripts/run_riset.py \
+            --episode-id "${{ inputs.episode_id }}" \
+            --judul "${{ inputs.judul }}" \
+            --topik "${{ inputs.topik }}" \
+            --fakta-awal "${{ inputs.fakta_awal }}"
+      - name: Validasi hasil riset
+        run: python pipeline/scripts/validate_riset.py --episode-id "${{ inputs.episode_id }}"
+      - name: Commit hasil riset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add episodes/
+          git diff --cached --quiet && echo "Tidak ada perubahan" && exit 0
+          git commit -m "riset: ${{ inputs.episode_id }} ${{ inputs.judul }}"
+          git push
