@@ -1,14 +1,14 @@
 {
   "episode_id": "s01e01",
   "judul": "Ikan Naik Gunung",
-  "fakta_inti": "Fosil ikan di puncak gunung ditemukan karena proses tektonik lempeng yang mengangkat dasar laut purba menjadi daratan tinggi.",
+  "fakta_inti": "Fosil ikan dan biota laut ditemukan di dataran tinggi atau pegunungan akibat proses tektonik pengangkatan kerak bumi (orogenesis) yang dulunya merupakan dasar laut purba.",
   "sumber": [
-    "Jurnal Geologi Indonesia: Pengangkatan Dasar Laut Purba",
-    "Buku Referensi Stratigrafi dan Paleontologi Nusantara"
+    "Museum Geologi Bandung - Koleksi Fosil Invertebrata Laut dan Stratigrafi Pegunungan Kendeng",
+    "Badan Geologi Kementerian ESDM - Peta Geologi Lembar terkait formasi batuan sedimen laut purba di daratan"
   ],
-  "mitos_awal": "Ikan di gunung naik sendiri karena banjir besar zaman dahulu atau sengaja dilepas oleh makhluk gaib penunggu hutan.",
-  "kritik_sosial": "Pembangunan infrastruktur merusak alam sering mengabaikan analisis dampak lingkungan, membuat warga kecil korban longsor sementara pejabat sibuk meresmikan prasasti di atas reruntuhan.",
-  "parikan_awal": "Kayu jati ditebang petani, nggawa suluh ning tengah alas. Wedang kopi dienteni, dalah runtuh ora krasa.",
-  "hook_bagong": "Wah, kowe kabeh pada nyangka iwak iki mlipir muncak nganggo ojek online, padahal asline dharatan iki sing mumbul dhuwur!",
+  "mitos_awal": "Ikan naik gunung sendiri karena air bah zaman dulu atau disebar oleh makhluk gaib penunggu puncak bukit.",
+  "kritik_sosial": "Pembangunan infrastruktur sering mengeruk bukit tanpa peduli sejarah bumi, sementara rakyat kecil yang rumahnya longsor disuruh pasrah menerima keadaan.",
+  "parikan_awal": "Wedang kopi legi legi pinggir belumbang, Omah dhuwur dadi kali mergo klabang.",
+  "hook_bagong": "Wah, iwake mendaki, butuh bensin piro iki?",
   "petak_peta": 1
 }

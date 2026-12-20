@@ -1,23 +1,23 @@
 # Riset s01e01: Ikan Naik Gunung
 
 ## Fakta inti
-Fosil ikan di puncak gunung ditemukan karena proses tektonik lempeng yang mengangkat dasar laut purba menjadi daratan tinggi.
+Fosil ikan dan biota laut ditemukan di dataran tinggi atau pegunungan akibat proses tektonik pengangkatan kerak bumi (orogenesis) yang dulunya merupakan dasar laut purba.
 
 ## Sumber
-- Jurnal Geologi Indonesia: Pengangkatan Dasar Laut Purba
-- Buku Referensi Stratigrafi dan Paleontologi Nusantara
+- Museum Geologi Bandung - Koleksi Fosil Invertebrata Laut dan Stratigrafi Pegunungan Kendeng
+- Badan Geologi Kementerian ESDM - Peta Geologi Lembar terkait formasi batuan sedimen laut purba di daratan
 
 ## Mitos awal
-Ikan di gunung naik sendiri karena banjir besar zaman dahulu atau sengaja dilepas oleh makhluk gaib penunggu hutan.
+Ikan naik gunung sendiri karena air bah zaman dulu atau disebar oleh makhluk gaib penunggu puncak bukit.
 
 ## Kritik sosial
-Pembangunan infrastruktur merusak alam sering mengabaikan analisis dampak lingkungan, membuat warga kecil korban longsor sementara pejabat sibuk meresmikan prasasti di atas reruntuhan.
+Pembangunan infrastruktur sering mengeruk bukit tanpa peduli sejarah bumi, sementara rakyat kecil yang rumahnya longsor disuruh pasrah menerima keadaan.
 
 ## Parikan awal
-Kayu jati ditebang petani, nggawa suluh ning tengah alas. Wedang kopi dienteni, dalah runtuh ora krasa.
+Wedang kopi legi legi pinggir belumbang, Omah dhuwur dadi kali mergo klabang.
 
 ## Hook Bagong
-Wah, kowe kabeh pada nyangka iwak iki mlipir muncak nganggo ojek online, padahal asline dharatan iki sing mumbul dhuwur!
+Wah, iwake mendaki, butuh bensin piro iki?
 
 ## Petak peta
 1
