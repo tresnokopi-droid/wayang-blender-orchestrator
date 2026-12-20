@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validator storyboard: cakupan dialog, durasi, beat visual, antawecana."""
+"""Validator storyboard: cakupan dialog, durasi, beat visual, antawecana, layer sah."""
 import argparse
 import json
 import pathlib
@@ -7,6 +7,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+VALID_LATAR = {"kelir", "warung", "pohon", "bukit", "segara_purba", "peta", "gunungan"}
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--episode-id", required=True)
 a = ap.parse_args()
@@ -33,7 +35,7 @@ if shots[0].get("beat") != "gunungan_buka":
 if shots[-1].get("beat") != "gunungan_tutup":
     sys.exit("Shot terakhir wajib gunungan_tutup")
 
-# Setiap baris dialog tepat satu shot
+# Setiap baris dialog tepat satu shot & durasi wajib persis sama dengan naskah
 naskah = json.loads((folder / "naskah.json").read_text(encoding="utf-8"))
 dialog = naskah.get("dialog", [])
 refs = [s.get("dialog_index") for s in shots if s.get("dialog_index") is not None]
@@ -42,6 +44,31 @@ if sorted(refs) != list(range(len(dialog))):
 total_naskah = sum(int(x.get("durasi_detik") or 0) for x in dialog if isinstance(x, dict))
 if abs(total - total_naskah) > 15:
     sys.exit(f"Durasi storyboard {total} jauh dari naskah {total_naskah}")
+
+for s in shots:
+    sid = s.get("shot_id")
+    idx = s.get("dialog_index")
+    # 1. Shot dialog durasinya wajib sama dengan durasi baris naskahnya
+    if isinstance(idx, int) and 0 <= idx < len(dialog):
+        d_naskah = int(dialog[idx].get("durasi_detik") or 0)
+        d_shot = int(s.get("durasi_detik") or 0)
+        if d_shot != d_naskah:
+            sys.exit(f"Durasi {sid} ({d_shot}d) tidak sama dengan dialog_index {idx} di naskah ({d_naskah}d)")
+    # 2. Shot flashback wajib ada overlay counter
+    if s.get("beat") == "flashback" and not str(s.get("overlay", "")).strip():
+        sys.exit(f"Shot flashback {sid} wajib memiliki overlay counter")
+    # 3. Beat kritik Bagong wajib pose bagong_meniru_penguasa
+    tokoh = s.get("tokoh") or []
+    is_bagong_kritik = s.get("beat") == "kritik" and (
+        "Bagong" in tokoh or (isinstance(idx, int) and 0 <= idx < len(dialog) and dialog[idx].get("tokoh") == "Bagong")
+    )
+    if is_bagong_kritik and s.get("pose") != "bagong_meniru_penguasa":
+        sys.exit(f"Shot kritik Bagong {sid} wajib pose bagong_meniru_penguasa, dapat: {s.get('pose')}")
+    # 4. Latar hanya dari daftar layer yang sah
+    latar = s.get("latar") or []
+    bad_latar = [l for l in latar if l not in VALID_LATAR]
+    if bad_latar:
+        sys.exit(f"Shot {sid} memakai latar tidak sah (token warna?): {bad_latar}. Layer sah: {sorted(VALID_LATAR)}")
 
 # Antawecana visual
 semua = json.dumps(shots, ensure_ascii=False).lower()
