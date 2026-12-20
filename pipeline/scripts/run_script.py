@@ -82,6 +82,7 @@ def main():
 
     riset = riset_file.read_text(encoding="utf-8")
     bible = read("BIBLE.md")
+    antawecana = read("docs/antawecana-punakawan.md")
     contract = read("pipeline/agents/episode/02-penulis.md")
     if not contract:
         for p in (ROOT / "pipeline/agents").rglob("02-penulis*"):
@@ -100,6 +101,8 @@ DILARANG membuat storyboard, scenes, shot list, judul YouTube, deskripsi, tags.
 
 === BIBLE ===
 {bible}
+=== ANTAWECANA PUNAKAWAN ===
+{antawecana}
 === KONTRAK AGEN PENULIS ===
 {contract}
 === RISET (satu-satunya sumber fakta) ===
@@ -120,11 +123,15 @@ Aturan:
 
 KUNCI KERAS, melanggar satu saja naskah ditolak validator:
 - Counter: DILARANG mengarang angka tahun. Pakai angka hanya bila ada di riset beserta sumbernya. Bila riset tidak menyebut angka, counter wajib persis "Jutaan tahun lalu".
-- Hook: baris Bagong beat hook wajib memakai hook_bagong dari riset PERSIS kata per kata, tidak ditambah tidak dikurang.
-- Kritik: Bagong beat kritik wajib MENIRU penguasa/developer/mandor menyuruh rakyat pasrah, register wajib "meniru_penguasa". Bagong tidak boleh ceramah membela rakyat secara langsung. Register meniru hanya milik Bagong, bukan Petruk.
-- Tamu: pathet nem wajib ada satu baris tokoh "Warga" beat "tamu" yang datang membawa masalah atau benda temuan ke warung. Warga bukan Punakawan.
-- Parikan: diucapkan Gareng di manyura beat "parikan", BUKAN Semar. Semar hanya kalimat penenang.
+- Hook: baris Bagong beat hook wajib memakai hook_bagong dari riset PERSIS kata per kata.
+- Kritik: Bagong beat kritik wajib MENIRU penguasa/developer/mandor menyuruh rakyat pasrah, register "meniru_penguasa". Register meniru hanya milik Bagong.
+- Tamu: pathet nem wajib satu baris tokoh "Warga" beat "tamu" membawa masalah atau benda temuan.
+- Parikan: diucapkan Gareng di manyura beat "parikan", BUKAN Semar.
 - Tembang penutup: minimal dua larik, menyebut bumi atau segara, dinyanyikan Mbok Waranggana.
+- Antawecana Semar: "Lo le lo le" dan "Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell" TIDAK PERNAH jadi satu rangkaian. Lo le lo le gumaman sendiri di momen terpisah. Blegegeg wajib didahului gumaman berat "HHMMM" seperti orang ngedhen: "HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell." Bukan mblegedug.
+- Panggilan: "nduk" hanya untuk anak perempuan, "anak prabu" hanya untuk Pandawa/keturunan raja. Keduanya dilarang di Warung Semar. Semar memanggil anaknya "le".
+- Struktur keluarga: Semar ayah, Gareng anak pertama, Petruk anak kedua, Bagong anak ragil. Adik memanggil kakak SELALU pakai nama, TIDAK PERNAH "Kang". Kakak memanggil adik juga pakai nama.
+- Penanda khas satu per tokoh: Gareng "nggih, nggih", Petruk "lho/lha", Bagong nggleleng. Kentut Semar maksimal sekali.
 
 Kembalikan HANYA JSON valid:
 {{
@@ -156,7 +163,8 @@ beat yang wajib ada: warung_normal, tamu, hook, mitos, gara-gara, flashback, kri
             f"Sesuaikan durasi_detik tiap baris (dan/atau jumlah baris) sehingga totalnya tepat 105-115 detik "
             f"dan jumlah baris 18-24, tanpa melanggar KUNCI KERAS (counter, hook_bagong persis, "
             f"Bagong kritik register meniru_penguasa, Warga beat tamu di nem, parikan milik Gareng di manyura, "
-            f"Semar maksimal 2 baris di manyura)."
+            f"Semar maksimal 2 baris di manyura dengan 'HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell.' tanpa 'lo le', "
+            f"tanpa kata 'Kang'/'nduk'/'anak prabu'/'mblegedug')."
         )
         hasil = call_gemini_with_fallback(revisi_prompt, key, models)
 
