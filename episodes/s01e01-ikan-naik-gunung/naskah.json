@@ -1,0 +1,155 @@
+{
+  "episode_id": "s01e01",
+  "judul": "Ikan Naik Gunung",
+  "total_durasi_detik": 115,
+  "counter": "45 juta tahun lalu",
+  "parikan": "Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.",
+  "tembang_penutup": "Bumi molah, manungsa tansah lumrah, kabeh mung titipan.",
+  "petak_peta": 1,
+  "dialog": [
+    {
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "tokoh": "Gareng",
+      "register": "tenang",
+      "dialog": "Warung Semar rame tenan dina iki, warga padha geger ana warta aneh ing dhuwur bukit.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "tokoh": "Petruk",
+      "register": "ilmiah",
+      "dialog": "Menurut laporan resmi dari badan geologi, warga menemukan fosil kerang dan biota laut di dataran tinggi.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "nem",
+      "beat": "hook",
+      "tokoh": "Bagong",
+      "register": "heboh",
+      "dialog": "Wah, iwake mendaki gunung, butuh bensin piro iki tekan dhuwur?",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "hook",
+      "tokoh": "Gareng",
+      "register": "penasaran",
+      "dialog": "Ora usah guyon, Gong. Iki perkara temenan sing nggawe geger.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "mitos",
+      "tokoh": "Gareng",
+      "register": "waspada",
+      "dialog": "Jarene wong sepuh, iwak munggah gunung kuwi amarga air bah jaman duka utawa disebar makhluk gaib.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "nem",
+      "beat": "mitos",
+      "tokoh": "Petruk",
+      "register": "formal",
+      "dialog": "Ah, mitos iku ora ilmiah. Tapi ya entahlah, mosok iya dasar laut bisa pindah sakti mandraguna?",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "nem",
+      "beat": "gara-gara",
+      "tokoh": "Bagong",
+      "register": "marah",
+      "dialog": "Ssst, deloken kuwi! Bukit mburi warung dikeruk traktor raksasa, lemah e longsor kabeh!",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "nem",
+      "beat": "gara-gara",
+      "tokoh": "Gareng",
+      "register": "panik",
+      "dialog": "Waduh, wedine omah warga sekitar melu ambruk katut lemah longsor!",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "sanga",
+      "beat": "flashback",
+      "tokoh": "Petruk",
+      "register": "akademis",
+      "dialog": "Mari kita tarik mundur waktu bumi bekerja lewat proses tektonik orogenesis purba.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "sanga",
+      "beat": "flashback",
+      "tokoh": "Gareng",
+      "register": "polos",
+      "dialog": "Lho, biyen kabeh iki bener-bener segara, Petruk?",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "sanga",
+      "beat": "flashback",
+      "tokoh": "Petruk",
+      "register": "meniru",
+      "dialog": "Bener sekali, lempeng bumi berbenturan, dasar laut terangkat jadi pegunungan megah.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "sanga",
+      "beat": "kritik",
+      "tokoh": "Bagong",
+      "register": "menyindir",
+      "dialog": "Pembangunan infrastruktur ngeruk bukit tanpa peduli sejarah bumi, giliran rakyat kecil longsor disuruh pasrah menerima keadaan.",
+      "durasi_detik": 7
+    },
+    {
+      "pathet": "sanga",
+      "beat": "kritik",
+      "tokoh": "Petruk",
+      "register": "birokrat",
+      "dialog": "Sesuai izin amdal, semua sudah sesuai prosedur administrasi pembangunan nasional.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "sanga",
+      "beat": "kritik",
+      "tokoh": "Gareng",
+      "register": "prihatin",
+      "dialog": "Prosedure bener, ning sing omah e ambruk sopo sing nanggung?",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "sanga",
+      "beat": "kritik",
+      "tokoh": "Bagong",
+      "register": "sinis",
+      "dialog": "Paling ya mung ganti rugi sak mareme sing duwe modal.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "manyura",
+      "beat": "semar",
+      "tokoh": "Semar",
+      "register": "wibawa",
+      "dialog": "Nduk, anak prabu, alam ora pernah salah, sing salah sing gawe aturan sak penake dhewe.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "manyura",
+      "beat": "semar",
+      "tokoh": "Semar",
+      "register": "wibawa",
+      "dialog": "Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "manyura",
+      "beat": "penutup",
+      "tokoh": "Mbok Waranggana",
+      "register": "tembang",
+      "dialog": "Bumi molah, manungsa tansah lumrah, kabeh mung titipan.",
+      "durasi_detik": 6
+    }
+  ]
+}
