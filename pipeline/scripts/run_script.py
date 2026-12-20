@@ -103,6 +103,7 @@ ATURAN WAJIB:
 3. Baris pertama dialog di pathet_nem WAJIB dari Bagong menggunakan hook_bagong dari riset.json.
 4. Sertakan parikan_awal dari riset.json di dalam dialog.
 5. Jangan melenceng dari fakta_inti dan kritik_sosial di riset.json.
+6. Jumlah dialog WAJIB minimal 8 sampai 12 baris (cukup untuk durasi ~90 detik dengan pergantian babak pathet_nem, pathet_sanga, dan pathet_manyura).
 
 Kembalikan HANYA JSON valid tanpa markdown dengan struktur persis:
 {{
