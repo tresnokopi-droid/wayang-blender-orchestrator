@@ -42,7 +42,7 @@ def clean_json_text(text: str) -> str:
 def call_gemini_with_fallback(prompt: str, key: str, models: list[str]) -> dict:
     last_err = None
     for model in models:
-        url = f"[https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
         body = json.dumps({
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
