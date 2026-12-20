@@ -1,0 +1,36 @@
+name: Script Episode Warung Semar
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: ID episode
+        required: true
+        default: s01e01
+
+permissions:
+  contents: write
+
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: ${{ vars.GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.6-flash,gemini-3-flash,gemini-2.5-flash-lite' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Jalankan agen script
+        run: python pipeline/scripts/run_script.py --episode-id "${{ inputs.episode_id }}"
+      - name: Validasi naskah
+        run: python pipeline/scripts/validate_script.py --episode-id "${{ inputs.episode_id }}"
+      - name: Commit hasil naskah
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add episodes/
+          git diff --cached --quiet && echo "Tidak ada perubahan" && exit 0
+          git commit -m "script: ${{ inputs.episode_id }}"
+          git push
