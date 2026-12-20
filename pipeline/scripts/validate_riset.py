@@ -16,4 +16,7 @@ for terlarang in ["narration_text","scenes","long","short","description","tags"]
         sys.exit(f"Agen melompat gate, field terlarang ada: {terlarang}")
 if not isinstance(d["sumber"], list) or len(d["sumber"]) < 1:
     sys.exit("Sumber fakta minimal satu")
+hook_words = len(str(d["hook_bagong"]).strip().split())
+if hook_words > 10:
+    sys.exit(f"Hook Bagong terlalu panjang ({hook_words} kata, maks 10 kata untuk ~4 detik)")
 print("Riset OK:", files[0], "| fakta:", d["fakta_inti"][:80])
