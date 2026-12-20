@@ -1,0 +1,65 @@
+{
+  "episode_id": "s01e01",
+  "judul": "Ikan Naik Gunung",
+  "durasi_target_detik": 90,
+  "petak_peta": 1,
+  "dialog": [
+    {
+      "line": 1,
+      "babak": "pathet_nem",
+      "tokoh": "Bagong",
+      "teks": "Wah, iwake mendaki, butuh bensin piro iki?",
+      "nada": "heboh",
+      "catatan": "Hook awal sesuai riset"
+    },
+    {
+      "line": 2,
+      "babak": "pathet_nem",
+      "tokoh": "Gareng",
+      "teks": "Weh, Bagong ngawur ae. Jarene warga, iwak iso munggah gunung dewe mergo disebar lelembut puncak bukit.",
+      "nada": "polos",
+      "catatan": "Mitos awal"
+    },
+    {
+      "line": 3,
+      "babak": "pathet_nem",
+      "tokoh": "Petruk",
+      "teks": "Sabar, jangan percaya takhayul. Menurut data riset geologi, itu fenomena alam biasa.",
+      "nada": "resmi",
+      "catatan": "Masuk data ilmiah"
+    },
+    {
+      "line": 4,
+      "babak": "pathet_sanga",
+      "tokoh": "Bagong",
+      "teks": "Biasa piye? Wong ndeso sing omahe longsor amarga bukit dikeruk developer malah dikongkon pasrah, lha kok iwak watu anteng neng dhuwur.",
+      "nada": "heboh",
+      "catatan": "Kritik sosial"
+    },
+    {
+      "line": 5,
+      "babak": "pathet_sanga",
+      "tokoh": "Petruk",
+      "teks": "Fosil ikan dan biota laut ditemukan di dataran tinggi atau pegunungan akibat proses tektonik pengangkatan kerak bumi atau orogenesis, mboten kok amarga disebar jin.",
+      "nada": "resmi",
+      "catatan": "Fakta inti"
+    },
+    {
+      "line": 6,
+      "babak": "pathet_sanga",
+      "tokoh": "Gareng",
+      "teks": "Oh, dadi biyen gunung kuwi dhasar segara purba sing kelambaran lempeng bumi manggon neng dhuwur?",
+      "nada": "polos",
+      "catatan": "Pemahaman Gareng"
+    },
+    {
+      "line": 7,
+      "babak": "pathet_manyura",
+      "tokoh": "Semar",
+      "teks": "Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana. Alam iki wis owah, nanging aja nganti manungsa sing ngrusak bumi malah nggawe rakyat cilik sengsara.",
+      "nada": "tenang",
+      "catatan": "Semar meredakan dengan parikan awal"
+    }
+  ],
+  "tembang_penutup": "Bumi gonjang-ganjing, segara mengalir dadi gunung, tansah eling sedulur kabeh."
+}
