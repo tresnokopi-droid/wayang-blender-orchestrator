@@ -26,12 +26,26 @@ def quantize(src, palette_hex, tmp):
     # kecilkan sisi panjang ke 1024, cukup untuk trace bersih
     img.thumbnail((1024, 1024), Image.LANCZOS)
     px = img.load()
+    # latar putih yang nyambung ke tepi gambar dibuang (flood fill),
+    # putih di dalam gambar, mis. kotak poleng, tetap dipertahankan
+    W, H = img.size
+    bgmask = bytearray(W * H)
+    stack = [(x, 0) for x in range(W)] + [(x, H - 1) for x in range(W)] + [(0, y) for y in range(H)] + [(W - 1, y) for y in range(H)]
+    while stack:
+        x, y = stack.pop()
+        if x < 0 or y < 0 or x >= W or y >= H or bgmask[y * W + x]:
+            continue
+        r, g, b, a = px[x, y]
+        if a >= 128 and not (r > 242 and g > 242 and b > 238):
+            continue
+        bgmask[y * W + x] = 1
+        stack += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
     out = Image.new("RGB", img.size, BG)
     op = out.load()
-    for y in range(img.height):
-        for x in range(img.width):
+    for y in range(H):
+        for x in range(W):
             r, g, b, a = px[x, y]
-            op[x, y] = BG if a < 128 else nearest((r, g, b), palette)
+            op[x, y] = BG if bgmask[y * W + x] else nearest((r, g, b), palette)
     out.save(tmp)
 
 def clean_svg(path, palette_hex):
@@ -58,8 +72,8 @@ try:
 except ImportError:
     sys.exit("vtracer belum terpasang: pip install vtracer pillow")
 inp = pathlib.Path(a.input); out = pathlib.Path(a.output); out.mkdir(parents=True, exist_ok=True)
-files = [inp] if inp.is_file() else sorted(inp.glob("*.png"))
-if not files: sys.exit(f"Tidak ada PNG di {inp}")
+files = [inp] if inp.is_file() else sorted([f for f in inp.iterdir() if f.suffix.lower() in (".png", ".jpg", ".jpeg")])
+if not files: sys.exit(f"Tidak ada gambar di {inp}")
 for f in files:
     tmp = out / (f.stem + "_quant.png")
     svg = out / (f.stem + ".svg")
