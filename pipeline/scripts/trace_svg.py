@@ -64,9 +64,14 @@ for f in files:
     tmp = out / (f.stem + "_quant.png")
     svg = out / (f.stem + ".svg")
     quantize(f, PALETTE[a.tokoh], tmp)
-    vtracer.convert_image_to_svg_py(str(tmp), str(svg), colormode="color", hierarchical="stacked",
-        mode="spline", filter_speckle=4, color_precision=6, layer_difference=16,
-        corner_threshold=60, length_threshold=4.0, max_iterations=10, splice_threshold=45, path_precision=3)
+    if hasattr(vtracer, "Config"):  # VTracer 1.0+
+        cfg = vtracer.Config()
+        cfg.palette = PALETTE[a.tokoh] + ["#FF00FF"]
+        cfg.convert_file(str(tmp), str(svg))
+    else:  # VTracer 0.6 lama
+        vtracer.convert_image_to_svg_py(str(tmp), str(svg), colormode="color", hierarchical="stacked",
+            mode="spline", filter_speckle=4, color_precision=6, layer_difference=16,
+            corner_threshold=60, length_threshold=4.0, max_iterations=10, splice_threshold=45, path_precision=3)
     clean_svg(svg, PALETTE[a.tokoh])
     tmp.unlink()
     print(f"{f.name} -> {svg.name} {svg.stat().st_size//1024} KB")
