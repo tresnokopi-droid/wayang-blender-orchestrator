@@ -1,0 +1,45 @@
+name: Trace SVG Aset
+on:
+  workflow_dispatch:
+    inputs:
+      tokoh:
+        description: "Palette yang dipakai"
+        required: true
+        type: choice
+        options: [semar, bagong, gareng, petruk, warga, latar]
+      input_path:
+        description: "Folder atau file PNG di repo, contoh assets/raw/bagong"
+        required: true
+        default: "assets/raw/bagong"
+      commit_hasil:
+        description: "Commit SVG ke repo setelah trace"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang VTracer
+        run: pip install vtracer pillow
+      - name: Trace PNG jadi SVG palette terkunci
+        run: python pipeline/scripts/trace_svg.py --tokoh "${{ inputs.tokoh }}" --input "${{ inputs.input_path }}" --output "assets/svg/${{ inputs.tokoh }}"
+      - name: Upload hasil untuk dicek
+        uses: actions/upload-artifact@v4
+        with:
+          name: svg-${{ inputs.tokoh }}
+          path: assets/svg/${{ inputs.tokoh }}/*.svg
+      - name: Commit hasil bila diminta
+        if: ${{ inputs.commit_hasil }}
+        run: |
+          git config user.name "warung-semar-bot"
+          git config user.email "bot@warung-semar.local"
+          git add assets/svg/
+          git diff --cached --quiet || git commit -m "trace svg ${{ inputs.tokoh }}"
+          git push
