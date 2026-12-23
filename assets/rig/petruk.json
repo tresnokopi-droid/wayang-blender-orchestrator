@@ -1,0 +1,54 @@
+{
+  "tokoh": "petruk",
+  "versi": 1,
+  "kanvas": {
+    "lebar": 432,
+    "tinggi": 768
+  },
+  "folder_svg": "assets/svg/petruk/",
+  "lapisan_belakang_ke_depan": [
+    "kaki_kiri",
+    "kaki_kanan",
+    "kain_bawah",
+    "badan",
+    "kepala",
+    "hidung",
+    "lengan_atas_kanan",
+    "lengan_bawah_kanan",
+    "lengan_atas_kiri",
+    "lengan_bawah_kiri"
+  ],
+  "pivot_persen": {
+    "bahu_kanan": [
+      33.8,
+      31.3
+    ],
+    "siku_kanan": [
+      21.1,
+      47.4
+    ],
+    "bahu_kiri": [
+      62.3,
+      30.2
+    ],
+    "siku_kiri": [
+      78.2,
+      46.4
+    ],
+    "kepala": [
+      47.5,
+      26.3
+    ]
+  },
+  "hierarki": {
+    "lengan_bawah_kanan": "anak lengan_atas_kanan, terkunci siku kanan, putar mandiri",
+    "lengan_bawah_kiri": "anak lengan_atas_kiri, terkunci siku kiri, putar mandiri"
+  },
+  "semua_lengan_di_depan": true,
+  "hierarki_tambahan": {
+    "hidung": "anak kepala"
+  },
+  "belum_ada": [
+    "kantong_bolong"
+  ]
+}
