@@ -1,0 +1,48 @@
+{
+  "tokoh": "bagong",
+  "versi": 1,
+  "kanvas": {
+    "lebar": 432,
+    "tinggi": 768
+  },
+  "folder_svg": "assets/svg/bagong/",
+  "lapisan_belakang_ke_depan": [
+    "kaki_kiri",
+    "kaki_kanan",
+    "kain",
+    "badan",
+    "kepala",
+    "kalung",
+    "lengan_atas_kanan",
+    "lengan_bawah_kanan",
+    "lengan_atas_kiri",
+    "lengan_bawah_kiri"
+  ],
+  "pivot_persen": {
+    "bahu_kanan": [
+      27.5,
+      36.3
+    ],
+    "siku_kanan": [
+      16.4,
+      53.8
+    ],
+    "bahu_kiri": [
+      66.3,
+      38.8
+    ],
+    "siku_kiri": [
+      75.2,
+      54.7
+    ],
+    "kepala": [
+      49.1,
+      30.7
+    ]
+  },
+  "hierarki": {
+    "lengan_bawah_kanan": "anak lengan_atas_kanan, terkunci siku kanan, putar mandiri",
+    "lengan_bawah_kiri": "anak lengan_atas_kiri, terkunci siku kiri, putar mandiri"
+  },
+  "semua_lengan_di_depan": true
+}
