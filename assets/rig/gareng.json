@@ -1,0 +1,47 @@
+{
+  "tokoh": "gareng",
+  "versi": 1,
+  "kanvas": {
+    "lebar": 432,
+    "tinggi": 768
+  },
+  "folder_svg": "assets/svg/gareng/",
+  "lapisan_belakang_ke_depan": [
+    "kaki_kiri",
+    "kaki_kanan",
+    "kain_bawah",
+    "badan",
+    "kepala",
+    "lengan_atas_kanan",
+    "lengan_bawah_kanan",
+    "lengan_atas_kiri",
+    "lengan_bawah_kiri"
+  ],
+  "pivot_persen": {
+    "bahu_kanan": [
+      31.0,
+      36.3
+    ],
+    "siku_kanan": [
+      10.2,
+      48.3
+    ],
+    "bahu_kiri": [
+      68.3,
+      38.0
+    ],
+    "siku_kiri": [
+      85.0,
+      50.7
+    ],
+    "kepala": [
+      52.3,
+      31.4
+    ]
+  },
+  "hierarki": {
+    "lengan_bawah_kanan": "anak lengan_atas_kanan, terkunci siku kanan, putar mandiri",
+    "lengan_bawah_kiri": "anak lengan_atas_kiri, terkunci siku kiri, putar mandiri"
+  },
+  "semua_lengan_di_depan": true
+}
