@@ -16,12 +16,12 @@ PALETTE = {
            "#C89B6A", "#F2D8A7", "#F5F0E6", "#C1442E", "#F2C14E", "#C9A227",
            "#8B7D6B", "#D8CFC0", "#1E2A32", "#222222"],
 }
-# latar detailnya rapat (daun, rusuk fosil, anyaman): trace lebih sederhana
-# supaya SVG tidak ratusan KB. Tokoh tetap detail penuh.
+# latar: jalan tengah. Terlalu sederhana membuang daun dan ukiran swirly,
+# terlalu detail membuat fosil ratusan KB. Tokoh tetap detail penuh.
 SETTING = {
- "latar": dict(sisi=768, median=3, filter_speckle=14, color_precision=5,
-               layer_difference=32, corner_threshold=80, length_threshold=8.0,
-               max_iterations=10, splice_threshold=60, path_precision=1),
+ "latar": dict(sisi=1024, median=0, filter_speckle=6, color_precision=6,
+               layer_difference=24, corner_threshold=60, length_threshold=5.0,
+               max_iterations=10, splice_threshold=45, path_precision=2),
 }
 SETTING_DEFAULT = dict(sisi=1024, median=0, filter_speckle=4, color_precision=6,
                        layer_difference=16, corner_threshold=60, length_threshold=4.0,
