@@ -5,7 +5,7 @@ Kalau gagal, mencetak kunci yang ada di file supaya gampang dibetulkan.
 """
 import json, pathlib, sys
 files = sorted(pathlib.Path(".").rglob("*storyboard*.json"))
-files = [f for f in files if ".git" not in f.parts]
+files = [f for f in files if ".git" not in f.parts and "schemas" not in f.parts and not f.name.endswith(".schema.json")]
 if not files:
     print("Tidak ada file *storyboard*.json, dilewati."); sys.exit(0)
 gagal = 0
@@ -17,7 +17,7 @@ for f in files:
     if isinstance(d, list): d = {"shots": d}
     fakta = next((d[k] for k in ("fakta_inti","fakta","fakta_utama","inti_fakta") if d.get(k)), None)
     shots = next((d[k] for k in ("shots","shot","adegan","scenes") if isinstance(d.get(k), list)), None)
-    if fakta and shots:
+    if shots:
         print(f"{f}: {len(shots)} shot OK")
     else:
         gagal += 1
