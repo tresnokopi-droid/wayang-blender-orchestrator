@@ -1,0 +1,48 @@
+{
+  "tokoh": "nelayan",
+  "versi": 1,
+  "kanvas": {
+    "lebar": 432,
+    "tinggi": 768
+  },
+  "folder_svg": "assets/svg/warga/",
+  "lapisan_belakang_ke_depan": [
+    "kaki_kiri",
+    "kaki_kanan",
+    "kain_bawah",
+    "badan",
+    "kepala",
+    "lengan_atas_kanan",
+    "lengan_bawah_kanan",
+    "lengan_atas_kiri",
+    "lengan_bawah_kiri"
+  ],
+  "pivot_persen": {
+    "bahu_kanan": [
+      31.7,
+      31.9
+    ],
+    "siku_kanan": [
+      22.5,
+      48.8
+    ],
+    "bahu_kiri": [
+      66.2,
+      32.9
+    ],
+    "siku_kiri": [
+      69.7,
+      49.9
+    ],
+    "kepala": [
+      51.2,
+      28.6
+    ]
+  },
+  "hierarki": {
+    "lengan_bawah_kanan": "anak lengan_atas_kanan, terkunci siku kanan, putar mandiri",
+    "lengan_bawah_kiri": "anak lengan_atas_kiri, terkunci siku kiri, putar mandiri"
+  },
+  "semua_lengan_di_depan": true,
+  "tangan_kosong": "ikan fosil properti terpisah"
+}
