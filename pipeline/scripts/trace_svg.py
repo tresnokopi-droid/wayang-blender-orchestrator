@@ -14,7 +14,7 @@ PALETTE = {
  "warga": ["#8B6B4A", "#F2D8A7", "#7A4A2B", "#222222"],
  "latar": ["#6F8F5A", "#4E7A51", "#5F7350", "#7A4A2B", "#6B4A2F", "#A67C52",
            "#C89B6A", "#F2D8A7", "#F5F0E6", "#C1442E", "#F2C14E", "#C9A227",
-           "#8B7D6B", "#D8CFC0", "#1E2A32", "#222222"],
+           "#8B7D6B", "#D8CFC0", "#0E4D4E", "#0E6B6B", "#14919B", "#1E2A32", "#222222"],
 }
 # latar: jalan tengah. Terlalu sederhana membuang daun dan ukiran swirly,
 # terlalu detail membuat fosil ratusan KB. Tokoh tetap detail penuh.
