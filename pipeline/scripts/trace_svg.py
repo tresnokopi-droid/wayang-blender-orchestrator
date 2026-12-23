@@ -4,7 +4,7 @@ Pakai: python pipeline/scripts/trace_svg.py --tokoh bagong --input assets/raw/ba
 Input boleh satu file PNG atau folder berisi PNG.
 """
 import argparse, pathlib, re, sys
-from PIL import Image
+from PIL import Image, ImageFilter
 
 PALETTE = {
  "semar": ["#F5F0E6", "#222222", "#C9A227"],
@@ -12,19 +12,35 @@ PALETTE = {
  "gareng": ["#8B6B4A", "#5F7350", "#E8DCC3", "#222222"],
  "petruk": ["#E9C46A", "#264653", "#B23A2E", "#222222"],
  "warga": ["#8B6B4A", "#F2D8A7", "#7A4A2B", "#222222"],
- "latar": ["#6F8F5A", "#5F7350", "#7A4A2B", "#F2D8A7", "#1E2A32", "#222222", "#C9A227", "#F5F0E6"],
+ "latar": ["#6F8F5A", "#4E7A51", "#5F7350", "#7A4A2B", "#6B4A2F", "#A67C52",
+           "#C89B6A", "#F2D8A7", "#F5F0E6", "#C1442E", "#F2C14E", "#C9A227",
+           "#8B7D6B", "#D8CFC0", "#1E2A32", "#222222"],
 }
+# latar detailnya rapat (daun, rusuk fosil, anyaman): trace lebih sederhana
+# supaya SVG tidak ratusan KB. Tokoh tetap detail penuh.
+SETTING = {
+ "latar": dict(sisi=768, median=3, filter_speckle=14, color_precision=5,
+               layer_difference=32, corner_threshold=80, length_threshold=8.0,
+               max_iterations=10, splice_threshold=60, path_precision=1),
+}
+SETTING_DEFAULT = dict(sisi=1024, median=0, filter_speckle=4, color_precision=6,
+                       layer_difference=16, corner_threshold=60, length_threshold=4.0,
+                       max_iterations=10, splice_threshold=45, path_precision=3)
 BG = (255, 0, 255)  # magenta penanda latar transparan, dibuang dari SVG
 
 def hex_rgb(h): return tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
 def nearest(rgb, palette):
     return min(palette, key=lambda c: sum((a-b)**2 for a, b in zip(rgb, c)))
 
-def quantize(src, palette_hex, tmp):
+def quantize(src, palette_hex, tmp, setting):
     palette = [hex_rgb(h) for h in palette_hex]
     img = Image.open(src).convert("RGBA")
-    # kecilkan sisi panjang ke 1024, cukup untuk trace bersih
-    img.thumbnail((1024, 1024), Image.LANCZOS)
+    # kecilkan sisi panjang, cukup untuk trace bersih
+    img.thumbnail((setting["sisi"], setting["sisi"]), Image.LANCZOS)
+    if setting["median"]:
+        # haluskan noise JPEG dan bintik kecil sebelum dikunci ke palette,
+        # ini yang paling banyak memangkas path kecil di daun dan fosil
+        img = img.filter(ImageFilter.MedianFilter(setting["median"]))
     px = img.load()
     # latar putih yang nyambung ke tepi gambar dibuang (flood fill),
     # putih di dalam gambar, mis. kotak poleng, tetap dipertahankan
@@ -74,18 +90,30 @@ except ImportError:
 inp = pathlib.Path(a.input); out = pathlib.Path(a.output); out.mkdir(parents=True, exist_ok=True)
 files = [inp] if inp.is_file() else sorted([f for f in inp.iterdir() if f.suffix.lower() in (".png", ".jpg", ".jpeg")])
 if not files: sys.exit(f"Tidak ada gambar di {inp}")
+setting = SETTING.get(a.tokoh, SETTING_DEFAULT)
 for f in files:
     tmp = out / (f.stem + "_quant.png")
     svg = out / (f.stem + ".svg")
-    quantize(f, PALETTE[a.tokoh], tmp)
+    quantize(f, PALETTE[a.tokoh], tmp, setting)
     if hasattr(vtracer, "Config"):  # VTracer 1.0+
         cfg = vtracer.Config()
         cfg.palette = PALETTE[a.tokoh] + ["#FF00FF"]
+        for kunci in ("filter_speckle", "color_precision", "layer_difference",
+                      "corner_threshold", "length_threshold", "max_iterations",
+                      "splice_threshold", "path_precision"):
+            if hasattr(cfg, kunci):
+                setattr(cfg, kunci, setting[kunci])
         cfg.convert_file(str(tmp), str(svg))
     else:  # VTracer 0.6 lama
         vtracer.convert_image_to_svg_py(str(tmp), str(svg), colormode="color", hierarchical="stacked",
-            mode="spline", filter_speckle=4, color_precision=6, layer_difference=16,
-            corner_threshold=60, length_threshold=4.0, max_iterations=10, splice_threshold=45, path_precision=3)
+            mode="spline", filter_speckle=setting["filter_speckle"],
+            color_precision=setting["color_precision"],
+            layer_difference=setting["layer_difference"],
+            corner_threshold=setting["corner_threshold"],
+            length_threshold=setting["length_threshold"],
+            max_iterations=setting["max_iterations"],
+            splice_threshold=setting["splice_threshold"],
+            path_precision=setting["path_precision"])
     clean_svg(svg, PALETTE[a.tokoh])
     tmp.unlink()
     print(f"{f.name} -> {svg.name} {svg.stat().st_size//1024} KB")
