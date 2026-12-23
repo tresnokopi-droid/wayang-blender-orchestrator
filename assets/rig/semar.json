@@ -1,0 +1,63 @@
+{
+  "tokoh": "semar",
+  "versi": 1,
+  "kanvas": {
+    "lebar": 432,
+    "tinggi": 768
+  },
+  "folder_svg": "assets/svg/semar/",
+  "lapisan_belakang_ke_depan": [
+    "kaki_kiri",
+    "kaki_kanan",
+    "kain",
+    "badan",
+    "kepala",
+    "lengan_atas_kanan",
+    "lengan_bawah_kanan",
+    "lengan_atas_kiri",
+    "lengan_bawah_kiri"
+  ],
+  "pivot_persen": {
+    "bahu_kanan": [
+      42.5,
+      34.5
+    ],
+    "siku_kanan": [
+      42.5,
+      52
+    ],
+    "bahu_kiri": [
+      74,
+      36
+    ],
+    "siku_kiri": [
+      86.8,
+      51
+    ],
+    "kepala": [
+      62,
+      34
+    ]
+  },
+  "hierarki": {
+    "lengan_bawah_kanan": "anak lengan_atas_kanan, terkunci siku kanan, putar mandiri",
+    "lengan_bawah_kiri": "anak lengan_atas_kiri, terkunci siku kiri, putar mandiri"
+  },
+  "semua_lengan_di_depan": true,
+  "rentang_aman_derajat": {
+    "kepala": [
+      -46,
+      27
+    ]
+  },
+  "batas_produksi_derajat": {
+    "kepala": [
+      -30,
+      20
+    ]
+  },
+  "file_khusus": {
+    "lengan_bawah_kiri": "semar__lengan_bawah_kiri_buka__v1.svg",
+    "lengan_bawah_kanan": "semar__lengan_bawah_kanan_tunjuk__v1.svg"
+  }
+}
