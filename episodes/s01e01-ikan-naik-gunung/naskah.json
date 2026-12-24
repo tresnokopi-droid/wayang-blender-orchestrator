@@ -4,7 +4,7 @@
   "total_durasi_detik": 105,
   "counter": "Jutaan tahun lalu",
   "parikan": "Mangan kupat dicampur santen, Iwak segara kok ana ing gunung?",
-  "tembang_penutup": "Bumi gedhe saksenono, segara lan gunung dadi saksi",
+  "tembang_penutup": "Bumi andhar wiyar, segara kidul dadi dharatan.",
   "petak_peta": 1,
   "dialog": [
     {
@@ -12,15 +12,15 @@
       "beat": "warung_normal",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Nggih, nggih... warunge adem banget dina iki, Petruk.",
+      "dialog": "Nggih, nggih... iki warung sedina-dina sepi temen, Petruk?",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "tamu",
       "tokoh": "Warga",
-      "register": "panik",
-      "dialog": "Lapor, warga nemu fosil iwak segara aneh neng dhuwur bukit!",
+      "register": "biasa",
+      "dialog": "Gareng, aku nemokake watu bentuk iwak aneh ning dhuwur bukit!",
       "durasi_detik": 8
     },
     {
@@ -36,7 +36,7 @@
       "beat": "mitos",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Lha, lha... iwak iku jelmaan kutukan dewa wektu banyu gedhe numpes gunung.",
+      "dialog": "Lha, lha... apa iki kutukan dewa pas banyu segara munggah?",
       "durasi_detik": 6
     },
     {
@@ -44,15 +44,15 @@
       "beat": "mitos",
       "tokoh": "Petruk",
       "register": "resmi",
-      "dialog": "Lho, mitos iku kudu dibuktike nganggo data ilmiah Badan Geologi, Gareng.",
+      "dialog": "Lho, mitos iku ora cocog karo data sing ana.",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "gara-gara",
       "tokoh": "Bagong",
-      "register": "nggleleng",
-      "dialog": "Wah, gunung mau arep njeblug! Layu kabeh iki, mlayu-mlayu!",
+      "register": "cempreng",
+      "dialog": "Awas, gunung mau arep njeblug, mlayu kabeh!",
       "durasi_detik": 7
     },
     {
@@ -60,15 +60,15 @@
       "beat": "gara-gara",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Nggih, nggih... aja kesusu nabrak warung, Bagong!",
+      "dialog": "Wah, Bagong malah nari ora genah.",
       "durasi_detik": 5
     },
     {
       "pathet": "sanga",
       "beat": "flashback",
       "tokoh": "Petruk",
-      "register": "ilmiah",
-      "dialog": "Berdasarkan Badan Geologi Kementerian ESDM Formasi Karangsambung Kebumen 2018.",
+      "register": "resmi",
+      "dialog": "Proses alam njalari dharatan keangkat saka dhasar segara purba.",
       "durasi_detik": 8
     },
     {
@@ -76,7 +76,7 @@
       "beat": "flashback",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Nggih, nggih... bener ta iku dadi dhuwur kaya ngene?",
+      "dialog": "Dadi biyen kabeh iki bener-bener segara jeru?",
       "durasi_detik": 6
     },
     {
@@ -84,7 +84,7 @@
       "beat": "flashback",
       "tokoh": "Petruk",
       "register": "resmi",
-      "dialog": "Proses tektonik ngangkat kerak bumi saka dhasar laut purba.",
+      "dialog": "Bener, lapisan bumi ngalami owah-owahan tektonik sing gedhe.",
       "durasi_detik": 6
     },
     {
@@ -100,7 +100,7 @@
       "beat": "kritik",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Lha kok malah kon pasrah, Bagong?",
+      "dialog": "Lha kok pembangunane ora ngurus lingkungan?",
       "durasi_detik": 5
     },
     {
@@ -108,7 +108,7 @@
       "beat": "kritik",
       "tokoh": "Petruk",
       "register": "resmi",
-      "dialog": "Pembangunan tanpa amdal mung nggawe cilaka rakyat.",
+      "dialog": "Iki mung masalah izin proyek sing kepeksa.",
       "durasi_detik": 5
     },
     {
@@ -124,7 +124,7 @@
       "beat": "semar",
       "tokoh": "Semar",
       "register": "berat",
-      "dialog": "Le, kabeh owah-owahan bumi iki wis garis alam.",
+      "dialog": "Le, kabeh iki mung tatanan alam, aja padha daksiwa marang bumi.",
       "durasi_detik": 5
     },
     {
@@ -140,7 +140,7 @@
       "beat": "penutup",
       "tokoh": "Mbok Waranggana",
       "register": "tembang",
-      "dialog": "Bumi gedhe saksenono, segara lan gunung dadi saksi",
+      "dialog": "Bumi andhar wiyar,",
       "durasi_detik": 5
     },
     {
@@ -148,7 +148,7 @@
       "beat": "penutup",
       "tokoh": "Mbok Waranggana",
       "register": "tembang",
-      "dialog": "Tulus raga lan jiwa",
+      "dialog": "segara kidul dadi dharatan.",
       "durasi_detik": 3
     }
   ]
