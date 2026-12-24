@@ -39,12 +39,12 @@ Dialog hanya dirujuk lewat dialog_index, urut dari 0 sesuai naskah.
 {antawecana}
 === PALETTE ===
 {palette}
+=== KOREOGRAFI DARI RISET (satu-satunya sumber gerak) ===
+{koreografi}
+=== MUSIK DARI RISET (satu-satunya sumber musik) ===
+{musik_riset}
 === NASKAH (satu-satunya sumber dialog) ===
 {naskah}
-=== KOREOGRAFI DARI RISET ===
-{koreografi}
-=== MUSIK DARI RISET ===
-{musik_riset}
 
 Struktur shot wajib, urut:
 1. gunungan_buka: gunungan membuka, kelir warung muncul, tanpa dialog
@@ -62,30 +62,34 @@ Aturan:
 - Setiap baris dialog naskah dirujuk tepat satu shot, tidak ada yang hilang, tidak ada yang dobel
 - Shot tanpa dialog hanya untuk gunungan_buka, gara-gara visual, flashback visual, semar_masuk, petak_peta, gunungan_tutup. dialog_index diisi null
 - Pose memakai pola tokoh_pose, contoh semar_duduk, gareng_pincang_masuk, petruk_menunjuk, bagong_nggleleng, bagong_meniru_penguasa, warga_membawa_fosil
-- Gerak khas wajib terlihat: Gareng pincang dan tangan cekot, Petruk menunjuk pakai tangan, hidungnya kaku tidak dianimasikan, Bagong nggleleng, Semar duduk berat tangan di perut
+- Gerak WAJIB diambil dari blok koreografi riset: solah per tokoh, dua_tangan, gara_gara, momen_khas. DILARANG mengarang gerak di luar riset
+- Tokoh masuk dan keluar disabet dari sisi kelir lalu ditancap, TIDAK fade. Sebut sisi masuknya di gerak
+- Dua lengan bergerak: isi tangan_memimpin dan tangan_pendamping per shot dari dua_tangan riset
+- Hidung Petruk kaku ikut kepala, TIDAK dianimasikan, jangan tulis gerak hidung
+- Keprak dan dhodhog dari riset diisi ke field keprak pada shot masuk, kaget, dan ganti pathet, selain itu kosong
 - "Lo le lo le" dan blegegeg TIDAK PERNAH satu shot. Lo le lo le di shot semar_masuk sebagai sfx. Blegegeg di shot dialog Semar, didahului HHMMM, kentut sebagai sfx terpisah di shot yang sama atau sesudahnya
 - Kamera sederhana: wide, medium, close_up, insert. Satu gerak kamera per shot: diam, pan_kiri, pan_kanan, zoom_in, zoom_out, goyang_gara_gara
 - Layer latar disebut eksplisit: kelir, warung, pohon, bukit, segara_purba, peta, gunungan
-- Musik memakai nama dari riset persis: pembuka talu atau ayak_nem, gara-gara wajib goro_goro, manyura wajib ayak_manyura, penutup tembang_penutup
-- Setiap shot dialog wajib isi tangan_memimpin dan tangan_pendamping sesuai koreografi riset, dua tangan dirancang, bukan satu
-- Minimal satu shot isi keprak sesuai riset
-- Tokoh masuk disabet dari sisi kelir, DILARANG fade
-- Isi field laras dari blok musik riset
+- Musik WAJIB dari blok musik riset, sebut jenis gendhingnya persis: talu, ayak_nem, srepeg_nem, sampak, goro_goro, srepeg_sanga, ada_ada, ladrang_manyura, tembang_penutup, ayak_manyura
+- gunungan_buka memakai talu lalu ayak_nem, gara-gara memakai goro_goro, gunungan_tutup memakai ayak_manyura
+- Sulukan pathetan riset masuk field sfx pada shot pertama tiap pathet
 
 Kembalikan HANYA JSON valid:
 {{
   "episode_id": "{a.episode_id}",
   "judul": "{a.judul}",
-  "total_durasi_detik": 110, "laras": "laras dari riset",
+  "total_durasi_detik": 110, "laras": "dari riset",
   "shots": [
     {{"shot_id": "sh01", "pathet": "nem", "beat": "gunungan_buka", "dialog_index": null,
       "tokoh": [], "pose": "gunungan_terbuka", "gerak": "...", "ekspresi": "...",
       "latar": ["kelir", "gunungan"], "kamera": "wide", "gerak_kamera": "zoom_out",
-      "musik": "talu", "sfx": "", "overlay": "", "tangan_memimpin": "", "tangan_pendamping": "", "keprak": "", "durasi_detik": 3}}
+      "musik": "talu", "sfx": "", "overlay": "", "durasi_detik": 3,
+      "tangan_memimpin": "", "tangan_pendamping": "", "keprak": ""}}
   ]
 }}
 beat visual wajib ada: gunungan_buka, gara-gara, flashback, semar_masuk, petak_peta, gunungan_tutup."""
 (folder / "prompt_storyboard.md").write_text(prompt, encoding="utf-8")
+print("Prompt disimpan ke", folder / "prompt_storyboard.md")
 hasil=None; last_err=None
 for model in MODELS:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
@@ -105,30 +109,8 @@ for model in MODELS:
         last_err = e
 if hasil is None:
     sys.exit(f"Semua model Gemini gagal: {last_err}")
-# Kunci durasi: dialog ikut naskah persis, visual dapat sisa jatah
-naskah_data = json.loads(naskah)
-dialog_naskah = naskah_data.get("dialog", [])
-shots = hasil.get("shots", [])
-for sh in shots:
-    idx = sh.get("dialog_index")
-    if isinstance(idx, int) and 0 <= idx < len(dialog_naskah):
-        sh["durasi_detik"] = dialog_naskah[idx].get("durasi_detik", 5)
-visual = [sh for sh in shots if sh.get("dialog_index") is None]
-total_dialog = sum(x.get("durasi_detik", 0) for x in dialog_naskah)
-jatah_visual = max(len(visual), 115 - total_dialog)
-if visual:
-    bobot = [max(1, sh.get("durasi_detik", 2)) for sh in visual]
-    skala = jatah_visual / sum(bobot)
-    sisa = jatah_visual
-    for i, sh in enumerate(visual):
-        if i == len(visual) - 1:
-            sh["durasi_detik"] = max(1, sisa)
-        else:
-            sh["durasi_detik"] = max(1, round(bobot[i] * skala))
-            sisa -= sh["durasi_detik"]
-hasil["total_durasi_detik"] = sum(sh.get("durasi_detik", 0) for sh in shots)
-print(f"Durasi dikunci: dialog {total_dialog}d + visual {jatah_visual}d = {hasil['total_durasi_detik']}d, {len(shots)} shot")
 (folder / "storyboard.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
+naskah_data = json.loads(naskah)
 dialog = naskah_data.get("dialog", [])
 lines = [f"# Storyboard {a.episode_id}: {a.judul}", ""]
 for s in hasil.get("shots", []):
