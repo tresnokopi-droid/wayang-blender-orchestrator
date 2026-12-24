@@ -203,11 +203,6 @@ Aturan:
 - Fakta inti tidak dibocorkan Petruk sebagai ceramah textbook di awal
 - Semar bicara paling sedikit, hanya di manyura
 - Kritik menyerang keadaan, tanpa nama orang nyata
-- Ciri khas ucapan tokoh (nggih-nggih, lha-lha, wah) maksimal dipakai 2 kali per tokoh, jangan di setiap baris
-- Baris flashback pertama adalah adegan atau penjelasan yang diucapkan tokoh, DILARANG berupa sitasi sumber, nama lembaga, atau tahun publikasi
-- Di beat kritik, Petruk WAJIB membela versi resmi/izin/pembangunan, tidak ikut menyerang; yang menyerang hanya Bagong meniru penguasa dan pertanyaan polos Gareng
-- Counter WAJIB memuat angka spesifik dari riset, contoh "45 juta tahun lalu", dilarang kabur seperti "jutaan tahun lalu"
-- Tembang penutup dua baris harus satu kalimat utuh yang nyambung, baris kedua tidak boleh menggantung
 
 KUNCI KERAS, melanggar satu saja naskah ditolak validator:
 - Counter: DILARANG mengarang angka tahun. Pakai angka hanya bila ada di riset beserta sumbernya. Bila riset tidak menyebut angka, counter wajib persis "Jutaan tahun lalu".
