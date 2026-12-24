@@ -4,35 +4,33 @@ Counter: Jutaan tahun lalu
 
 ## pathet_nem
 
-- **Gareng** *(santai, warung_normal, 6d)*: Nggih, nggih, kopi wis siap, nanging kok hawa gunung iki aneh sanget.
-- **Warga** *(cemas, tamu, 8d)*: Lurah, kulo nemu fosil iwak ing puncak bukit, nopo niki pratanda kiamat?
-- **Bagong** *(heboh, hook, 4d)*: Wah, iwak segara kok malah piknik nang gunung!
-- **Gareng** *(ragu, mitos, 7d)*: Lha, napa niki kutukan dewa pas air bah biyen nglelebke gunung, Petruk?
-- **Petruk** *(formal, petruk_resmi, 6d)*: Lho, data Badan Geologi 2018 cetha, iki proses alam dudu lelembut, Gareng.
-- **Gareng** *(santai, diskusi_lanjutan, 6d)*: Nanging kok yo aneh, biyen segara saiki dadi dhuwur kaya mangkene.
-- **Petruk** *(formal, diskusi_lanjutan, 5d)*: Kabeh ana ilme, ora kabeh-kabeh disangkutpautake karo lelembut.
-## pathet_gara-gara
-
-- **Bagong** *(panik, gara-gara, 5d)*: Hore! Gunung arep njeblug! Ayo mlayu, kabeh bakal klelep!
+- **Gareng** *(sengau, warung_normal, 5d)*: Nggih, nggih... warunge adem banget dina iki, Petruk.
+- **Warga** *(panik, tamu, 8d)*: Lapor, warga nemu fosil iwak segara aneh neng dhuwur bukit!
+- **Bagong** *(cempreng, hook, 5d)*: Wah, iwak segara kok malah piknik nang gunung!
+- **Gareng** *(sengau, mitos, 6d)*: Lha, lha... iwak iku jelmaan kutukan dewa wektu banyu gedhe numpes gunung.
+- **Petruk** *(resmi, mitos, 5d)*: Lho, mitos iku kudu dibuktike nganggo data ilmiah Badan Geologi, Gareng.
+- **Bagong** *(nggleleng, gara-gara, 7d)*: Wah, gunung mau arep njeblug! Layu kabeh iki, mlayu-mlayu!
+- **Gareng** *(sengau, gara-gara, 5d)*: Nggih, nggih... aja kesusu nabrak warung, Bagong!
 ## pathet_sanga
 
-- **Petruk** *(ilmiah, flashback, 6d)*: Iki tektonik, kerak bumi ngangkat dhasar laut dadi daratan dhuwur.
-- **Gareng** *(polos, flashback_lanjutan, 4d)*: Proses suwe banget ta kuwi, Petruk?
-- **Petruk** *(formal, flashback_lanjutan, 5d)*: Wektune nganti jutaan tahun, ora mung sedina rong dina.
-- **Bagong** *(meniru_penguasa, kritik, 9d)*: Sudahlah rakyat kecil, kalau rumahmu longsor karena pembangunan ini, ya pasrah saja terima keadaan!
-- **Gareng** *(polos, dialog_lanjutan, 6d)*: Lha, pembangunan niku mboten mikir dampak bencana nggih, Petruk?
-- **Petruk** *(formal, dialog_lanjutan, 6d)*: Izin sudah lengkap, kita hanya mengejar target jangka pendek, Gareng.
-- **Warga** *(cemas, tanggapan_warga, 5d)*: Sing korban tetep warga cilik sing ora ngerti apa-apa.
+- **Petruk** *(ilmiah, flashback, 8d)*: Berdasarkan Badan Geologi Kementerian ESDM Formasi Karangsambung Kebumen 2018.
+- **Gareng** *(sengau, flashback, 6d)*: Nggih, nggih... bener ta iku dadi dhuwur kaya ngene?
+- **Petruk** *(resmi, flashback, 6d)*: Proses tektonik ngangkat kerak bumi saka dhasar laut purba.
+- **Bagong** *(meniru_penguasa, kritik, 10d)*: Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan!
+- **Gareng** *(sengau, kritik, 5d)*: Lha kok malah kon pasrah, Bagong?
+- **Petruk** *(resmi, kritik, 5d)*: Pembangunan tanpa amdal mung nggawe cilaka rakyat.
 ## pathet_manyura
 
-- **Semar** *(bijak, semar, 12d)*: HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell. Le, kabeh iki mung tatanan alam, aja padha daksiwa marang bumi.
-- **Gareng** *(santai, parikan, 6d)*: Mangan kupat dicampur santen, Iwak segara kok ana ing gunung?
-- **Mbok Waranggana** *(tembang, penutup, 10d)*: Segara dadi gunung, bumi ngemban crita, kabeh mung tatanan sing kudu dijaga.
+- **Semar** *(berat, semar, 6d)*: HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell.
+- **Semar** *(berat, semar, 5d)*: Le, kabeh owah-owahan bumi iki wis garis alam.
+- **Gareng** *(sengau, parikan, 5d)*: Mangan kupat dicampur santen, Iwak segara kok ana ing gunung?
+- **Mbok Waranggana** *(tembang, penutup, 5d)*: Bumi gedhe saksenono, segara lan gunung dadi saksi
+- **Mbok Waranggana** *(tembang, penutup, 3d)*: Tulus raga lan jiwa
 
 ## Parikan
 Mangan kupat dicampur santen, Iwak segara kok ana ing gunung?
 
 ## Tembang Penutup
-Segara dadi gunung, bumi ngemban crita, kabeh mung tatanan sing kudu dijaga.
+Bumi gedhe saksenono, segara lan gunung dadi saksi
 
 Petak peta: 1
