@@ -4,33 +4,35 @@ Counter: Jutaan tahun lalu
 
 ## pathet_nem
 
-- **Gareng** *(sengau, warung_normal, 5d)*: Warunge adem banget awan iki, Petruk.
-- **Warga** *(biasa, tamu, 8d)*: Lapor, Lurah, warga nemokake balung iwak gede banget nang tengah alas pegunungan!
-- **Bagong** *(cempreng, hook, 5d)*: Wah, iwake mendaki, butuh bensin piro iki?
-- **Gareng** *(sengau, mitos, 6d)*: Napa iwak niku munggah gunung dewe mergo ana bensin?
-- **Petruk** *(resmi, mitos, 5d)*: Ora mungkin, Gareng. Iwak ora iso mlaku.
-- **Bagong** *(cempreng, gara-gara, 7d)*: Wee, piring warung malah padha mencolot kabeh amarga gempa cilik!
-- **Gareng** *(sengau, gara-gara, 5d)*: Wah, lindu! Ayo padha metu soko warung!
+- **Gareng** *(santai, warung_normal, 6d)*: Nggih, nggih, kopi wis siap, nanging kok hawa gunung iki aneh sanget.
+- **Warga** *(cemas, tamu, 8d)*: Lurah, kulo nemu fosil iwak ing puncak bukit, nopo niki pratanda kiamat?
+- **Bagong** *(heboh, hook, 4d)*: Wah, iwak segara kok malah piknik nang gunung!
+- **Gareng** *(ragu, mitos, 7d)*: Lha, napa niki kutukan dewa pas air bah biyen nglelebke gunung, Petruk?
+- **Petruk** *(formal, petruk_resmi, 6d)*: Lho, data Badan Geologi 2018 cetha, iki proses alam dudu lelembut, Gareng.
+- **Gareng** *(santai, diskusi_lanjutan, 6d)*: Nanging kok yo aneh, biyen segara saiki dadi dhuwur kaya mangkene.
+- **Petruk** *(formal, diskusi_lanjutan, 5d)*: Kabeh ana ilme, ora kabeh-kabeh disangkutpautake karo lelembut.
+## pathet_gara-gara
+
+- **Bagong** *(panik, gara-gara, 5d)*: Hore! Gunung arep njeblug! Ayo mlayu, kabeh bakal klelep!
 ## pathet_sanga
 
-- **Petruk** *(resmi, flashback, 8d)*: Miturut data Badan Geologi, iki proses orogenesis utawa pengangkatan kerak bumi.
-- **Gareng** *(sengau, flashback, 6d)*: Dadi dhisik kene iki beneran segara ya, Petruk?
-- **Petruk** *(resmi, flashback, 6d)*: Bener, lapisan sedimentasi segara keangkat dadi daratan dhuwur.
-- **Bagong** *(meniru_penguasa, kritik, 10d)*: Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan, yang penting proyek perbukitan jalan terus!
-- **Gareng** *(sengau, kritik, 5d)*: Wah, omongane kok malah koyo pejabat korup.
-- **Petruk** *(resmi, kritik, 5d)*: Aja ngawur, Bagong. Iki fenomena alam, dudu proyek.
+- **Petruk** *(ilmiah, flashback, 6d)*: Iki tektonik, kerak bumi ngangkat dhasar laut dadi daratan dhuwur.
+- **Gareng** *(polos, flashback_lanjutan, 4d)*: Proses suwe banget ta kuwi, Petruk?
+- **Petruk** *(formal, flashback_lanjutan, 5d)*: Wektune nganti jutaan tahun, ora mung sedina rong dina.
+- **Bagong** *(meniru_penguasa, kritik, 9d)*: Sudahlah rakyat kecil, kalau rumahmu longsor karena pembangunan ini, ya pasrah saja terima keadaan!
+- **Gareng** *(polos, dialog_lanjutan, 6d)*: Lha, pembangunan niku mboten mikir dampak bencana nggih, Petruk?
+- **Petruk** *(formal, dialog_lanjutan, 6d)*: Izin sudah lengkap, kita hanya mengejar target jangka pendek, Gareng.
+- **Warga** *(cemas, tanggapan_warga, 5d)*: Sing korban tetep warga cilik sing ora ngerti apa-apa.
 ## pathet_manyura
 
-- **Semar** *(berat, semar, 6d)*: HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell.
-- **Semar** *(berat, semar, 5d)*: Kabeh iki mung tatanan alam sing kudu disadari manungsa.
-- **Gareng** *(sengau, parikan, 5d)*: Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.
-- **Mbok Waranggana** *(tembang, penutup, 5d)*: Bumi sing wus tuwa, nyimpen tilas segara lola-lola.
-- **Mbok Waranggana** *(tembang, penutup, 3d)*: Asung pitutur marang kabeh janmi.
+- **Semar** *(bijak, semar, 12d)*: HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell. Le, kabeh iki mung tatanan alam, aja padha daksiwa marang bumi.
+- **Gareng** *(santai, parikan, 6d)*: Mangan kupat dicampur santen, Iwak segara kok ana ing gunung?
+- **Mbok Waranggana** *(tembang, penutup, 10d)*: Segara dadi gunung, bumi ngemban crita, kabeh mung tatanan sing kudu dijaga.
 
 ## Parikan
-Tuku kopi ning pinggir segara, iwak adoh kok ning gunung kana.
+Mangan kupat dicampur santen, Iwak segara kok ana ing gunung?
 
 ## Tembang Penutup
-Bumi sing wus tuwa, nyimpen tilas segara lola-lola...
+Segara dadi gunung, bumi ngemban crita, kabeh mung tatanan sing kudu dijaga.
 
 Petak peta: 1
