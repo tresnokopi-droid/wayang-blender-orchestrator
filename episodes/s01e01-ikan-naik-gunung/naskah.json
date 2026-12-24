@@ -4,23 +4,23 @@
   "total_durasi_detik": 105,
   "counter": "Jutaan tahun lalu",
   "parikan": "Mangan kupat dicampur santen, Iwak segara kok ana ing gunung?",
-  "tembang_penutup": "Bumi gedhe papan urip kabeh, Aja lali marang purwaning dumadi.",
+  "tembang_penutup": "Segara dadi gunung dadi crita, Bumi nggulung nunggu wektu saksaat.",
   "petak_peta": 1,
   "dialog": [
     {
       "pathet": "nem",
       "beat": "warung_normal",
       "tokoh": "Gareng",
-      "register": "sengau",
-      "dialog": "Nggih, nggih... warunge adem banget dina iki, Petruk.",
+      "register": "normal",
+      "dialog": "Nggih, nggih... kok sepi banget warung sore iki, Petruk?",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "tamu",
       "tokoh": "Warga",
-      "register": "biasa",
-      "dialog": "Lapor, Kiai, warga nemokake balung iwak aneh ing dhuwur bukit.",
+      "register": "panik",
+      "dialog": "Mas Gareng, kulo nemu fosil iwak neng nduwur bukit, nopo niki kutukan dewa?",
       "durasi_detik": 8
     },
     {
@@ -36,23 +36,23 @@
       "beat": "mitos",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Lha, lha... niku rak jelmaan kutukan dewa nalika banjir bandang biyen?",
+      "dialog": "Lha, jarene wong tuwa iki kutukan dewa pas banyu bah neng kene.",
       "durasi_detik": 6
     },
     {
       "pathet": "nem",
       "beat": "mitos",
       "tokoh": "Petruk",
-      "register": "resmi",
-      "dialog": "Lho, mitos itu tidak sesuai data Badan Geologi Kementerian ESDM, Gareng.",
+      "register": "lurus",
+      "dialog": "Lho, aja gampang percaya mitos, Gareng. Iki ana penjelasan ilmiah.",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "gara-gara",
       "tokoh": "Bagong",
-      "register": "cempreng",
-      "dialog": "Wah, gunung mau njeblug, mlayu kabeh!",
+      "register": "panik",
+      "dialog": "Aduh, gunung arep njeblug iki! Ayo mlayu, kabeh bakal klelep!",
       "durasi_detik": 7
     },
     {
@@ -60,15 +60,15 @@
       "beat": "gara-gara",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Nggih, nggih... sikile Bagong kesandhung watu!",
+      "dialog": "Waduh, ojo salto sik, Bagong! Iki kok malah geger.",
       "durasi_detik": 5
     },
     {
       "pathet": "sanga",
       "beat": "flashback",
       "tokoh": "Petruk",
-      "register": "resmi",
-      "dialog": "Perhatikan lapisan Formasi Karangsambung di Kebumen jutaan tahun lalu.",
+      "register": "lurus",
+      "dialog": "Biyen panggonan iki dhasar segara jero sing kebak iwak lan karang.",
       "durasi_detik": 8
     },
     {
@@ -76,15 +76,15 @@
       "beat": "flashback",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Nggih, nggih... dadi dhasar segara keputer dadi daratan?",
+      "dialog": "Lha, terus iwake iso munggah neng kene piye carane?",
       "durasi_detik": 6
     },
     {
       "pathet": "sanga",
       "beat": "flashback",
       "tokoh": "Petruk",
-      "register": "resmi",
-      "dialog": "Betul, proses orogenesis pengangkatan kerak bumi terjadi sangat lambat.",
+      "register": "lurus",
+      "dialog": "Lempeng bumi obah, dhasar segara keangkat munggah alon-alon nganti dadi bukit, fosile melu munggah.",
       "durasi_detik": 6
     },
     {
@@ -92,7 +92,7 @@
       "beat": "kritik",
       "tokoh": "Bagong",
       "register": "meniru_penguasa",
-      "dialog": "Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan!",
+      "dialog": "Sudahlah rakyat kecil, kalau rumahmu longsor ya pasrah saja terima keadaan, yang penting pembangunan tetap jalan!",
       "durasi_detik": 10
     },
     {
@@ -100,22 +100,22 @@
       "beat": "kritik",
       "tokoh": "Gareng",
       "register": "sengau",
-      "dialog": "Lha pembangunan mung nguber untung tanpa analisis geologi nggih?",
+      "dialog": "Lha, nopo mboten dipikirke dampak bencana kagem rakyat?",
       "durasi_detik": 5
     },
     {
       "pathet": "sanga",
       "beat": "kritik",
       "tokoh": "Petruk",
-      "register": "resmi",
-      "dialog": "Lho, mitigasi lingkungan wajib dipatuhi investor!",
+      "register": "lurus",
+      "dialog": "Lho, pembangunan iki wis ana izine lan sesuai aturan, Gareng.",
       "durasi_detik": 5
     },
     {
       "pathet": "manyura",
       "beat": "semar",
       "tokoh": "Semar",
-      "register": "rendah",
+      "register": "berat",
       "dialog": "HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell.",
       "durasi_detik": 6
     },
@@ -123,8 +123,8 @@
       "pathet": "manyura",
       "beat": "semar",
       "tokoh": "Semar",
-      "register": "rendah",
-      "dialog": "Le, kabeh owah-owahan bumi iki wis ginaris dening alam.",
+      "register": "berat",
+      "dialog": "Le, kabeh iki mung tatanan alam, aja padha daksiwa marang bumi.",
       "durasi_detik": 5
     },
     {
@@ -139,16 +139,16 @@
       "pathet": "manyura",
       "beat": "penutup",
       "tokoh": "Mbok Waranggana",
-      "register": "tembang",
-      "dialog": "Bumi gedhe papan urip kabeh,",
+      "register": "syahdu",
+      "dialog": "Segara dadi gunung dadi crita,",
       "durasi_detik": 5
     },
     {
       "pathet": "manyura",
       "beat": "penutup",
       "tokoh": "Mbok Waranggana",
-      "register": "tembang",
-      "dialog": "Aja lali marang purwaning dumadi.",
+      "register": "syahdu",
+      "dialog": "Bumi nggulung nunggu wektu saksaat.",
       "durasi_detik": 3
     }
   ]

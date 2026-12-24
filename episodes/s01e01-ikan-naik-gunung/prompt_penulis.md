@@ -203,6 +203,16 @@ Aturan:
 - Fakta inti tidak dibocorkan Petruk sebagai ceramah textbook di awal
 - Semar bicara paling sedikit, hanya di manyura
 - Kritik menyerang keadaan, tanpa nama orang nyata
+- Ciri khas ucapan tokoh (nggih-nggih, lha-lha, wah) maksimal dipakai 2 kali per tokoh, jangan di setiap baris
+- Baris flashback pertama adalah adegan atau penjelasan yang diucapkan tokoh, DILARANG berupa sitasi sumber, nama lembaga, atau tahun publikasi
+- Di beat kritik, Petruk WAJIB membela versi resmi/izin/pembangunan, tidak ikut menyerang; yang menyerang hanya Bagong meniru penguasa dan pertanyaan polos Gareng
+- Counter memakai angka spesifik HANYA bila angka itu ada di riset, contoh "45 juta tahun lalu"
+- Tembang penutup dua baris harus satu kalimat utuh yang nyambung, baris kedua tidak boleh menggantung
+- DILARANG memakai kata: Berdasarkan, Badan Geologi, ESDM, Kementerian, data lapangan, formasi, Amdal, Kanjeng. Itu bahasa laporan, bukan dialog warung
+- Baris 8 flashback Petruk WAJIB menggambarkan adegan masa lalu, contoh arahnya: biyen panggonan iki dhasar segara jero. Bukan menyebut sumber
+- Baris 10 flashback Petruk WAJIB menjelaskan sebabnya dengan kata sederhana: lempeng bumi obah, dhasar segara keangkat munggah alon-alon nganti dadi bukit/gunung, fosile melu munggah. Tanpa penjelasan ini episode gagal
+- Baris 13 kritik Petruk WAJIB membela izin resmi, arahnya: pembangunan wis ana izine, wis sesuai aturan. DILARANG mengkritik Amdal atau pengawasan
+- Warga memanggil Punakawan pakai nama atau "Mas", dilarang Kanjeng, Gusti, Raden
 
 KUNCI KERAS, melanggar satu saja naskah ditolak validator:
 - Counter: DILARANG mengarang angka tahun. Pakai angka hanya bila ada di riset beserta sumbernya. Bila riset tidak menyebut angka, counter wajib persis "Jutaan tahun lalu".
