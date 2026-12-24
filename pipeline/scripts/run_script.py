@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Agen 02-penulis Warung Semar. Riset jadi naskah 110 detik, bukan storyboard."""
-import argparse, json, os, pathlib, re, sys, urllib.request
+import argparse, json, os, pathlib, re, sys, urllib.error, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 def read(rel, limit=12000):
     p = ROOT / rel
@@ -13,21 +13,51 @@ if not riset_file.exists():
     sys.exit(f"riset.json tidak ditemukan di {folder}, jalankan workflow riset dulu")
 riset = riset_file.read_text(encoding="utf-8")
 bible = read("BIBLE.md")
+antawecana = read("docs/antawecana-punakawan.md")
 contract = read("pipeline/agents/episode/02-penulis.md")
 if not contract:
     for p in (ROOT / "pipeline/agents").rglob("02-penulis*"):
         contract = p.read_text(encoding="utf-8")[:12000]; break
 key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY belum ada di GitHub Secrets")
-model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODELS=[m.strip() for m in os.environ.get("GEMINI_MODELS","").split(",") if m.strip()] or \
+ ([os.environ["GEMINI_MODEL"]] if os.environ.get("GEMINI_MODEL") else []) + \
+ ["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3.8-flash",
+  "gemini-3.6-flash","gemini-3-flash","gemini-2.5-flash-lite"]
+MODELS=list(dict.fromkeys(MODELS))
 prompt = f"""Kamu agen 02-penulis Warung Semar. Ubah riset jadi naskah episode 110 detik.
 DILARANG membuat storyboard, scenes, shot list, judul YouTube, deskripsi, tags.
 
 === BIBLE ===
 {bible}
+=== ANTAWECANA PUNAKAWAN ===
+{antawecana}
 === KONTRAK AGEN PENULIS ===
 {contract}
 === RISET (satu-satunya sumber fakta) ===
 {riset}
+
+KERANGKA 18 BARIS TERKUNCI. Keluarkan TEPAT 18 baris dialog, urut persis
+seperti ini. Pathet, beat, tokoh, durasi sudah ditentukan, kamu hanya
+mengisi register dan dialog. DILARANG meringkas, menggabung, atau
+mengurangi baris. Kurang dari 18 baris = ditolak.
+1. nem warung_normal Gareng 5d
+2. nem tamu Warga 8d
+3. nem hook Bagong 5d
+4. nem mitos Gareng 6d
+5. nem mitos Petruk 5d
+6. nem gara-gara Bagong 7d
+7. nem gara-gara Gareng 5d
+8. sanga flashback Petruk 8d
+9. sanga flashback Gareng 6d
+10. sanga flashback Petruk 6d
+11. sanga kritik Bagong 10d register meniru_penguasa
+12. sanga kritik Gareng 5d
+13. sanga kritik Petruk 5d
+14. manyura semar Semar 6d dialog persis "HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell."
+15. manyura semar Semar 5d
+16. manyura parikan Gareng 5d parikan persis dari riset
+17. manyura penutup Mbok Waranggana 5d tembang larik pertama
+18. manyura penutup Mbok Waranggana 3d tembang larik kedua
 
 Struktur wajib, urut:
 1. pathet_nem: warung normal, tamu/warga membawa masalah, Bagong hook persis dari riset, Gareng mitos, Petruk membela versi resmi
@@ -36,11 +66,23 @@ Struktur wajib, urut:
 4. pathet_manyura: Semar meredakan maksimal 2 baris, parikan dari riset, tembang penutup suara Mbok Waranggana, petak peta menyala, gunungan tutup
 
 Aturan:
-- Total 18 sampai 22 baris dialog, total durasi 100 sampai 120 detik
+- TEPAT 18 baris dialog sesuai kerangka, total durasi 105 detik
 - Bahasa 70% Indonesia, 25% ngoko, 5% krama pura-pura
 - Fakta inti tidak dibocorkan Petruk sebagai ceramah textbook di awal
 - Semar bicara paling sedikit, hanya di manyura
 - Kritik menyerang keadaan, tanpa nama orang nyata
+
+KUNCI KERAS, melanggar satu saja naskah ditolak validator:
+- Counter: DILARANG mengarang angka tahun. Pakai angka hanya bila ada di riset beserta sumbernya. Bila riset tidak menyebut angka, counter wajib persis "Jutaan tahun lalu".
+- Hook: baris Bagong beat hook wajib memakai hook_bagong dari riset PERSIS kata per kata.
+- Kritik: Bagong beat kritik wajib MENIRU penguasa/developer/mandor menyuruh rakyat pasrah, register "meniru_penguasa". Register meniru hanya milik Bagong.
+- Tamu: pathet nem wajib satu baris tokoh "Warga" beat "tamu" membawa masalah atau benda temuan.
+- Parikan: diucapkan Gareng di manyura beat "parikan", BUKAN Semar.
+- Tembang penutup: minimal dua larik, menyebut bumi atau segara, dinyanyikan Mbok Waranggana.
+- Antawecana Semar: "Lo le lo le" dan "Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell" TIDAK PERNAH jadi satu rangkaian. Lo le lo le gumaman sendiri di momen terpisah. Blegegeg wajib didahului gumaman berat "HHMMM" seperti orang ngedhen: "HHMMM... Blegegeg Ugeg Ugeg Sakdulito Mhell Mhell." Bukan mblegedug.
+- Panggilan: "nduk" hanya untuk anak perempuan, "anak prabu" hanya untuk Pandawa/keturunan raja. Keduanya dilarang di Warung Semar. Semar memanggil anaknya "le".
+- Struktur keluarga: Semar ayah, Gareng anak pertama, Petruk anak kedua, Bagong anak ragil. Adik memanggil kakak SELALU pakai nama, TIDAK PERNAH "Kang". Kakak memanggil adik juga pakai nama.
+- Penanda khas satu per tokoh: Gareng "nggih, nggih", Petruk "lho/lha", Bagong nggleleng. Kentut Semar maksimal sekali.
 
 Kembalikan HANYA JSON valid:
 {{
@@ -55,13 +97,43 @@ Kembalikan HANYA JSON valid:
     {{"pathet": "nem", "beat": "warung_normal", "tokoh": "Bagong", "register": "heboh", "dialog": "...", "durasi_detik": 4}}
   ]
 }}
-beat yang wajib ada: warung_normal, hook, mitos, gara-gara, flashback, kritik, semar, penutup."""
-url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.6}}).encode()
-req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-with urllib.request.urlopen(req, timeout=120) as r:
-    data = json.loads(r.read())
-hasil = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+beat yang wajib ada: warung_normal, tamu, hook, mitos, gara-gara, flashback, kritik, semar, parikan, penutup."""
+(folder / "prompt_penulis.md").write_text(prompt, encoding="utf-8")
+print("Prompt disimpan ke", folder / "prompt_penulis.md")
+hasil=None; last_err=None
+for model in MODELS:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.6}}).encode()
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+    try:
+        print(f"Mencoba model Gemini: {model}")
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.loads(r.read())
+        teks = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        teks = re.sub(r"^```(?:json)?\s*|\s*```$", "", teks)
+        hasil = json.loads(teks)
+        print(f"Berhasil dengan model: {model}")
+        break
+    except Exception as e:
+        print(f"Model {model} gagal ({e}), lanjut ke model cadangan...")
+        last_err = e
+if hasil is None:
+    sys.exit(f"Semua model Gemini gagal: {last_err}")
+KERANGKA=[("nem","warung_normal","Gareng",5),("nem","tamu","Warga",8),
+("nem","hook","Bagong",5),("nem","mitos","Gareng",6),("nem","mitos","Petruk",5),
+("nem","gara-gara","Bagong",7),("nem","gara-gara","Gareng",5),
+("sanga","flashback","Petruk",8),("sanga","flashback","Gareng",6),
+("sanga","flashback","Petruk",6),("sanga","kritik","Bagong",10),
+("sanga","kritik","Gareng",5),("sanga","kritik","Petruk",5),
+("manyura","semar","Semar",6),("manyura","semar","Semar",5),
+("manyura","parikan","Gareng",5),("manyura","penutup","Mbok Waranggana",5),
+("manyura","penutup","Mbok Waranggana",3)]
+dialog=hasil.get("dialog",[])
+if len(dialog)!=18:
+    sys.exit(f"Penulis mengeluarkan {len(dialog)} baris, wajib tepat 18. Jalankan ulang workflow penulis")
+for baris,(pathet,beat,tokoh,durasi) in zip(dialog,KERANGKA):
+    baris.update(pathet=pathet,beat=beat,tokoh=tokoh,durasi_detik=durasi)
+hasil["total_durasi_detik"]=sum(k[3] for k in KERANGKA)
 (folder / "naskah.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
 lines = [f"# Naskah {a.episode_id}: {a.judul}", "", f"Counter: {hasil.get('counter','')}", ""]
 pathet = None
