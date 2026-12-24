@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Agen 01-riset Warung Semar. Hanya riset, bukan naskah, bukan storyboard."""
+"""Agen 01-riset Warung Semar. Hanya riset, bukan naskah, bukan storyboard.
+
+Riset keluar tiga blok: fakta, koreografi sabet wayang sebenarnya,
+dan musik gamelan per pathet. Storyboard memakai blok itu, tidak mengarang.
+"""
 import argparse
 import json
 import os
@@ -93,6 +97,9 @@ def main():
         for p in (ROOT / "pipeline/agents").rglob("01-riset*"):
             contract = p.read_text(encoding="utf-8")[:12000]
             break
+    # acuan sabet dan musik bila sudah ada di repo
+    acuan_koreo = read("docs/koreografi-sabet.md")
+    acuan_musik = read("docs/musik-gamelan.md")
 
     prompt = f"""Kamu agen 01-riset Warung Semar. Tugasmu HANYA riset satu episode.
 DILARANG membuat narasi, naskah dialog lengkap, storyboard, scenes,
@@ -106,6 +113,12 @@ judul YouTube, deskripsi, tags, atau metadata publish. Itu gate lain.
 
 === KONTRAK AGEN RISET ===
 {contract}
+
+=== ACUAN KOREOGRAFI SABET ===
+{acuan_koreo}
+
+=== ACUAN MUSIK GAMELAN ===
+{acuan_musik}
 
 === EPISODE ===
 episode_id: {a.episode_id}
@@ -121,6 +134,23 @@ ATURAN KETAT (WAJIB DIIKUTI):
 1. SUMBER: Dilarang mengarang judul buku atau jurnal generik. Sebutkan lokasi/formasi geologi nyata yang terdokumentasi beserta nama lembaganya (mis. Badan Geologi, BRIN, Museum Geologi, dll.), tahun/periode, atau referensi spesifik yang bisa diverifikasi.
 2. PARIKAN: Wajib 2 baris (sampiran & isi) dengan rima akhir yang cocok (pola a-a atau a-b-a-b). Sampiran bertema warung/kopi/keseharian, isi nyambung ke topik episode.
 3. HOOK BAGONG: Maksimal 8 kata (durasi ucap ~3-4 detik). Lucu, nyeleneh, ceplas-ceplos. DILARANG membocorkan penjelasan fakta ilmiahnya di hook (itu tugas Petruk/Semar nanti).
+4. KOREOGRAFI: Riset sabet wayang kulit sebenarnya, bukan gerak kartun.
+   - Tokoh masuk dan keluar disabet dari sisi kelir lalu ditancap, TIDAK fade.
+   - Dua lengan digerakkan dua cempurit: sebut tangan mana yang memimpin
+     dan tangan satunya melakukan apa, per momen.
+   - Solah per watak: Gareng pincang, tangan cekot, mata juling;
+     Petruk lincah, hidung panjang memimpin arah; Bagong nggleleng,
+     badan bulat bergoyang; Semar berat, pelan, tangan di perut.
+   - Sebut isyarat keprak dan dhodhog untuk menandai masuk, kaget,
+     dan pergantian adegan.
+   - Gara-gara memakai jogedan dan gerak panik, bukan sekadar goyang layar.
+5. MUSIK: Riset gamelan pakeliran per pathet, sebut jenis gendhingnya,
+   BUKAN judul rekaman dalang tertentu (hak cipta). Urutan wajib:
+   talu pembuka, ayak-ayak nem, srepeg nem, sampak untuk tegang,
+   goro-goro penanda masuk sanga, srepeg sanga, ada-ada dialog panas,
+   ladrang atau ketawang manyura, tembang waranggana,
+   ayak-ayak manyura penutup. Sulukan pathetan di tiap pergantian pathet.
+   Laras sebut pelog atau slendro beserta alasannya untuk episode ini.
 
 Kembalikan HANYA JSON valid, tanpa markdown, dengan field persis ini:
 {{
@@ -132,14 +162,48 @@ Kembalikan HANYA JSON valid, tanpa markdown, dengan field persis ini:
   "kritik_sosial": "satu kritik keadaan, tanpa nama orang nyata",
   "parikan_awal": "baris 1 sampiran (warung/kopi), baris 2 isi (nyambung topik & berima)",
   "hook_bagong": "maksimal 8 kata, tanpa bocoran fakta",
-  "petak_peta": 1
+  "petak_peta": 1,
+  "koreografi": {{
+    "masuk_keluar": "cara tokoh masuk dari sisi kelir dan ditancap, urutan siapa dulu",
+    "dua_tangan": "tangan memimpin dan tangan pendamping per momen utama",
+    "solah": {{
+      "Gareng": "solah khas Gareng di episode ini",
+      "Petruk": "solah khas Petruk di episode ini",
+      "Bagong": "solah khas Bagong, termasuk saat meniru penguasa",
+      "Semar": "solah khas Semar saat masuk manyura"
+    }},
+    "gara_gara": "jogedan dan gerak panik saat gara-gara",
+    "keprak_dhodhog": ["isyarat ketukan dan momen pakainya"],
+    "momen_khas": ["momen gerak khusus episode ini, mis. menunjuk lapisan tanah"]
+  }},
+  "musik": {{
+    "laras": "pelog atau slendro + alasan",
+    "pembuka": "gendhing talu dan ayak-ayak nem, suasana dan durasi kasar",
+    "nem": "srepeg nem dan sampak, kapan dipakai",
+    "goro_goro": "musik goro-goro penanda sanga, suasana dan durasi kasar",
+    "sanga": "srepeg sanga dan ada-ada, kapan dipakai",
+    "manyura": "ladrang/ketawang dan tembang waranggana",
+    "penutup": "ayak-ayak manyura saat gunungan tutup",
+    "sulukan": ["pathetan nem/sanga/manyura dan momennya"],
+    "sfx": ["keprak, dhodhog, angin kelir, dan sfx khas episode ini"]
+  }}
 }}"""
 
     hasil = call_gemini_with_fallback(prompt, key, models)
 
+    # blok baru wajib ada, kalau kosong riset dianggap gagal gate
+    for blok, isi in (("koreografi", ("masuk_keluar", "dua_tangan", "solah", "gara_gara")),
+                      ("musik", ("laras", "pembuka", "goro_goro", "penutup"))):
+        data = hasil.get(blok)
+        if not isinstance(data, dict) or any(not data.get(k) for k in isi):
+            sys.exit(f"Blok {blok} kosong atau tidak lengkap, riset ditolak")
+
     folder = ROOT / "episodes" / f"{a.episode_id}-{slug(a.judul)}"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "riset.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
+    kor = hasil.get("koreografi", {})
+    solah = kor.get("solah", {})
+    mus = hasil.get("musik", {})
     md = f"""# Riset {a.episode_id}: {a.judul}
 
 ## Fakta inti
@@ -162,7 +226,35 @@ Kembalikan HANYA JSON valid, tanpa markdown, dengan field persis ini:
 
 ## Petak peta
 {hasil.get('petak_peta','')}
-"""
+
+## Koreografi sabet
+- Masuk/keluar: {kor.get('masuk_keluar','')}
+- Dua tangan: {kor.get('dua_tangan','')}
+- Gara-gara: {kor.get('gara_gara','')}
+
+### Solah per tokoh
+""" + "\n".join(f"- **{t}**: {solah.get(t,'')}" for t in ("Gareng", "Petruk", "Bagong", "Semar")) + """
+
+### Keprak dan dhodhog
+""" + "\n".join(f"- {s}" for s in kor.get("keprak_dhodhog", [])) + """
+
+### Momen khas
+""" + "\n".join(f"- {s}" for s in kor.get("momen_khas", [])) + f"""
+
+## Musik gamelan
+- Laras: {mus.get('laras','')}
+- Pembuka: {mus.get('pembuka','')}
+- Nem: {mus.get('nem','')}
+- Goro-goro: {mus.get('goro_goro','')}
+- Sanga: {mus.get('sanga','')}
+- Manyura: {mus.get('manyura','')}
+- Penutup: {mus.get('penutup','')}
+
+### Sulukan
+""" + "\n".join(f"- {s}" for s in mus.get("sulukan", [])) + """
+
+### SFX
+""" + "\n".join(f"- {s}" for s in mus.get("sfx", [])) + "\n"
     (folder / "riset.md").write_text(md, encoding="utf-8")
     print("Riset ditulis ke", folder)
 
