@@ -1,14 +1,49 @@
 {
   "episode_id": "s01e01",
   "judul": "Ikan Naik Gunung",
-  "fakta_inti": "Fosil ikan dan biota laut ditemukan di dataran tinggi atau pegunungan akibat proses tektonik pengangkatan kerak bumi (orogenesis) yang dulunya merupakan dasar laut purba.",
+  "fakta_inti": "Fosil ikan di puncak bukit terjadi karena proses tektonik pengangkatan kerak bumi dari dasar laut purba ke daratan tinggi dalam kurun waktu jutaan tahun.",
   "sumber": [
-    "Museum Geologi Bandung - Koleksi Fosil Invertebrata Laut dan Stratigrafi Pegunungan Kendeng",
-    "Badan Geologi Kementerian ESDM - Peta Geologi Lembar terkait formasi batuan sedimen laut purba di daratan"
+    "Badan Geologi Kementerian ESDM, Formasi Karangsambung, Kebumen, Jawa Tengah, 2018"
   ],
-  "mitos_awal": "Ikan naik gunung sendiri karena air bah zaman dulu atau disebar oleh makhluk gaib penunggu puncak bukit.",
-  "kritik_sosial": "Pembangunan infrastruktur sering mengeruk bukit tanpa peduli sejarah bumi, sementara rakyat kecil yang rumahnya longsor disuruh pasrah menerima keadaan.",
-  "parikan_awal": "​Tuku kopi ning pinggir segara,iwak adoh kok ning gunung kana.",
-  "hook_bagong": "Wah, iwake mendaki, butuh bensin piro iki?",
-  "petak_peta": 1
+  "mitos_awal": "Ikan tersebut adalah jelmaan kutukan dewa yang terdampar saat air bah besar menenggelamkan gunung.",
+  "kritik_sosial": "Kebijakan pembangunan yang seringkali mengabaikan analisis geologi dan lingkungan, hanya mengejar keuntungan jangka pendek tanpa memikirkan dampak bencana bagi rakyat kecil.",
+  "parikan_awal": "Mangan kupat dicampur santen, Iwak segara kok ana ing gunung?",
+  "hook_bagong": "Wah, iwak segara kok malah piknik nang gunung!",
+  "petak_peta": 1,
+  "koreografi": {
+    "masuk_keluar": "Tokoh masuk dari sisi kanan kelir dengan sabetan mantap, ditancap di tengah. Urutan: Gareng, Petruk, Bagong, Semar.",
+    "dua_tangan": "Tangan kanan memegang cempurit utama untuk arah gerak, tangan kiri memegang cempurit pendamping untuk mengatur sudut tubuh dan ekspresi.",
+    "solah": {
+      "Gareng": "Berjalan pincang, tangan kiri memegang catatan, mata juling melihat ke arah bukit.",
+      "Petruk": "Lincah, hidung panjang menunjuk arah lapisan tanah, gaya bicara meniru gaya birokrat.",
+      "Bagong": "Nggleleng, perut maju, meniru gaya penguasa yang sombong dengan tangan di pinggang.",
+      "Semar": "Gerak sangat lambat, tangan kanan di perut, tangan kiri menunjuk langit saat twist."
+    },
+    "gara_gara": "Bagong menari tidak beraturan (jogedan) sambil panik karena mengira gunung akan meletus.",
+    "keprak_dhodhog": [
+      "Keprak nyaring saat Bagong kaget",
+      "Dhodhog pelan saat Semar mulai bicara"
+    ],
+    "momen_khas": [
+      "Petruk menunjuk lapisan tanah dengan hidungnya",
+      "Semar mengusap tanah dengan tangan kiri"
+    ]
+  },
+  "musik": {
+    "laras": "Slendro, karena memberikan kesan dinamis dan lincah untuk menggambarkan suasana perbukitan yang aktif.",
+    "pembuka": "Gendhing Talu pembuka diikuti Ayak-Ayak Nem, suasana tenang pedesaan, durasi 15 detik.",
+    "nem": "Srepeg Nem saat diskusi awal, Sampak saat Bagong menemukan fosil, durasi 30 detik.",
+    "goro_goro": "Musik Goro-goro dengan tempo cepat penanda Pathet Sanga, suasana kacau, durasi 25 detik.",
+    "sanga": "Srepeg Sanga saat dialog panas, Ada-ada saat Semar memberikan pencerahan, durasi 20 detik.",
+    "manyura": "Ladrang Manyura dengan tembang Waranggana yang syahdu, durasi 15 detik.",
+    "penutup": "Ayak-Ayak Manyura saat gunungan ditancap menutup kelir, durasi 5 detik.",
+    "sulukan": [
+      "Pathetan Nem saat pembukaan",
+      "Pathetan Sanga saat transisi ke Goro-goro",
+      "Pathetan Manyura saat penutup"
+    ],
+    "sfx": [
+      "Keprak, dhodhog, suara angin pegunungan, suara gesekan tanah"
+    ]
+  }
 }
