@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Agen 03-storyboard Warung Semar. Naskah jadi shot list, bukan render."""
-import argparse, json, os, pathlib, re, sys, urllib.request
+import argparse, json, os, pathlib, re, sys, urllib.error, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 def read(rel, limit=12000):
     p = ROOT / rel
@@ -24,7 +24,11 @@ bible = read("BIBLE.md")
 antawecana = read("docs/antawecana-punakawan.md")
 palette = read("palette.json", 4000)
 key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY belum ada di GitHub Secrets")
-model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODELS=[m.strip() for m in os.environ.get("GEMINI_MODELS","").split(",") if m.strip()] or \
+ ([os.environ["GEMINI_MODEL"]] if os.environ.get("GEMINI_MODEL") and os.environ["GEMINI_MODEL"]!="gemini-2.5-flash" else []) + \
+ ["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3.8-flash",
+  "gemini-3.6-flash","gemini-3-flash","gemini-2.5-flash-lite"]
+MODELS=list(dict.fromkeys(MODELS))
 prompt = f"""Kamu agen 03-storyboard Warung Semar. Ubah naskah jadi shot list visual.
 DILARANG mengubah dialog, menambah dialog, membuat render, judul YouTube, deskripsi, tags.
 Dialog hanya dirujuk lewat dialog_index, urut dari 0 sesuai naskah.
@@ -86,12 +90,25 @@ Kembalikan HANYA JSON valid:
 beat visual wajib ada: gunungan_buka, gara-gara, flashback, semar_masuk, petak_peta, gunungan_tutup."""
 (folder / "prompt_storyboard.md").write_text(prompt, encoding="utf-8")
 print("Prompt disimpan ke", folder / "prompt_storyboard.md")
-url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.5}}).encode()
-req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-with urllib.request.urlopen(req, timeout=120) as r:
-    data = json.loads(r.read())
-hasil = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+hasil=None; last_err=None
+for model in MODELS:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.5}}).encode()
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+    try:
+        print(f"Mencoba model Gemini: {model}")
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.loads(r.read())
+        teks = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        teks = re.sub(r"^```(?:json)?\s*|\s*```$", "", teks)
+        hasil = json.loads(teks)
+        print(f"Berhasil dengan model: {model}")
+        break
+    except Exception as e:
+        print(f"Model {model} gagal ({e}), lanjut ke model cadangan...")
+        last_err = e
+if hasil is None:
+    sys.exit(f"Semua model Gemini gagal: {last_err}")
 (folder / "storyboard.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
 naskah_data = json.loads(naskah)
 dialog = naskah_data.get("dialog", [])
