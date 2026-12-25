@@ -1,0 +1,90 @@
+{
+  "episode_id": "p01",
+  "judul": "Warung Baru",
+  "total_durasi_detik": 46,
+  "counter": "",
+  "parikan": "",
+  "tembang_penutup": "Mineb lawang, warung katon padhang.",
+  "petak_peta": 0,
+  "dialog": [
+    {
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "tokoh": "Gareng",
+      "register": "ngoko",
+      "dialog": "Nggih, nggih... lha warung anyar iki wis siap, Petruk?",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "tokoh": "Petruk",
+      "register": "krama pura-pura",
+      "dialog": "Lho, lha miturut prosedur operasional standar, kabeh wis beres, Gareng.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "hook",
+      "tokoh": "Bagong",
+      "register": "ngoko",
+      "dialog": "Wah, meja kursi anyar kabeh, iso nggo turu iki!",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "tamu",
+      "tokoh": "Warga",
+      "register": "krama pura-pura",
+      "dialog": "Nyuwun sewu Mas, kula pesen wedang teh rong gelas.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "nem",
+      "beat": "tanya",
+      "tokoh": "Gareng",
+      "register": "ngoko",
+      "dialog": "Lha, lha tamu sepisanan iki nggawa pesenan apa, Bagong?",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "tanya",
+      "tokoh": "Petruk",
+      "register": "Indonesia",
+      "dialog": "Lha wong mung teh panas, kok mbok takokne sing aneh-aneh, Gareng.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "nem",
+      "beat": "hook",
+      "tokoh": "Bagong",
+      "register": "ngoko",
+      "dialog": "Hore, warunge wis bukak, iso mangan gratis!",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "manyura",
+      "beat": "semar",
+      "tokoh": "Semar",
+      "register": "ngoko alus",
+      "dialog": "Le, tampanana kabeh tamu kanthi ati tulus.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "manyura",
+      "beat": "penutup",
+      "tokoh": "Mbok Waranggana",
+      "register": "krama",
+      "dialog": "Tancep kayon, warung resmi kabuka.",
+      "durasi_detik": 4
+    }
+  ],
+  "mode": "perkenalan",
+  "format_output": [
+    {
+      "jenis": "short",
+      "rasio": "9:16"
+    }
+  ]
+}
