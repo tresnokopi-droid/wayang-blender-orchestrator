@@ -120,6 +120,26 @@ Kembalikan HANYA JSON valid:
   ]
 }}
 beat yang wajib ada: warung_normal, tamu, hook, mitos, gara-gara, flashback, kritik, semar, parikan, penutup."""
+# PROMPT PERKENALAN BERSIH: tanpa kerangka musim yang bertabrakan
+if a.mode=="perkenalan":
+    prompt=f"""Kamu agen 02-penulis Warung Semar, mode perkenalan short.
+{mode_teks}
+=== BIBLE ===
+{bible}
+=== LITERASI PUNAKAWAN (pakem mengikat) ===
+{literasi}
+=== ANTAWECANA PUNAKAWAN ===
+{antawecana}
+=== BAHAN ===
+{riset}
+Aturan: bahasa warung, adik memanggil kakak pakai nama tidak pernah Kang,
+Semar memanggil anak le, penanda khas maksimal 2 kali per tokoh,
+Bagong hook lucu ceplas-ceplos, Warga sopan pakai Mas.
+Kembalikan HANYA JSON valid:
+{{"episode_id":"{a.episode_id}","judul":"{a.judul}","total_durasi_detik":46,
+"counter":"","parikan":"","tembang_penutup":"larik tembang Mbok Waranggana","petak_peta":0,
+"dialog":[{{"pathet":"nem","beat":"warung_normal","tokoh":"Gareng","register":"...","dialog":"...","durasi_detik":5}}]}}
+Dialog TEPAT 9 baris sesuai kerangka mode perkenalan di atas. Bukan 18."""
 (folder / "prompt_penulis.md").write_text(prompt, encoding="utf-8")
 print("Prompt disimpan ke", folder / "prompt_penulis.md")
 hasil=None; last_err=None
@@ -152,6 +172,15 @@ KERANGKA=[("nem","warung_normal","Gareng",5),("nem","tamu","Warga",8),
 ("manyura","penutup","Mbok Waranggana",3)]
 if a.mode=="perkenalan": KERANGKA=KERANGKA_PERKENALAN; hasil.update(counter="",parikan="",petak_peta=0)
 dialog=hasil.get("dialog",[])
+if len(dialog)>len(KERANGKA):
+    sisa=list(dialog); terpilih=[]
+    for _,_,tokoh,_ in KERANGKA:
+        cocok=next((d for d in sisa if d.get("tokoh")==tokoh), None)
+        if cocok is None: break
+        terpilih.append(cocok); sisa.remove(cocok)
+    if len(terpilih)==len(KERANGKA):
+        print(f"Model mengeluarkan {len(dialog)} baris, dipetik {len(KERANGKA)} sesuai kerangka")
+        dialog=terpilih; hasil["dialog"]=dialog
 if len(dialog)!=len(KERANGKA):
     sys.exit(f"Penulis mengeluarkan {len(dialog)} baris, wajib tepat {len(KERANGKA)}. Jalankan ulang workflow penulis")
 for baris,(pathet,beat,tokoh,durasi) in zip(dialog,KERANGKA):
