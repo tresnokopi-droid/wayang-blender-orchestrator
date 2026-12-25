@@ -44,4 +44,12 @@ for x in dialog:
 for x in dialog:
     if "nggih, nggih" in x.get("dialog","").lower() or "nggih-nggih" in x.get("dialog","").lower():
         sys.exit("Gareng nggih-nggih bukan pakem, hapus dari dialog")
+for x in dialog:
+    d=x.get("dialog","").lower()
+    if x.get("tokoh")=="Gareng" and d.startswith("lha"):
+        sys.exit("Gareng membuka dengan lha, itu penanda Petruk")
+    for kata in ["data ","prosedur","termometer","peso","pisau"]:
+        if kata in d: sys.exit(f"Kata terlarang di dialog: {kata.strip()}")
+if dialog and d.get("tembang_penutup","").strip().lower() not in dialog[-1].get("dialog","").lower():
+    sys.exit("Tembang penutup tidak sama dengan dialog baris terakhir")
 print(f"Naskah OK: {len(dialog)} baris, {total} detik, Semar {len(semar)} baris")
