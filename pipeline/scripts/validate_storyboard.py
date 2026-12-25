@@ -2,7 +2,15 @@
 """Validator storyboard: cakupan dialog, durasi, beat visual, antawecana."""
 import argparse, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-ap = argparse.ArgumentParser(); ap.add_argument("--episode-id", required=True); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--episode-id", default=None); a = ap.parse_args()
+if not a.episode_id:
+    import os
+    a.episode_id = os.environ.get("EPISODE_ID")
+if not a.episode_id:
+    kandidat = sorted((ROOT / "episodes").glob("*/storyboard.json"), key=lambda p: p.stat().st_mtime)
+    if not kandidat: sys.exit("storyboard.json tidak ditemukan dan --episode-id tidak diberikan")
+    a.episode_id = kandidat[-1].parent.name.split("-")[0]
+    print(f"episode-id tidak diberikan, memakai {a.episode_id} dari {kandidat[-1].parent.name}")
 files = list((ROOT / "episodes").glob(f"{a.episode_id}-*/storyboard.json"))
 if not files: sys.exit("storyboard.json tidak ditemukan")
 folder = files[0].parent
