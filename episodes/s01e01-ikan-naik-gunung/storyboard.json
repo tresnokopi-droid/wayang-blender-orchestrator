@@ -11,21 +11,22 @@
       "dialog_index": null,
       "tokoh": [],
       "pose": "gunungan_terbuka",
-      "gerak": "Gunungan membuka dari tengah menampakkan kelir warung dengan sabetan mantap.",
+      "gerak": "Gunungan membuka memperlihatkan kelir warung",
       "ekspresi": "netral",
       "latar": [
         "kelir",
-        "gunungan"
+        "gunungan",
+        "warung"
       ],
       "kamera": "wide",
       "gerak_kamera": "zoom_out",
       "musik": "talu",
       "sfx": "suara angin pegunungan",
       "overlay": "",
+      "durasi_detik": 2,
       "tangan_memimpin": "",
       "tangan_pendamping": "",
-      "keprak": "",
-      "durasi_detik": 2
+      "keprak": ""
     },
     {
       "shot_id": "sh02",
@@ -36,22 +37,21 @@
         "Gareng"
       ],
       "pose": "gareng_pincang_masuk",
-      "gerak": "Gareng masuk disabet dari sisi kanan kelir lalu ditancap, berjalan pincang, tangan kiri memegang catatan, mata juling melihat ke arah bukit.",
-      "ekspresi": "bingung",
+      "gerak": "Gareng masuk dari sisi kanan kelir dengan sabetan mantap, ditancap di tengah, berjalan pincang, tangan kiri memegang catatan",
+      "ekspresi": "ragu",
       "latar": [
         "kelir",
-        "warung",
-        "pohon"
+        "warung"
       ],
       "kamera": "medium",
       "gerak_kamera": "diam",
       "musik": "ayak_nem",
       "sfx": "Pathetan Nem",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "dhodhog pelan",
-      "durasi_detik": 5
+      "durasi_detik": 5,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": "dhodhog pelan"
     },
     {
       "shot_id": "sh03",
@@ -62,22 +62,21 @@
         "Warga"
       ],
       "pose": "warga_membawa_fosil",
-      "gerak": "Warga masuk dari sisi kanan kelir membawa fosil batu berbentuk ikan.",
+      "gerak": "Warga masuk membawa fosil ikan dari sisi kanan kelir",
       "ekspresi": "panik",
       "latar": [
         "kelir",
-        "warung",
-        "bukit"
+        "warung"
       ],
       "kamera": "medium",
-      "gerak_kamera": "zoom_in",
+      "gerak_kamera": "diam",
       "musik": "srepeg_nem",
       "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 8
+      "durasi_detik": 8,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh04",
@@ -88,21 +87,21 @@
         "Bagong"
       ],
       "pose": "bagong_nggleleng",
-      "gerak": "Bagong masuk disabet dari sisi kanan kelir, nggleleng, perut maju, meniru gaya penguasa yang sombong dengan tangan di pinggang.",
-      "ekspresi": "tertawa",
+      "gerak": "Bagong nggleleng, perut maju, tangan di pinggang",
+      "ekspresi": "cempreng",
       "latar": [
         "kelir",
         "warung"
       ],
       "kamera": "close_up",
-      "gerak_kamera": "diam",
-      "musik": "sampak",
-      "sfx": "Keprak nyaring",
+      "gerak_kamera": "zoom_in",
+      "musik": "srepeg_nem",
+      "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "Keprak nyaring",
-      "durasi_detik": 5
+      "durasi_detik": 5,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh05",
@@ -113,8 +112,8 @@
         "Gareng"
       ],
       "pose": "gareng_pincang_masuk",
-      "gerak": "Gareng berdiri pincang, tangan kiri memegang catatan, kepala miring.",
-      "ekspresi": "ragu",
+      "gerak": "Gareng berjalan pincang, mata juling melihat ke arah bukit",
+      "ekspresi": "sengau",
       "latar": [
         "kelir",
         "warung"
@@ -124,10 +123,10 @@
       "musik": "srepeg_nem",
       "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 6
+      "durasi_detik": 6,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh06",
@@ -138,30 +137,32 @@
         "Petruk"
       ],
       "pose": "petruk_menunjuk",
-      "gerak": "Petruk masuk disabet dari sisi kanan kelir, lincah, hidung panjang menunjuk arah lapisan tanah, gaya bicara meniru gaya birokrat.",
-      "ekspresi": "serius",
+      "gerak": "Petruk lincah menunjuk arah lapisan tanah",
+      "ekspresi": "lurus",
       "latar": [
         "kelir",
         "warung"
       ],
       "kamera": "medium",
-      "gerak_kamera": "pan_kanan",
+      "gerak_kamera": "diam",
       "musik": "srepeg_nem",
       "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 5
+      "durasi_detik": 5,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh07",
       "pathet": "nem",
       "beat": "gara-gara",
-      "dialog_index": null,
-      "tokoh": [],
-      "pose": "gunungan_terbuka",
-      "gerak": "Warung goyang, barang jatuh, suasana panik pendek.",
+      "dialog_index": 5,
+      "tokoh": [
+        "Bagong"
+      ],
+      "pose": "bagong_nggleleng",
+      "gerak": "Bagong menari tidak beraturan sambil panik",
       "ekspresi": "panik",
       "latar": [
         "kelir",
@@ -170,37 +171,35 @@
       "kamera": "wide",
       "gerak_kamera": "goyang_gara_gara",
       "musik": "goro_goro",
-      "sfx": "suara gesekan tanah dan barang jatuh",
+      "sfx": "Keprak nyaring saat Bagong kaget",
       "overlay": "",
-      "tangan_memimpin": "",
-      "tangan_pendamping": "",
-      "keprak": "Keprak nyaring",
-      "durasi_detik": 2
+      "durasi_detik": 7,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": "Keprak nyaring saat Bagong kaget"
     },
     {
       "shot_id": "sh08",
       "pathet": "nem",
       "beat": "gara-gara",
-      "dialog_index": 5,
-      "tokoh": [
-        "Bagong"
-      ],
-      "pose": "bagong_nggleleng",
-      "gerak": "Bagong menari tidak beraturan (jogedan) sambil panik karena mengira gunung akan meletus.",
-      "ekspresi": "panik",
+      "dialog_index": null,
+      "tokoh": [],
+      "pose": "gunungan_terbuka",
+      "gerak": "Warung goyang, barang jatuh berantakan di lantai",
+      "ekspresi": "kacau",
       "latar": [
         "kelir",
         "warung"
       ],
-      "kamera": "medium",
-      "gerak_kamera": "diam",
+      "kamera": "wide",
+      "gerak_kamera": "goyang_gara_gara",
       "musik": "goro_goro",
-      "sfx": "",
+      "sfx": "suara gesekan tanah",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 7
+      "durasi_detik": 2,
+      "tangan_memimpin": "",
+      "tangan_pendamping": "",
+      "keprak": ""
     },
     {
       "shot_id": "sh09",
@@ -211,21 +210,21 @@
         "Gareng"
       ],
       "pose": "gareng_pincang_masuk",
-      "gerak": "Gareng menunjuk Bagong dengan tangan cekot.",
-      "ekspresi": "heran",
+      "gerak": "Gareng menahan keseimbangan dengan tangan cekot",
+      "ekspresi": "sengau",
       "latar": [
         "kelir",
         "warung"
       ],
       "kamera": "medium",
-      "gerak_kamera": "diam",
+      "gerak_kamera": "goyang_gara_gara",
       "musik": "goro_goro",
       "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 5
+      "durasi_detik": 5,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh10",
@@ -236,21 +235,20 @@
         "Petruk"
       ],
       "pose": "petruk_menunjuk",
-      "gerak": "Petruk menunjuk lapisan tanah dengan hidungnya ke arah latar segara purba.",
-      "ekspresi": "menjelaskan",
+      "gerak": "Petruk menunjuk lapisan tanah purba",
+      "ekspresi": "lurus",
       "latar": [
-        "kelir",
         "segara_purba"
       ],
       "kamera": "wide",
-      "gerak_kamera": "pan_kiri",
+      "gerak_kamera": "pan_kanan",
       "musik": "srepeg_sanga",
       "sfx": "Pathetan Sanga",
       "overlay": "Jutaan tahun lalu",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 8
+      "durasi_detik": 8,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh11",
@@ -261,10 +259,9 @@
         "Gareng"
       ],
       "pose": "gareng_pincang_masuk",
-      "gerak": "Gareng memegang kepala dengan tangan cekot, melihat ke arah dasar segara.",
-      "ekspresi": "bertanya",
+      "gerak": "Gareng melihat ke arah dasar segara purba",
+      "ekspresi": "sengau",
       "latar": [
-        "kelir",
         "segara_purba"
       ],
       "kamera": "medium",
@@ -272,10 +269,10 @@
       "musik": "srepeg_sanga",
       "sfx": "",
       "overlay": "Jutaan tahun lalu",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 6
+      "durasi_detik": 6,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh12",
@@ -286,22 +283,20 @@
         "Petruk"
       ],
       "pose": "petruk_menunjuk",
-      "gerak": "Petruk menggerakkan tangan panjang melambai seperti presentasi lempeng bumi.",
-      "ekspresi": "tegas",
+      "gerak": "Petruk menunjuk arah lempeng bumi bergerak naik",
+      "ekspresi": "lurus",
       "latar": [
-        "kelir",
-        "segara_purba",
-        "bukit"
+        "segara_purba"
       ],
       "kamera": "medium",
-      "gerak_kamera": "zoom_in",
+      "gerak_kamera": "pan_kiri",
       "musik": "srepeg_sanga",
       "sfx": "",
       "overlay": "Jutaan tahun lalu",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 6
+      "durasi_detik": 6,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh13",
@@ -312,21 +307,21 @@
         "Bagong"
       ],
       "pose": "bagong_meniru_penguasa",
-      "gerak": "Bagong nggleleng, perut maju, meniru gaya penguasa yang sombong dengan tangan di pinggang.",
-      "ekspresi": "sombong",
+      "gerak": "Bagong nggleleng, perut maju, tangan di pinggang meniru penguasa sombong",
+      "ekspresi": "meniru_penguasa",
       "latar": [
         "kelir",
         "warung"
       ],
       "kamera": "medium",
-      "gerak_kamera": "diam",
+      "gerak_kamera": "zoom_in",
       "musik": "srepeg_sanga",
       "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 10
+      "durasi_detik": 10,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh14",
@@ -337,8 +332,8 @@
         "Gareng"
       ],
       "pose": "gareng_pincang_masuk",
-      "gerak": "Gareng miringkan kepala, melihat ke arah Bagong dengan mata juling.",
-      "ekspresi": "prihatin",
+      "gerak": "Gareng menggelengkan kepala dengan tangan cekot",
+      "ekspresi": "sengau",
       "latar": [
         "kelir",
         "warung"
@@ -348,10 +343,10 @@
       "musik": "srepeg_sanga",
       "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 5
+      "durasi_detik": 5,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh15",
@@ -362,8 +357,8 @@
         "Petruk"
       ],
       "pose": "petruk_menunjuk",
-      "gerak": "Petruk berdiri paling tegak, menunjuk ke depan dengan tangan panjang.",
-      "ekspresi": "resmi",
+      "gerak": "Petruk berdiri paling tegak menunjuk catatan",
+      "ekspresi": "lurus",
       "latar": [
         "kelir",
         "warung"
@@ -373,10 +368,10 @@
       "musik": "srepeg_sanga",
       "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 5
+      "durasi_detik": 5,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh16",
@@ -387,21 +382,21 @@
         "Semar"
       ],
       "pose": "semar_duduk",
-      "gerak": "Semar masuk pelan dari sisi kanan kelir, duduk berat, tangan di perut, menunduk lalu menatap.",
+      "gerak": "Semar masuk pelan dari sisi kanan kelir, duduk berat, tangan di perut",
       "ekspresi": "tenang",
       "latar": [
         "kelir",
         "warung"
       ],
       "kamera": "wide",
-      "gerak_kamera": "zoom_in",
+      "gerak_kamera": "diam",
       "musik": "ladrang_manyura",
-      "sfx": "Lo le lo le... | Pathetan Manyura",
+      "sfx": "Lo le lo le...",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "dhodhog pelan",
-      "durasi_detik": 3
+      "durasi_detik": 3,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": "dhodhog pelan"
     },
     {
       "shot_id": "sh17",
@@ -412,21 +407,21 @@
         "Semar"
       ],
       "pose": "semar_duduk",
-      "gerak": "Semar duduk berat, tangan di perut, suara pelan dan berat dari perut.",
-      "ekspresi": "bijak",
+      "gerak": "Semar duduk berat, menunduk lalu menatap",
+      "ekspresi": "berat",
       "latar": [
         "kelir",
         "warung"
       ],
       "kamera": "close_up",
-      "gerak_kamera": "diam",
+      "gerak_kamera": "zoom_in",
       "musik": "ladrang_manyura",
-      "sfx": "",
+      "sfx": "Pathetan Manyura",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 6
+      "durasi_detik": 6,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh18",
@@ -437,21 +432,21 @@
         "Semar"
       ],
       "pose": "semar_duduk",
-      "gerak": "Semar mengusap tanah dengan tangan kiri, wajah dualitas mesem dan nangis.",
-      "ekspresi": "mengasihi",
+      "gerak": "Semar tangan kanan di perut, tenang",
+      "ekspresi": "berat",
       "latar": [
         "kelir",
         "warung"
       ],
-      "kamera": "close_up",
+      "kamera": "medium",
       "gerak_kamera": "diam",
       "musik": "ladrang_manyura",
-      "sfx": "[suara kentut]",
+      "sfx": "(Prrrrt...)",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 5
+      "durasi_detik": 5,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh19",
@@ -462,8 +457,8 @@
         "Gareng"
       ],
       "pose": "gareng_pincang_masuk",
-      "gerak": "Gareng mengangguk-angguk, tangan kiri memegang catatan.",
-      "ekspresi": "senyum",
+      "gerak": "Gareng berjalan pincang, kepala miring",
+      "ekspresi": "sengau",
       "latar": [
         "kelir",
         "warung"
@@ -473,10 +468,10 @@
       "musik": "ladrang_manyura",
       "sfx": "",
       "overlay": "",
-      "tangan_memimpin": "cempurit utama kanan",
-      "tangan_pendamping": "cempurit pendamping kiri",
-      "keprak": "",
-      "durasi_detik": 5
+      "durasi_detik": 5,
+      "tangan_memimpin": "cempurit utama",
+      "tangan_pendamping": "cempurit pendamping",
+      "keprak": ""
     },
     {
       "shot_id": "sh20",
@@ -487,32 +482,7 @@
         "Mbok Waranggana"
       ],
       "pose": "gunungan_terbuka",
-      "gerak": "Bayangan Mbok Waranggana mulai terlihat di balik kelir warung.",
-      "ekspresi": "syahdu",
-      "latar": [
-        "kelir",
-        "warung"
-      ],
-      "kamera": "wide",
-      "gerak_kamera": "pan_kanan",
-      "musik": "tembang_penutup",
-      "sfx": "",
-      "overlay": "",
-      "tangan_memimpin": "",
-      "tangan_pendamping": "",
-      "keprak": "",
-      "durasi_detik": 5
-    },
-    {
-      "shot_id": "sh21",
-      "pathet": "manyura",
-      "beat": "penutup",
-      "dialog_index": 17,
-      "tokoh": [
-        "Mbok Waranggana"
-      ],
-      "pose": "gunungan_terbuka",
-      "gerak": "Bayangan Mbok Waranggana bersiap menutup tembang.",
+      "gerak": "Mbok Waranggana bersuara syahdu dari balik kelir",
       "ekspresi": "syahdu",
       "latar": [
         "kelir",
@@ -523,10 +493,35 @@
       "musik": "tembang_penutup",
       "sfx": "",
       "overlay": "",
+      "durasi_detik": 5,
       "tangan_memimpin": "",
       "tangan_pendamping": "",
-      "keprak": "",
-      "durasi_detik": 3
+      "keprak": ""
+    },
+    {
+      "shot_id": "sh21",
+      "pathet": "manyura",
+      "beat": "penutup",
+      "dialog_index": 17,
+      "tokoh": [
+        "Mbok Waranggana"
+      ],
+      "pose": "gunungan_terbuka",
+      "gerak": "Mbok Waranggana menutup tembang dengan syahdu",
+      "ekspresi": "syahdu",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "diam",
+      "musik": "tembang_penutup",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 3,
+      "tangan_memimpin": "",
+      "tangan_pendamping": "",
+      "keprak": ""
     },
     {
       "shot_id": "sh22",
@@ -535,21 +530,21 @@
       "dialog_index": null,
       "tokoh": [],
       "pose": "gunungan_terbuka",
-      "gerak": "Satu petak peta Nusantara menyala keemasan di atas kelir.",
-      "ekspresi": "terang",
+      "gerak": "Satu petak peta Nusantara menyala emas",
+      "ekspresi": "netral",
       "latar": [
-        "kelir",
-        "peta"
+        "peta",
+        "gunungan"
       ],
-      "kamera": "wide",
+      "kamera": "close_up",
       "gerak_kamera": "zoom_in",
-      "musik": "ladrang_manyura",
+      "musik": "ayak_manyura",
       "sfx": "",
       "overlay": "Petak Peta 1",
+      "durasi_detik": 2,
       "tangan_memimpin": "",
       "tangan_pendamping": "",
-      "keprak": "",
-      "durasi_detik": 2
+      "keprak": ""
     },
     {
       "shot_id": "sh23",
@@ -558,21 +553,21 @@
       "dialog_index": null,
       "tokoh": [],
       "pose": "gunungan_terbuka",
-      "gerak": "Gunungan ditancapkan menutup kelir dengan mantap.",
+      "gerak": "Gunungan ditancap menutup kelir",
       "ekspresi": "netral",
       "latar": [
         "kelir",
         "gunungan"
       ],
       "kamera": "wide",
-      "gerak_kamera": "zoom_out",
+      "gerak_kamera": "zoom_in",
       "musik": "ayak_manyura",
-      "sfx": "suara tancap gunungan",
+      "sfx": "suara angin pegunungan",
       "overlay": "",
+      "durasi_detik": 1,
       "tangan_memimpin": "",
       "tangan_pendamping": "",
-      "keprak": "dhodhog pelan",
-      "durasi_detik": 1
+      "keprak": ""
     }
   ]
 }

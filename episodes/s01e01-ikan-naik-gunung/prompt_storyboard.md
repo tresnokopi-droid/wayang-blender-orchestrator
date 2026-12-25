@@ -160,6 +160,44 @@ Satu penanda khas per tokoh per episode. Jangan diulang di semua baris.
     "warna di luar file ini gagal QC"
   ]
 }
+=== KOREOGRAFI DARI RISET (satu-satunya sumber gerak) ===
+{
+  "masuk_keluar": "Tokoh masuk dari sisi kanan kelir dengan sabetan mantap, ditancap di tengah. Urutan: Gareng, Petruk, Bagong, Semar.",
+  "dua_tangan": "Tangan kanan memegang cempurit utama untuk arah gerak, tangan kiri memegang cempurit pendamping untuk mengatur sudut tubuh dan ekspresi.",
+  "solah": {
+    "Gareng": "Berjalan pincang, tangan kiri memegang catatan, mata juling melihat ke arah bukit.",
+    "Petruk": "Lincah, hidung panjang menunjuk arah lapisan tanah, gaya bicara meniru gaya birokrat.",
+    "Bagong": "Nggleleng, perut maju, meniru gaya penguasa yang sombong dengan tangan di pinggang.",
+    "Semar": "Gerak sangat lambat, tangan kanan di perut, tangan kiri menunjuk langit saat twist."
+  },
+  "gara_gara": "Bagong menari tidak beraturan (jogedan) sambil panik karena mengira gunung akan meletus.",
+  "keprak_dhodhog": [
+    "Keprak nyaring saat Bagong kaget",
+    "Dhodhog pelan saat Semar mulai bicara"
+  ],
+  "momen_khas": [
+    "Petruk menunjuk lapisan tanah dengan hidungnya",
+    "Semar mengusap tanah dengan tangan kiri"
+  ]
+}
+=== MUSIK DARI RISET (satu-satunya sumber musik) ===
+{
+  "laras": "Slendro, karena memberikan kesan dinamis dan lincah untuk menggambarkan suasana perbukitan yang aktif.",
+  "pembuka": "Gendhing Talu pembuka diikuti Ayak-Ayak Nem, suasana tenang pedesaan, durasi 15 detik.",
+  "nem": "Srepeg Nem saat diskusi awal, Sampak saat Bagong menemukan fosil, durasi 30 detik.",
+  "goro_goro": "Musik Goro-goro dengan tempo cepat penanda Pathet Sanga, suasana kacau, durasi 25 detik.",
+  "sanga": "Srepeg Sanga saat dialog panas, Ada-ada saat Semar memberikan pencerahan, durasi 20 detik.",
+  "manyura": "Ladrang Manyura dengan tembang Waranggana yang syahdu, durasi 15 detik.",
+  "penutup": "Ayak-Ayak Manyura saat gunungan ditancap menutup kelir, durasi 5 detik.",
+  "sulukan": [
+    "Pathetan Nem saat pembukaan",
+    "Pathetan Sanga saat transisi ke Goro-goro",
+    "Pathetan Manyura saat penutup"
+  ],
+  "sfx": [
+    "Keprak, dhodhog, suara angin pegunungan, suara gesekan tanah"
+  ]
+}
 === NASKAH (satu-satunya sumber dialog) ===
 {
   "episode_id": "s01e01",
@@ -316,44 +354,6 @@ Satu penanda khas per tokoh per episode. Jangan diulang di semua baris.
     }
   ]
 }
-=== KOREOGRAFI DARI RISET ===
-{
-  "masuk_keluar": "Tokoh masuk dari sisi kanan kelir dengan sabetan mantap, ditancap di tengah. Urutan: Gareng, Petruk, Bagong, Semar.",
-  "dua_tangan": "Tangan kanan memegang cempurit utama untuk arah gerak, tangan kiri memegang cempurit pendamping untuk mengatur sudut tubuh dan ekspresi.",
-  "solah": {
-    "Gareng": "Berjalan pincang, tangan kiri memegang catatan, mata juling melihat ke arah bukit.",
-    "Petruk": "Lincah, hidung panjang menunjuk arah lapisan tanah, gaya bicara meniru gaya birokrat.",
-    "Bagong": "Nggleleng, perut maju, meniru gaya penguasa yang sombong dengan tangan di pinggang.",
-    "Semar": "Gerak sangat lambat, tangan kanan di perut, tangan kiri menunjuk langit saat twist."
-  },
-  "gara_gara": "Bagong menari tidak beraturan (jogedan) sambil panik karena mengira gunung akan meletus.",
-  "keprak_dhodhog": [
-    "Keprak nyaring saat Bagong kaget",
-    "Dhodhog pelan saat Semar mulai bicara"
-  ],
-  "momen_khas": [
-    "Petruk menunjuk lapisan tanah dengan hidungnya",
-    "Semar mengusap tanah dengan tangan kiri"
-  ]
-}
-=== MUSIK DARI RISET ===
-{
-  "laras": "Slendro, karena memberikan kesan dinamis dan lincah untuk menggambarkan suasana perbukitan yang aktif.",
-  "pembuka": "Gendhing Talu pembuka diikuti Ayak-Ayak Nem, suasana tenang pedesaan, durasi 15 detik.",
-  "nem": "Srepeg Nem saat diskusi awal, Sampak saat Bagong menemukan fosil, durasi 30 detik.",
-  "goro_goro": "Musik Goro-goro dengan tempo cepat penanda Pathet Sanga, suasana kacau, durasi 25 detik.",
-  "sanga": "Srepeg Sanga saat dialog panas, Ada-ada saat Semar memberikan pencerahan, durasi 20 detik.",
-  "manyura": "Ladrang Manyura dengan tembang Waranggana yang syahdu, durasi 15 detik.",
-  "penutup": "Ayak-Ayak Manyura saat gunungan ditancap menutup kelir, durasi 5 detik.",
-  "sulukan": [
-    "Pathetan Nem saat pembukaan",
-    "Pathetan Sanga saat transisi ke Goro-goro",
-    "Pathetan Manyura saat penutup"
-  ],
-  "sfx": [
-    "Keprak, dhodhog, suara angin pegunungan, suara gesekan tanah"
-  ]
-}
 
 Struktur shot wajib, urut:
 1. gunungan_buka: gunungan membuka, kelir warung muncul, tanpa dialog
@@ -371,32 +371,29 @@ Aturan:
 - Setiap baris dialog naskah dirujuk tepat satu shot, tidak ada yang hilang, tidak ada yang dobel
 - Shot tanpa dialog hanya untuk gunungan_buka, gara-gara visual, flashback visual, semar_masuk, petak_peta, gunungan_tutup. dialog_index diisi null
 - Pose memakai pola tokoh_pose, contoh semar_duduk, gareng_pincang_masuk, petruk_menunjuk, bagong_nggleleng, bagong_meniru_penguasa, warga_membawa_fosil
-- Gerak khas wajib terlihat: Gareng pincang dan tangan cekot, Petruk menunjuk pakai tangan, hidungnya kaku tidak dianimasikan, Bagong nggleleng, Semar duduk berat tangan di perut
+- Gerak WAJIB diambil dari blok koreografi riset: solah per tokoh, dua_tangan, gara_gara, momen_khas. DILARANG mengarang gerak di luar riset
+- Tokoh masuk dan keluar disabet dari sisi kelir lalu ditancap, TIDAK fade. Sebut sisi masuknya di gerak
+- Dua lengan bergerak: isi tangan_memimpin dan tangan_pendamping per shot dari dua_tangan riset
+- Hidung Petruk kaku ikut kepala, TIDAK dianimasikan, jangan tulis gerak hidung
+- Keprak dan dhodhog dari riset diisi ke field keprak pada shot masuk, kaget, dan ganti pathet, selain itu kosong
 - "Lo le lo le" dan blegegeg TIDAK PERNAH satu shot. Lo le lo le di shot semar_masuk sebagai sfx. Blegegeg di shot dialog Semar, didahului HHMMM, kentut sebagai sfx terpisah di shot yang sama atau sesudahnya
 - Kamera sederhana: wide, medium, close_up, insert. Satu gerak kamera per shot: diam, pan_kiri, pan_kanan, zoom_in, zoom_out, goyang_gara_gara
-- Layer latar HANYA boleh token persis ini, satu token satu layer, dilarang menggabung: kelir, warung, pohon, bukit, segara_purba, peta, gunungan
-- Gerak WAJIB dari blok koreografi riset: solah per tokoh, dua_tangan, gara_gara, momen_khas. DILARANG mengarang gerak di luar riset
-- Tokoh masuk dan keluar disabet dari sisi kelir lalu ditancap, sebut sisi masuknya di gerak
-- Keprak dan dhodhog dari riset diisi ke field keprak pada shot masuk, kaget, dan ganti pathet, selain itu kosong
-- Musik sebut jenis gendhingnya persis dari riset: talu, ayak_nem, srepeg_nem, sampak, goro_goro, srepeg_sanga, ada_ada, ladrang_manyura, tembang_penutup, ayak_manyura
-- gunungan_buka memakai talu, gara-gara memakai goro_goro, gunungan_tutup memakai ayak_manyura
+- Layer latar disebut eksplisit: kelir, warung, pohon, bukit, segara_purba, peta, gunungan
+- Musik WAJIB dari blok musik riset, sebut jenis gendhingnya persis: talu, ayak_nem, srepeg_nem, sampak, goro_goro, srepeg_sanga, ada_ada, ladrang_manyura, tembang_penutup, ayak_manyura
+- gunungan_buka memakai talu lalu ayak_nem, gara-gara memakai goro_goro, gunungan_tutup memakai ayak_manyura
 - Sulukan pathetan riset masuk field sfx pada shot pertama tiap pathet
-- Musik memakai nama dari riset persis: pembuka talu atau ayak_nem, gara-gara wajib goro_goro, manyura wajib ayak_manyura, penutup tembang_penutup
-- Setiap shot dialog wajib isi tangan_memimpin dan tangan_pendamping sesuai koreografi riset, dua tangan dirancang, bukan satu
-- Minimal satu shot isi keprak sesuai riset
-- Tokoh masuk disabet dari sisi kelir, DILARANG fade
-- Isi field laras dari blok musik riset
 
 Kembalikan HANYA JSON valid:
 {
   "episode_id": "s01e01",
   "judul": "Ikan Naik Gunung",
-  "total_durasi_detik": 110, "laras": "laras dari riset",
+  "total_durasi_detik": 110, "laras": "dari riset",
   "shots": [
     {"shot_id": "sh01", "pathet": "nem", "beat": "gunungan_buka", "dialog_index": null,
       "tokoh": [], "pose": "gunungan_terbuka", "gerak": "...", "ekspresi": "...",
       "latar": ["kelir", "gunungan"], "kamera": "wide", "gerak_kamera": "zoom_out",
-      "musik": "talu", "sfx": "", "overlay": "", "tangan_memimpin": "", "tangan_pendamping": "", "keprak": "", "durasi_detik": 3}
+      "musik": "talu", "sfx": "", "overlay": "", "durasi_detik": 3,
+      "tangan_memimpin": "", "tangan_pendamping": "", "keprak": ""}
   ]
 }
 beat visual wajib ada: gunungan_buka, gara-gara, flashback, semar_masuk, petak_peta, gunungan_tutup.
