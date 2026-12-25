@@ -14,6 +14,7 @@ if not riset_file.exists():
 riset = riset_file.read_text(encoding="utf-8")
 bible = read("BIBLE.md")
 antawecana = read("docs/antawecana-punakawan.md")
+literasi = read("docs/literasi-punakawan.md", 4000)
 contract = read("pipeline/agents/episode/02-penulis.md")
 if not contract:
     for p in (ROOT / "pipeline/agents").rglob("02-penulis*"):
@@ -29,6 +30,8 @@ DILARANG membuat storyboard, scenes, shot list, judul YouTube, deskripsi, tags.
 
 === BIBLE ===
 {bible}
+=== LITERASI PUNAKAWAN (pakem mengikat) ===
+{literasi}
 === ANTAWECANA PUNAKAWAN ===
 {antawecana}
 === KONTRAK AGEN PENULIS ===
