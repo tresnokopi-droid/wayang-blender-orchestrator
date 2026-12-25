@@ -7,20 +7,24 @@ def read(rel, limit=12000):
     p = ROOT / rel
     return p.read_text(encoding="utf-8")[:limit] if p.exists() else ""
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
-ap = argparse.ArgumentParser(); ap.add_argument("--episode-id", required=True); ap.add_argument("--judul", required=True); a = ap.parse_args(); a.episode_id=a.episode_id.strip(); a.judul=a.judul.strip()
+ap = argparse.ArgumentParser(); ap.add_argument("--episode-id", required=True); ap.add_argument("--judul", required=True); ap.add_argument("--mode", choices=["musim","perkenalan"], default=None); a = ap.parse_args(); a.mode=a.mode or ("perkenalan" if a.episode_id.lower().startswith("p0") else "musim"); a.episode_id=a.episode_id.strip(); a.judul=a.judul.strip()
 folder = ROOT / "episodes" / f"{a.episode_id}-{slug(a.judul)}"
 naskah_file = folder / "naskah.json"
 if not naskah_file.exists():
     sys.exit(f"naskah.json tidak ditemukan di {folder}, jalankan workflow penulis dulu")
 naskah = naskah_file.read_text(encoding="utf-8")
 riset_file = folder / "riset.json"
-if not riset_file.exists():
+if a.mode == "perkenalan":
+    koreografi = "Solah pakem literasi: Gareng pincang cekot, Petruk menunjuk tangan, Bagong nggleleng, Semar berat tangan di perut. Masuk dari sisi kelir."
+    musik_riset = "talu pembuka, srepeg_nem nem, ladrang_manyura manyura, tembang_penutup, ayak_manyura tutup. Tanpa goro_goro."
+elif not riset_file.exists():
     sys.exit(f"riset.json tidak ditemukan di {folder}, jalankan workflow riset dulu")
-riset = json.loads(riset_file.read_text(encoding="utf-8"))
-koreografi = json.dumps(riset.get("koreografi", {}), ensure_ascii=False, indent=2)
-musik_riset = json.dumps(riset.get("musik", {}), ensure_ascii=False, indent=2)
-if koreografi == "{}" or musik_riset == "{}":
-    sys.exit("riset.json belum punya blok koreografi/musik, jalankan ulang agen riset")
+else:
+    riset = json.loads(riset_file.read_text(encoding="utf-8"))
+    koreografi = json.dumps(riset.get("koreografi", {}), ensure_ascii=False, indent=2)
+    musik_riset = json.dumps(riset.get("musik", {}), ensure_ascii=False, indent=2)
+    if koreografi == "{}" or musik_riset == "{}":
+        sys.exit("riset.json belum punya blok koreografi/musik, jalankan ulang agen riset")
 bible = read("BIBLE.md")
 antawecana = read("docs/antawecana-punakawan.md")
 literasi = read("docs/literasi-punakawan.md", 4000)
@@ -31,7 +35,9 @@ MODELS=[m.strip() for m in os.environ.get("GEMINI_MODELS","").split(",") if m.st
  ["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3.8-flash",
   "gemini-3.6-flash","gemini-3-flash","gemini-2.5-flash-lite"]
 MODELS=list(dict.fromkeys(MODELS))
+mode_teks=("MODE PERKENALAN: total 10-13 shot, 51 detik. Beat wajib hanya gunungan_buka, semar_masuk, gunungan_tutup. Tanpa gara-gara/flashback/kritik/petak_peta/blegegeg/kentut. Aturan 22-28 shot dan beat musim di bawah ABAIKAN.") if a.mode=="perkenalan" else "MODE MUSIM: ikuti aturan shot musim."
 prompt = f"""Kamu agen 03-storyboard Warung Semar. Ubah naskah jadi shot list visual.
+{mode_teks}
 DILARANG mengubah dialog, menambah dialog, membuat render, judul YouTube, deskripsi, tags.
 Dialog hanya dirujuk lewat dialog_index, urut dari 0 sesuai naskah.
 
@@ -151,7 +157,7 @@ for sh, idx in zip(yatim, hilang):
     sh["durasi_detik"] = dialog_naskah[idx].get("durasi_detik", 5)
 visual = [sh for sh in shots if sh.get("dialog_index") is None]
 total_dialog = sum(x.get("durasi_detik", 0) for x in dialog_naskah)
-jatah_visual = max(1, 115 - total_dialog)
+jatah_visual = max(1, (51 if a.mode=="perkenalan" else 115) - total_dialog)
 if visual:
     bobot = [max(1, sh.get("durasi_detik", 2)) for sh in visual]
     skala = jatah_visual / sum(bobot)
