@@ -1,0 +1,90 @@
+{
+  "episode_id": "p01",
+  "judul": "Warung Buka",
+  "total_durasi_detik": 46,
+  "counter": "",
+  "parikan": "",
+  "tembang_penutup": "Purwakanti sinom wanci mbukak warung",
+  "petak_peta": 0,
+  "dialog": [
+    {
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "tokoh": "Gareng",
+      "register": "ngoko sederhana",
+      "dialog": "Lha, lha... wedange iki wis mateng apa durung ya, Petruk?",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "tokoh": "Petruk",
+      "register": "Indonesia resmi",
+      "dialog": "Lho, data air mendidih sudah sesuai prosedur termometer dapur, Gareng.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "hook",
+      "tokoh": "Bagong",
+      "register": "ngoko kasar",
+      "dialog": "Wah, piringnya pada ngguyu dhewe weruh Bagong teka!",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "tamu",
+      "tokoh": "Warga",
+      "register": "Indonesia sopan",
+      "dialog": "Mas Gareng, kula pesen kopi pait sak cangkir mawon.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "nem",
+      "beat": "tanya",
+      "tokoh": "Gareng",
+      "register": "ngoko sederhana",
+      "dialog": "Kopi pait apa legi, Mas? Kupinge Gareng rada salah krungu.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "tanya",
+      "tokoh": "Petruk",
+      "register": "Indonesia resmi",
+      "dialog": "Lha kowe iki, Gareng, ditakoni kopi malah bahas kuping.",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "nem",
+      "beat": "hook",
+      "tokoh": "Bagong",
+      "register": "ngoko kasar",
+      "dialog": "Hore, kopine diaduk nganggo peso dapur ben marem!",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "manyura",
+      "beat": "semar",
+      "tokoh": "Semar",
+      "register": "ngoko alus",
+      "dialog": "Lo le lo le, tampanono sedulur kabeh kelawan ati bungah.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "manyura",
+      "beat": "penutup",
+      "tokoh": "Mbok Waranggana",
+      "register": "krama alus",
+      "dialog": "Warung katata, lampah sesarengan.",
+      "durasi_detik": 4
+    }
+  ],
+  "mode": "perkenalan",
+  "format_output": [
+    {
+      "jenis": "short",
+      "rasio": "9:16"
+    }
+  ]
+}
