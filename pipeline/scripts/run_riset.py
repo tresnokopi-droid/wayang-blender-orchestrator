@@ -91,6 +91,8 @@ def main():
         models = ([single] + [m for m in DEFAULT_MODELS if m != single]) if single else DEFAULT_MODELS
 
     bible = read("BIBLE.md")
+    antawecana = read("docs/antawecana-punakawan.md", 6000)
+    literasi = read("docs/literasi-punakawan.md", 4000)
     outline = read("docs/musim-01-outline.md")
     contract = read("pipeline/agents/episode/01-riset.md")
     if "tidak ditemukan" in contract:
@@ -107,6 +109,10 @@ judul YouTube, deskripsi, tags, atau metadata publish. Itu gate lain.
 
 === BIBLE ===
 {bible}
+=== LITERASI PUNAKAWAN (pakem mengikat) ===
+{literasi}
+=== ANTAWECANA PUNAKAWAN ===
+{antawecana}
 
 === OUTLINE MUSIM ===
 {outline}
@@ -139,7 +145,7 @@ ATURAN KETAT (WAJIB DIIKUTI):
    - Dua lengan digerakkan dua cempurit: sebut tangan mana yang memimpin
      dan tangan satunya melakukan apa, per momen.
    - Solah per watak: Gareng pincang, tangan cekot, mata juling;
-     Petruk lincah, hidung panjang memimpin arah; Bagong nggleleng,
+     Petruk lincah, hidung panjang kaku ikut kepala, TIDAK dianimasikan sendiri; Bagong nggleleng,
      badan bulat bergoyang; Semar berat, pelan, tangan di perut.
    - Sebut isyarat keprak dan dhodhog untuk menandai masuk, kaget,
      dan pergantian adegan.
