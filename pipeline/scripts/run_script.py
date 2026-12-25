@@ -183,6 +183,14 @@ if len(dialog)>len(KERANGKA):
         dialog=terpilih; hasil["dialog"]=dialog
 if len(dialog)!=len(KERANGKA):
     sys.exit(f"Penulis mengeluarkan {len(dialog)} baris, wajib tepat {len(KERANGKA)}. Jalankan ulang workflow penulis")
+# BERSIHKAN PENANDA SALAH TOKOH
+for baris in dialog:
+    teks=str(baris.get("dialog","")).strip()
+    if baris.get("tokoh")=="Gareng":
+        teks=re.sub(r"^(lha|lho)(,|\s)+", "", teks, flags=re.I)
+        teks=re.sub(r"^nggih,?\s*nggih(,|\.)*\s*", "", teks, flags=re.I)
+        teks=teks[:1].upper()+teks[1:] if teks else teks
+    baris["dialog"]=teks
 for baris,(pathet,beat,tokoh,durasi) in zip(dialog,KERANGKA):
     baris.update(pathet=pathet,beat=beat,tokoh=tokoh,durasi_detik=durasi)
 hasil["total_durasi_detik"]=sum(k[3] for k in KERANGKA)
