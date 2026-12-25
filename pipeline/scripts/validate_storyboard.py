@@ -8,11 +8,14 @@ if not files: sys.exit("storyboard.json tidak ditemukan")
 folder = files[0].parent
 d = json.loads(files[0].read_text(encoding="utf-8"))
 shots = d.get("shots", [])
-if not 22 <= len(shots) <= 28: sys.exit(f"Jumlah shot {len(shots)}, wajib 22-28")
+perkenalan = a.episode_id.lower().startswith("p0")
+lo,hi = (10,13) if perkenalan else (22,28)
+if not lo <= len(shots) <= hi: sys.exit(f"Jumlah shot {len(shots)}, wajib {lo}-{hi}")
 total = sum(s.get("durasi_detik", 0) for s in shots)
-if not 100 <= total <= 120: sys.exit(f"Total durasi {total} detik, wajib 100-120")
+dlo,dhi = (45,60) if perkenalan else (100,120)
+if not dlo <= total <= dhi: sys.exit(f"Total durasi {total} detik, wajib {dlo}-{dhi}")
 beats = {s.get("beat") for s in shots}
-wajib = {"gunungan_buka","gara-gara","flashback","semar_masuk","petak_peta","gunungan_tutup"}
+wajib = {"gunungan_buka","semar_masuk","gunungan_tutup"} if perkenalan else {"gunungan_buka","gara-gara","flashback","semar_masuk","petak_peta","gunungan_tutup"}
 if wajib - beats: sys.exit(f"Beat visual wajib hilang: {sorted(wajib-beats)}")
 if shots[0].get("beat") != "gunungan_buka": sys.exit("Shot pertama wajib gunungan_buka")
 if shots[-1].get("beat") != "gunungan_tutup": sys.exit("Shot terakhir wajib gunungan_tutup")
