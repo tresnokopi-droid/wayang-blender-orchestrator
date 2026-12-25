@@ -6,12 +6,18 @@ def read(rel, limit=12000):
     p = ROOT / rel
     return p.read_text(encoding="utf-8")[:limit] if p.exists() else ""
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
-ap = argparse.ArgumentParser(); ap.add_argument("--episode-id", required=True); ap.add_argument("--judul", required=True); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--episode-id", required=True); ap.add_argument("--judul", required=True); ap.add_argument("--mode", choices=["musim","perkenalan"], default=None); a = ap.parse_args()
+a.mode = a.mode or ("perkenalan" if a.episode_id.lower().startswith("p0") else "musim")
 folder = ROOT / "episodes" / f"{a.episode_id}-{slug(a.judul)}"
+folder.mkdir(parents=True, exist_ok=True)
 riset_file = folder / "riset.json"
-if not riset_file.exists():
+if a.mode == "perkenalan":
+    brief = folder / "brief.md"
+    riset = brief.read_text(encoding="utf-8") if brief.exists() else f"Episode perkenalan {a.episode_id} {a.judul}. Tanpa fenomena, tanpa riset."
+elif not riset_file.exists():
     sys.exit(f"riset.json tidak ditemukan di {folder}, jalankan workflow riset dulu")
-riset = riset_file.read_text(encoding="utf-8")
+else:
+    riset = riset_file.read_text(encoding="utf-8")
 bible = read("BIBLE.md")
 antawecana = read("docs/antawecana-punakawan.md")
 literasi = read("docs/literasi-punakawan.md", 4000)
@@ -25,7 +31,10 @@ MODELS=[m.strip() for m in os.environ.get("GEMINI_MODELS","").split(",") if m.st
  ["gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3.8-flash",
   "gemini-3.6-flash","gemini-3-flash","gemini-2.5-flash-lite"]
 MODELS=list(dict.fromkeys(MODELS))
+KERANGKA_PERKENALAN=[("nem","warung_normal","Gareng",5),("nem","warung_normal","Petruk",5),("nem","hook","Bagong",5),("nem","tamu","Warga",6),("nem","tanya","Gareng",5),("nem","tanya","Petruk",6),("nem","hook","Bagong",5),("manyura","semar","Semar",5),("manyura","penutup","Mbok Waranggana",4)]
+mode_teks=("MODE PERKENALAN: TEPAT 9 baris, total 46 detik, kerangka urut: "+"; ".join(f"{i+1}. {x[0]} {x[1]} {x[2]} {x[3]}d" for i,x in enumerate(KERANGKA_PERKENALAN))+". Tanpa fenomena/flashback/kritik/counter/parikan/petak peta/blegegeg/kentut. Semar tepat 1 baris. counter dan parikan kosong, petak_peta 0. Kerangka 18 baris di bawah ABAIKAN.") if a.mode=="perkenalan" else "MODE MUSIM: ikuti kerangka 18 baris."
 prompt = f"""Kamu agen 02-penulis Warung Semar. Ubah riset jadi naskah episode 110 detik.
+{mode_teks}
 DILARANG membuat storyboard, scenes, shot list, judul YouTube, deskripsi, tags.
 
 === BIBLE ===
@@ -141,12 +150,15 @@ KERANGKA=[("nem","warung_normal","Gareng",5),("nem","tamu","Warga",8),
 ("manyura","semar","Semar",6),("manyura","semar","Semar",5),
 ("manyura","parikan","Gareng",5),("manyura","penutup","Mbok Waranggana",5),
 ("manyura","penutup","Mbok Waranggana",3)]
+if a.mode=="perkenalan": KERANGKA=KERANGKA_PERKENALAN; hasil.update(counter="",parikan="",petak_peta=0)
 dialog=hasil.get("dialog",[])
-if len(dialog)!=18:
-    sys.exit(f"Penulis mengeluarkan {len(dialog)} baris, wajib tepat 18. Jalankan ulang workflow penulis")
+if len(dialog)!=len(KERANGKA):
+    sys.exit(f"Penulis mengeluarkan {len(dialog)} baris, wajib tepat {len(KERANGKA)}. Jalankan ulang workflow penulis")
 for baris,(pathet,beat,tokoh,durasi) in zip(dialog,KERANGKA):
     baris.update(pathet=pathet,beat=beat,tokoh=tokoh,durasi_detik=durasi)
 hasil["total_durasi_detik"]=sum(k[3] for k in KERANGKA)
+hasil["mode"]=a.mode
+hasil["format_output"]=[{"jenis":"short","rasio":"9:16"}] if a.mode=="perkenalan" else [{"jenis":"panjang","rasio":"16:9"},{"jenis":"short","rasio":"9:16","sumber":"potongan versi panjang"}]
 (folder / "naskah.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
 lines = [f"# Naskah {a.episode_id}: {a.judul}", "", f"Counter: {hasil.get('counter','')}", ""]
 pathet = None
