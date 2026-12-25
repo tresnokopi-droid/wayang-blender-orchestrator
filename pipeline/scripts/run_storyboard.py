@@ -109,9 +109,55 @@ for model in MODELS:
         last_err = e
 if hasil is None:
     sys.exit(f"Semua model Gemini gagal: {last_err}")
-(folder / "storyboard.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
+print("VERSI-STORYBOARD-176 yatim+durasi-terkunci")
+LAYER_SAH = ["segara_purba","kelir","warung","pohon","bukit","peta","gunungan"]
+for sh in hasil.get("shots", []):
+    bersih = []
+    for token in sh.get("latar", []) or []:
+        t = str(token).lower().strip()
+        if t in LAYER_SAH:
+            bersih.append(t)
+        else:
+            for sah in LAYER_SAH:
+                if sah in t and sah not in bersih:
+                    bersih.append(sah)
+    sh["latar"] = bersih or ["kelir"]
 naskah_data = json.loads(naskah)
-dialog = naskah_data.get("dialog", [])
+dialog_naskah = naskah_data.get("dialog", [])
+shots = hasil.get("shots", [])
+terpakai = set(); yatim = []
+for sh in shots:
+    idx = sh.get("dialog_index")
+    if isinstance(idx, str) and idx.strip().isdigit():
+        idx = int(idx)
+    if isinstance(idx, float) and idx.is_integer():
+        idx = int(idx)
+    if isinstance(idx, int) and 0 <= idx < len(dialog_naskah) and idx not in terpakai:
+        sh["dialog_index"] = idx; terpakai.add(idx)
+        sh["durasi_detik"] = dialog_naskah[idx].get("durasi_detik", 5)
+    else:
+        sh["dialog_index"] = None; yatim.append(sh)
+hilang = [i for i in range(len(dialog_naskah)) if i not in terpakai]
+for sh, idx in zip(yatim, hilang):
+    sh["dialog_index"] = idx
+    sh["durasi_detik"] = dialog_naskah[idx].get("durasi_detik", 5)
+visual = [sh for sh in shots if sh.get("dialog_index") is None]
+total_dialog = sum(x.get("durasi_detik", 0) for x in dialog_naskah)
+jatah_visual = max(1, 115 - total_dialog)
+if visual:
+    bobot = [max(1, sh.get("durasi_detik", 2)) for sh in visual]
+    skala = jatah_visual / sum(bobot)
+    sisa = jatah_visual
+    for i, sh in enumerate(visual):
+        if i == len(visual) - 1:
+            sh["durasi_detik"] = max(0, sisa)
+        else:
+            sh["durasi_detik"] = min(sisa, round(bobot[i] * skala))
+            sisa -= sh["durasi_detik"]
+hasil["total_durasi_detik"] = sum(sh.get("durasi_detik", 0) for sh in shots)
+print(f"Durasi dikunci: dialog {total_dialog}d + visual {jatah_visual}d = {hasil['total_durasi_detik']}d, {len(shots)} shot")
+(folder / "storyboard.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False), encoding="utf-8")
+dialog = dialog_naskah
 lines = [f"# Storyboard {a.episode_id}: {a.judul}", ""]
 for s in hasil.get("shots", []):
     idx = s.get("dialog_index")
