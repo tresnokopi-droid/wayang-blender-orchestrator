@@ -7,6 +7,7 @@ def read(rel, limit=12000):
     return p.read_text(encoding="utf-8")[:limit] if p.exists() else ""
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 ap = argparse.ArgumentParser(); ap.add_argument("--episode-id", required=True); ap.add_argument("--judul", required=True); a = ap.parse_args()
+a.mode = "perkenalan" if a.episode_id.lower().startswith("p0") else "musim"
 folder = ROOT / "episodes" / f"{a.episode_id}-{slug(a.judul)}"
 naskah_file = folder / "naskah.json"
 if not naskah_file.exists():
@@ -88,6 +89,50 @@ Kembalikan HANYA JSON valid:
   ]
 }}
 beat visual wajib ada: gunungan_buka, gara-gara, flashback, semar_masuk, petak_peta, gunungan_tutup."""
+if a.mode == "perkenalan":
+    prompt = f"""Kamu agen 03-storyboard Warung Semar, mode perkenalan short 9:16.
+=== NASKAH ===
+{naskah}
+=== KOREOGRAFI ===
+{koreografi}
+=== MUSIK ===
+{musik_riset}
+TEPAT 12 shot urut: sh01 gunungan_buka tanpa dialog, sh02-sh10 sembilan shot dialog dialog_index 0-8 urut, sh11 semar_masuk tanpa dialog sfx Lo le lo le, sh12 gunungan_tutup tanpa dialog.
+Tanpa gara-gara, flashback, kritik, petak_peta, blegegeg, kentut.
+Tokoh masuk disabet dari sisi kelir, DILARANG fade. Pose pola tokoh_pose.
+Gerak khas: Gareng pincang cekot, Petruk menunjuk tangan hidung kaku, Bagong nggleleng.
+Latar hanya token: kelir, warung, pohon, gunungan.
+Musik: talu, srepeg_nem, ladrang_manyura, tembang_penutup, ayak_manyura. Tanpa goro_goro.
+Setiap shot dialog isi tangan_memimpin dan tangan_pendamping, keprak minimal satu shot.
+Tokoh utama di tengah frame aman crop vertikal 9:16.
+Kembalikan HANYA JSON valid dengan field episode_id, judul, total_durasi_detik 51, laras slendro, shots berisi shot_id, pathet, beat, dialog_index, tokoh, pose, gerak, ekspresi, latar, kamera, gerak_kamera, musik, sfx, overlay, durasi_detik, tangan_memimpin, tangan_pendamping, keprak."""
+# PANGKAS SHOT PERKENALAN
+if a.mode == "perkenalan" and len(hasil.get("shots", [])) > 13:
+    shots_lama = hasil["shots"]; simpan = []
+    for i, sh in enumerate(shots_lama):
+        if i == 0 or i == len(shots_lama) - 1 or sh.get("dialog_index") is not None or sh.get("beat") == "semar_masuk":
+            simpan.append(sh)
+    terlihat = set(); bersih = []
+    for sh in simpan:
+        idx = sh.get("dialog_index")
+        if idx is not None:
+            if idx in terlihat: continue
+            terlihat.add(idx)
+        bersih.append(sh)
+    hasil["shots"] = bersih[:13]
+    for i, sh in enumerate(hasil["shots"], 1): sh["shot_id"] = f"sh{i:02d}"
+    print(f"Shot dipangkas {len(shots_lama)} -> {len(hasil['shots'])}")
+if a.mode == "perkenalan":
+    dialog_tmp = json.loads(naskah).get("dialog", [])
+    for sh in hasil.get("shots", []):
+        idx = sh.get("dialog_index")
+        if isinstance(idx, int) and 0 <= idx < len(dialog_tmp):
+            sh["durasi_detik"] = dialog_tmp[idx].get("durasi_detik", 5)
+        elif sh.get("beat") == "semar_masuk":
+            sh["durasi_detik"] = 3
+        else:
+            sh["durasi_detik"] = 2
+    hasil["total_durasi_detik"] = sum(sh.get("durasi_detik", 0) for sh in hasil.get("shots", []))
 (folder / "prompt_storyboard.md").write_text(prompt, encoding="utf-8")
 print("Prompt disimpan ke", folder / "prompt_storyboard.md")
 hasil=None; last_err=None
