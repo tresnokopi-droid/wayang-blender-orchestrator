@@ -1,1 +1,31 @@
-
+{
+  "episode_id": "p01",
+  "judul": "Warung Baru",
+  "mode": "perkenalan",
+  "tujuan": "Penonton baru tahu ini warung apa, siapa yang jaga, formatnya tanya-jawab. Tanpa fenomena, tanpa fakta ilmiah.",
+  "hook_bagong": "Wah, warung iki sing didol crita, dudu mung kopi!",
+  "isi_per_baris": [
+    "Gareng membuka warung, warung wis bukak, takon polos alon. Dilarang lha, dilarang nggih-nggih.",
+    "Petruk menjawab sok resmi bahasa warung. Dilarang data, prosedur, termometer.",
+    "Bagong hook: warung iki sing didol crita, dudu mung kopi.",
+    "Warga tamu pertama bertanya iki warung apa kok sing jaga Punakawan, memanggil Mas.",
+    "Gareng menjawab polos: warung kanggo takon, sing bingung mampir kene.",
+    "Petruk menegaskan format: ana sing aneh ing bumi, gawa mrene, dibahas bareng.",
+    "Bagong hook penutup ngajak mampir, tanpa benda tajam.",
+    "Semar satu baris manyura ngemong, boleh Lo le lo le, dilarang blegegeg dan kentut.",
+    "Mbok Waranggana tembang penutup satu larik menyebut warung bukak lan crita, sama persis dengan field tembang_penutup."
+  ],
+  "pakem": "Gareng sengau alon takon polos, cacat mata juling sikil pincang tangan cekot bukan kuping. Petruk lho/lha maksimal 2. Bagong nggleleng tanpa kuncung. Semar ayah memanggil le, kuncung hanya Semar. Adik memanggil kakak pakai nama, tidak pernah Kang.",
+  "koreografi": {
+    "solah": "Gareng pincang cekot, Petruk menunjuk tangan, Bagong nggleleng, Semar berat tangan di perut",
+    "masuk": "disabet dari sisi kelir, tanpa fade"
+  },
+  "musik": {
+    "pembuka": "talu",
+    "nem": "srepeg_nem",
+    "manyura": "ladrang_manyura",
+    "penutup": "tembang_penutup",
+    "tutup": "ayak_manyura",
+    "laras": "slendro"
+  }
+}
