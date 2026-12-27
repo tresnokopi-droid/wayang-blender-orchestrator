@@ -55,7 +55,7 @@ if not KEY:
 def panggil(path, data=None):
     req = urllib.request.Request(BASE + path, method="POST" if data else "GET",
         data=json.dumps(data).encode() if data else None,
-        headers={"xi-api-key": KEY, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+        headers={"xi-api-key": KEY, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             return r.read()
