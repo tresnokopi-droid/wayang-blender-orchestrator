@@ -1,7 +1,7 @@
 {
   "episode_id": "p01",
   "judul": "Warung Baru",
-  "total_durasi_detik": 55,
+  "total_durasi_detik": 65.08,
   "shots": [
     {
       "shot_id": "sh01",
@@ -24,7 +24,9 @@
       "durasi_detik": 3,
       "tangan_memimpin": "",
       "tangan_pendamping": "",
-      "keprak": "dhodhog"
+      "keprak": "dhodhog",
+      "durasi_audio_detik": null,
+      "jeda_napas_detik": 0
     },
     {
       "shot_id": "sh02",
@@ -48,10 +50,12 @@
       "musik": "ayak_nem",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 5,
+      "durasi_detik": 5.55,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": ""
+      "keprak": "",
+      "durasi_audio_detik": 4.75,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh03",
@@ -74,10 +78,12 @@
       "musik": "ayak_nem",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 5,
+      "durasi_detik": 6.52,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": ""
+      "keprak": "",
+      "durasi_audio_detik": 5.72,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh04",
@@ -99,10 +105,12 @@
       "musik": "srepeg_nem",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 5,
+      "durasi_detik": 8.11,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": "keprak"
+      "keprak": "keprak",
+      "durasi_audio_detik": 7.31,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh05",
@@ -126,10 +134,12 @@
       "musik": "ayak_nem",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 6,
+      "durasi_detik": 6.83,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": "keprak"
+      "keprak": "keprak",
+      "durasi_audio_detik": 6.03,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh06",
@@ -152,10 +162,12 @@
       "musik": "ayak_nem",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 5,
+      "durasi_detik": 5.32,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": ""
+      "keprak": "",
+      "durasi_audio_detik": 4.52,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh07",
@@ -178,10 +190,12 @@
       "musik": "srepeg_nem",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 6,
+      "durasi_detik": 6.05,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": ""
+      "keprak": "",
+      "durasi_audio_detik": 5.25,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh08",
@@ -203,10 +217,12 @@
       "musik": "srepeg_nem",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 5,
+      "durasi_detik": 7.72,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": "keprak"
+      "keprak": "keprak",
+      "durasi_audio_detik": 6.92,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh09",
@@ -234,7 +250,9 @@
       "durasi_detik": 3,
       "tangan_memimpin": "",
       "tangan_pendamping": "",
-      "keprak": "dhodhog"
+      "keprak": "dhodhog",
+      "durasi_audio_detik": null,
+      "jeda_napas_detik": 0
     },
     {
       "shot_id": "sh10",
@@ -259,10 +277,12 @@
       "musik": "ladrang_manyura",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 5,
+      "durasi_detik": 5.71,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": ""
+      "keprak": "",
+      "durasi_audio_detik": 4.91,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh11",
@@ -288,10 +308,12 @@
       "musik": "tembang_penutup",
       "sfx": "",
       "overlay": "",
-      "durasi_detik": 4,
+      "durasi_detik": 4.27,
       "tangan_memimpin": "tangan_kanan",
       "tangan_pendamping": "tangan_kiri",
-      "keprak": ""
+      "keprak": "",
+      "durasi_audio_detik": 3.47,
+      "jeda_napas_detik": 0.8
     },
     {
       "shot_id": "sh12",
@@ -314,7 +336,10 @@
       "durasi_detik": 3,
       "tangan_memimpin": "",
       "tangan_pendamping": "",
-      "keprak": "dhodhog"
+      "keprak": "dhodhog",
+      "durasi_audio_detik": null,
+      "jeda_napas_detik": 0
     }
-  ]
+  ],
+  "catatan_timing": "Durasi shot dialog = durasi TTS asli + jeda napas 0,8 detik (0,35 awal + 0,45 akhir). Shot tanpa dialog tetap: sh01 3, sh09 3, sh12 3."
 }
