@@ -1,0 +1,41 @@
+name: Suara Episode Warung Semar
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Episode id, contoh p01"
+        required: true
+        default: "p01"
+      mode:
+        description: "cek = hanya hitung, generate = buat mp3"
+        required: true
+        type: choice
+        options: [cek, generate]
+        default: cek
+permissions:
+  contents: write
+jobs:
+  suara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Jalankan run_suara
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ "${{ inputs.mode }}" = "cek" ]; then
+            python3 pipeline/scripts/run_suara.py --episode-id "${{ inputs.episode_id }}" --cek
+          else
+            python3 pipeline/scripts/run_suara.py --episode-id "${{ inputs.episode_id }}"
+          fi
+      - name: Commit audio
+        if: inputs.mode == 'generate'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add audio/
+          git diff --cached --quiet || git commit -m "Audio ${{ inputs.episode_id }} dari ElevenLabs"
+          git push
