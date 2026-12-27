@@ -28,6 +28,8 @@ jobs:
         run: |
           if [ "${{ inputs.mode }}" = "cek" ]; then
             python3 pipeline/scripts/run_suara.py --episode-id "${{ inputs.episode_id }}" --cek
+          elif [ "${{ inputs.mode }}" = "generate_ulang" ]; then
+            python3 pipeline/scripts/run_suara.py --episode-id "${{ inputs.episode_id }}" --ulang
           else
             python3 pipeline/scripts/run_suara.py --episode-id "${{ inputs.episode_id }}"
           fi
