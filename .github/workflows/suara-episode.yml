@@ -10,7 +10,7 @@ on:
         description: "cek = hanya hitung, generate = buat mp3"
         required: true
         type: choice
-        options: [cek, generate]
+        options: [cek, generate, generate_ulang]
         default: cek
 permissions:
   contents: write
@@ -34,7 +34,7 @@ jobs:
             python3 pipeline/scripts/run_suara.py --episode-id "${{ inputs.episode_id }}"
           fi
       - name: Commit audio
-        if: inputs.mode == 'generate'
+        if: inputs.mode == 'cek'
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
