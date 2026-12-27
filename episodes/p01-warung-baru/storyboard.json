@@ -1,0 +1,320 @@
+{
+  "episode_id": "p01",
+  "judul": "Warung Baru",
+  "total_durasi_detik": 55,
+  "shots": [
+    {
+      "shot_id": "sh01",
+      "pathet": "nem",
+      "beat": "gunungan_buka",
+      "dialog_index": null,
+      "tokoh": [],
+      "pose": "gunungan_terbuka",
+      "gerak": "gunungan disabet membuka, kelir warung muncul",
+      "ekspresi": "-",
+      "latar": [
+        "kelir",
+        "gunungan"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "zoom_out",
+      "musik": "talu",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 3,
+      "tangan_memimpin": "",
+      "tangan_pendamping": "",
+      "keprak": "dhodhog"
+    },
+    {
+      "shot_id": "sh02",
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "dialog_index": 0,
+      "tokoh": [
+        "Gareng",
+        "Petruk",
+        "Bagong"
+      ],
+      "pose": "gareng_menoleh",
+      "gerak": "Gareng depan meja kiri menoleh ke Petruk belakang meja, Bagong depan meja kanan",
+      "ekspresi": "takon polos",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "diam",
+      "musik": "ayak_nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": ""
+    },
+    {
+      "shot_id": "sh03",
+      "pathet": "nem",
+      "beat": "warung_normal",
+      "dialog_index": 1,
+      "tokoh": [
+        "Petruk",
+        "Gareng"
+      ],
+      "pose": "petruk_terbuka",
+      "gerak": "Petruk belakang meja tangan terbuka ke meja",
+      "ekspresi": "sok resmi",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "ayak_nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": ""
+    },
+    {
+      "shot_id": "sh04",
+      "pathet": "nem",
+      "beat": "hook",
+      "dialog_index": 2,
+      "tokoh": [
+        "Bagong"
+      ],
+      "pose": "bagong_buka",
+      "gerak": "Bagong depan meja tengah dua tangan buka lebar ke kamera",
+      "ekspresi": "ceplas-ceplos",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "zoom_in",
+      "musik": "srepeg_nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": "keprak"
+    },
+    {
+      "shot_id": "sh05",
+      "pathet": "nem",
+      "beat": "tamu",
+      "dialog_index": 3,
+      "tokoh": [
+        "Warga",
+        "Gareng",
+        "Petruk"
+      ],
+      "pose": "warga_masuk",
+      "gerak": "Warga disabet masuk dari sisi kanan kelir lalu ditancap, menangkup tangan",
+      "ekspresi": "sopan takon",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "pan_kiri",
+      "musik": "ayak_nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 6,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": "keprak"
+    },
+    {
+      "shot_id": "sh06",
+      "pathet": "nem",
+      "beat": "tanya",
+      "dialog_index": 4,
+      "tokoh": [
+        "Gareng",
+        "Warga"
+      ],
+      "pose": "gareng_mengajak",
+      "gerak": "Gareng depan meja kiri tangan mengajak Warga duduk",
+      "ekspresi": "polos",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "ayak_nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": ""
+    },
+    {
+      "shot_id": "sh07",
+      "pathet": "nem",
+      "beat": "tanya",
+      "dialog_index": 5,
+      "tokoh": [
+        "Petruk",
+        "Warga"
+      ],
+      "pose": "petruk_menunjuk",
+      "gerak": "Petruk belakang meja menunjuk ke atas lalu ke meja",
+      "ekspresi": "menegaskan",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "srepeg_nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 6,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": ""
+    },
+    {
+      "shot_id": "sh08",
+      "pathet": "nem",
+      "beat": "hook",
+      "dialog_index": 6,
+      "tokoh": [
+        "Bagong"
+      ],
+      "pose": "bagong_mengajak",
+      "gerak": "Bagong depan meja tengah dua tangan buka mengajak ke kamera",
+      "ekspresi": "nggleleng",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "close_up",
+      "gerak_kamera": "zoom_in",
+      "musik": "srepeg_nem",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": "keprak"
+    },
+    {
+      "shot_id": "sh09",
+      "pathet": "manyura",
+      "beat": "semar_masuk",
+      "dialog_index": null,
+      "tokoh": [
+        "Semar",
+        "Gareng",
+        "Petruk",
+        "Bagong"
+      ],
+      "pose": "semar_masuk",
+      "gerak": "Semar disabet masuk pelan dari sisi kiri kelir lalu ditancap di belakang meja tengah",
+      "ekspresi": "ngemong",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "pan_kanan",
+      "musik": "ada_ada",
+      "sfx": "Lo le lo le",
+      "overlay": "",
+      "durasi_detik": 3,
+      "tangan_memimpin": "",
+      "tangan_pendamping": "",
+      "keprak": "dhodhog"
+    },
+    {
+      "shot_id": "sh10",
+      "pathet": "manyura",
+      "beat": "semar",
+      "dialog_index": 7,
+      "tokoh": [
+        "Semar",
+        "Gareng",
+        "Petruk",
+        "Bagong"
+      ],
+      "pose": "semar_mengemong",
+      "gerak": "Semar belakang meja tengah dua tangan terbuka mengemong tiga anak di sisi meja",
+      "ekspresi": "ati bungah",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "medium",
+      "gerak_kamera": "diam",
+      "musik": "ladrang_manyura",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 5,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": ""
+    },
+    {
+      "shot_id": "sh11",
+      "pathet": "manyura",
+      "beat": "penutup",
+      "dialog_index": 8,
+      "tokoh": [
+        "Gareng",
+        "Petruk",
+        "Bagong",
+        "Semar",
+        "Warga"
+      ],
+      "pose": "warung_terbuka",
+      "gerak": "semua tokoh diam di warung menghadap kamera",
+      "ekspresi": "bungah",
+      "latar": [
+        "kelir",
+        "warung"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "zoom_out",
+      "musik": "tembang_penutup",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 4,
+      "tangan_memimpin": "tangan_kanan",
+      "tangan_pendamping": "tangan_kiri",
+      "keprak": ""
+    },
+    {
+      "shot_id": "sh12",
+      "pathet": "manyura",
+      "beat": "gunungan_tutup",
+      "dialog_index": null,
+      "tokoh": [],
+      "pose": "gunungan_tertutup",
+      "gerak": "gunungan disabet menutup kelir",
+      "ekspresi": "-",
+      "latar": [
+        "kelir",
+        "gunungan"
+      ],
+      "kamera": "wide",
+      "gerak_kamera": "diam",
+      "musik": "ayak_manyura",
+      "sfx": "",
+      "overlay": "",
+      "durasi_detik": 3,
+      "tangan_memimpin": "",
+      "tangan_pendamping": "",
+      "keprak": "dhodhog"
+    }
+  ]
+}
