@@ -1,0 +1,9 @@
+{
+  "reaksi_ketawa_kecil": {"file": "reaksi_ketawa_kecil.mp3", "durasi_detik": 2.5, "loop": false},
+  "reaksi_ketawa_besar": {"file": "reaksi_ketawa_besar.mp3", "durasi_detik": 3.5, "loop": false},
+  "reaksi_tepuk_tangan": {"file": "reaksi_tepuk_tangan.mp3", "durasi_detik": 3, "loop": false},
+  "reaksi_gumaman_kaget": {"file": "reaksi_gumaman_kaget.mp3", "durasi_detik": 2, "loop": false},
+  "reaksi_gumaman_setuju": {"file": "reaksi_gumaman_setuju.mp3", "durasi_detik": 2.5, "loop": false},
+  "reaksi_sorak": {"file": "reaksi_sorak.mp3", "durasi_detik": 3, "loop": false},
+  "warung_ambience_pagi": {"file": "warung_ambience_pagi.mp3", "durasi_detik": 10, "loop": true}
+}
