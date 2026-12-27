@@ -4,7 +4,7 @@ Counter:
 
 ## pathet_nem
 
-- **Gareng** *(ngoko, warung_normal, 5d)*: Nggih, nggih... lha warung anyar iki wis siap, Petruk?
+- **Gareng** *(ngoko, warung_normal, 5d)*: lha warung anyar iki wis siap, Petruk?
 - **Petruk** *(krama pura-pura, warung_normal, 5d)*: Lho, lha miturut prosedur operasional standar, kabeh wis beres, Gareng.
 - **Bagong** *(ngoko, hook, 5d)*: Wah, meja kursi anyar kabeh, iso nggo turu iki!
 - **Warga** *(krama pura-pura, tamu, 6d)*: Nyuwun sewu Mas, kula pesen wedang teh rong gelas.
