@@ -4,7 +4,7 @@
   "total_durasi_detik": 46,
   "counter": "",
   "parikan": "",
-  "tembang_penutup": "Mineb lawang, warung katon padhang.",
+  "tembang_penutup": "Warung wis bukak, crita wiwit kababar.",
   "petak_peta": 0,
   "dialog": [
     {
@@ -12,15 +12,15 @@
       "beat": "warung_normal",
       "tokoh": "Gareng",
       "register": "ngoko",
-      "dialog": "Nggih, nggih... lha warung anyar iki wis siap, Petruk?",
+      "dialog": "Warung wis bukak esuk iki... Petruk, wis siap tenan ta?",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "warung_normal",
       "tokoh": "Petruk",
-      "register": "krama pura-pura",
-      "dialog": "Lho, lha miturut prosedur operasional standar, kabeh wis beres, Gareng.",
+      "register": "ngoko",
+      "dialog": "Lho, wis beres kabeh, Gareng. Meja wis resik, banyu wis umob.",
       "durasi_detik": 5
     },
     {
@@ -28,15 +28,15 @@
       "beat": "hook",
       "tokoh": "Bagong",
       "register": "ngoko",
-      "dialog": "Wah, meja kursi anyar kabeh, iso nggo turu iki!",
+      "dialog": "Aja salah, iki dudu warung biasa! Sing didol neng kene crita, dudu mung kopi!",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "tamu",
       "tokoh": "Warga",
-      "register": "krama pura-pura",
-      "dialog": "Nyuwun sewu Mas, kula pesen wedang teh rong gelas.",
+      "register": "krama",
+      "dialog": "Nyuwun sewu Mas, iki warung apa ta, kok sing jaga Punakawan?",
       "durasi_detik": 6
     },
     {
@@ -44,15 +44,15 @@
       "beat": "tanya",
       "tokoh": "Gareng",
       "register": "ngoko",
-      "dialog": "Lha, lha tamu sepisanan iki nggawa pesenan apa, Bagong?",
+      "dialog": "Iki warung kanggo takon. Sing bingung, mampir kene wae.",
       "durasi_detik": 5
     },
     {
       "pathet": "nem",
       "beat": "tanya",
       "tokoh": "Petruk",
-      "register": "Indonesia",
-      "dialog": "Lha wong mung teh panas, kok mbok takokne sing aneh-aneh, Gareng.",
+      "register": "ngoko",
+      "dialog": "Lha ana sing aneh ing bumi, gawa mrene, dibahas bareng-bareng.",
       "durasi_detik": 6
     },
     {
@@ -60,15 +60,15 @@
       "beat": "hook",
       "tokoh": "Bagong",
       "register": "ngoko",
-      "dialog": "Hore, warunge wis bukak, iso mangan gratis!",
+      "dialog": "Wis, mampir wae! Takon apa wae oleh, sing penting wani crita!",
       "durasi_detik": 5
     },
     {
       "pathet": "manyura",
       "beat": "semar",
       "tokoh": "Semar",
-      "register": "ngoko alus",
-      "dialog": "Le, tampanana kabeh tamu kanthi ati tulus.",
+      "register": "ngoko",
+      "dialog": "Lo le lo le... le, nampani sedulur kabeh kanthi ati bungah.",
       "durasi_detik": 5
     },
     {
@@ -76,7 +76,7 @@
       "beat": "penutup",
       "tokoh": "Mbok Waranggana",
       "register": "krama",
-      "dialog": "Tancep kayon, warung resmi kabuka.",
+      "dialog": "Warung wis bukak, crita wiwit kababar.",
       "durasi_detik": 4
     }
   ],
