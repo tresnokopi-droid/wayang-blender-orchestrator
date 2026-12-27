@@ -70,9 +70,12 @@ if sisa < total_karakter:
 voices = json.loads(panggil("/voices")).get("voices", [])
 peta = {}
 for tokoh in {t for _, t, _, _ in baris}:
-    cocok = [v for v in voices if tokoh.lower() in v.get("name", "").lower()]
+    PILIHAN = {"Semar": "semar v1"}
+    target = PILIHAN.get(tokoh, tokoh)
+    cocok = [v for v in voices if v.get("name", "").lower() == target.lower()] or \
+            [v for v in voices if tokoh.lower() in v.get("name", "").lower()]
     if not cocok:
-        sys.exit(f"Suara {tokoh} tidak ketemu di My Voices. Nama suara harus mengandung nama tokoh.")
+        sys.exit(f"Suara {tokoh} tidak ketemu di My Voices.")
     peta[tokoh] = cocok[0]["voice_id"]
     print(f"OK {tokoh} -> {cocok[0]['name']}")
 keluar = ROOT / "audio" / a.episode_id
