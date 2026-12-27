@@ -87,7 +87,7 @@ for shot, tokoh, teks, nama in baris:
         print(f"lewati {nama} (sudah ada)"); dilewati += 1; continue
     st, si, sty, spd = SETTING.get(tokoh, (0.5, 0.8, 0.3, 1.0))
     audio = panggil(f"/text-to-speech/{peta[tokoh]}", {
-        "text": teks, "model_id": "eleven_multilingual_v2",
+        "text": teks, "model_id": "eleven_v4", "language_code": "jv",
         "voice_settings": {"stability": st, "similarity_boost": si, "style": sty,
                            "speed": spd, "use_speaker_boost": True}})
     tujuan.write_bytes(audio); dibuat += 1
