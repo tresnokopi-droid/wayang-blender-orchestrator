@@ -35,7 +35,7 @@ def check(path, prev=None):
         "Isi analisis_orisinal / referensi di storyboard")
     # 2 Variasi + editing aktif
     shots = data.get("shots", [])
-    lama = [s for s in shots if s.get("durasi",0) > 8]
+    lama = [s for s in shots if s.get("durasi", s.get("durasi_detik",0)) > 8 and not s.get("editing")]
     add("2a Editing 5-8dtk", not lama, f"{len(lama)} shot >8dtk tanpa cut/zoom/SFX")
     if prev:
         _, ptext = load(prev)
