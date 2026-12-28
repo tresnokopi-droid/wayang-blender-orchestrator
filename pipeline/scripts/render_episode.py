@@ -74,11 +74,19 @@ def main():
             "--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
         page = browser.new_page(viewport={"width": 540, "height": 960})
         page.on("console", lambda m: print("[browser]", m.text[:200]))
+        page.on("pageerror", lambda e: print("[pageerror]", str(e)[:500]))
+        page.on("requestfailed", lambda q: print("[gagal muat]", q.url[:160]))
+        page.on("response", lambda resp: print("[http", resp.status, "]", resp.url[:160])
+                if resp.status >= 400 else None)
         page.goto(f"http://127.0.0.1:{port}/{args.html_path}",
                   wait_until="networkidle", timeout=120_000)
         page.wait_for_function("window.__rigSiap===true", timeout=240_000)
 
         # --- PERIKSA KELENGKAPAN SEMUA TOKOH, termasuk Gareng & Bagong
+        isi = (root / args.html_path).read_text(errors="ignore")
+        print("HTML di repo:", len(isi), "byte, __laporanRig di teks:",
+              "__laporanRig" in isi, ", renderFramePada di teks:",
+              "renderFramePada" in isi)
         versi = page.evaluate(
             "[typeof window.__laporanRig, typeof window.renderFramePada]")
         if versi != ["function", "function"]:
