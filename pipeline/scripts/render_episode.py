@@ -9,8 +9,9 @@ Mesin lambat tidak mengubah hasil.
 import argparse, base64, functools, http.server, json, math, pathlib
 import socketserver, struct, subprocess, sys, threading, wave
 
-WAJIB = ["kepala", "badan", "kain", "kaki",
-         "lengan_atas", "lengan_bawah"]
+WAJIB = ["kepala", "badan", "kain", "kaki_kanan", "kaki_kiri",
+         "lengan_atas_kiri", "lengan_bawah_kiri",
+         "lengan_atas_kanan", "lengan_bawah_kanan"]
 
 def serve(root):
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
@@ -78,6 +79,26 @@ def main():
         page.on("requestfailed", lambda q: print("[gagal muat]", q.url[:160]))
         page.on("response", lambda resp: print("[http", resp.status, "]", resp.url[:160])
                 if resp.status >= 400 else None)
+        # Aset diambil dari checkout lokal, bukan CDN yang 403/503
+        def layani_lokal(route):
+            url = route.request.url
+            if "data.jsdelivr.com" in url:
+                berkas = [{"name": "/" + str(p.relative_to(root))}
+                          for p in root.rglob("*") if p.is_file()
+                          and ".git" not in p.parts]
+                route.fulfill(content_type="application/json",
+                              body=json.dumps({"files": berkas}))
+                return
+            rel = url.split("/main/", 1)[-1].split("?")[0]
+            lokal = root / rel
+            if lokal.exists():
+                route.fulfill(path=str(lokal))
+            else:
+                print("[aset tidak ada di repo]", rel)
+                route.fulfill(status=404, body="")
+        page.route("**raw.githubusercontent.com/**", layani_lokal)
+        page.route("**data.jsdelivr.com/**", layani_lokal)
+        page.route("**cdn.jsdelivr.net/gh/**", layani_lokal)
         page.goto(f"http://127.0.0.1:{port}/{args.html_path}",
                   wait_until="networkidle", timeout=120_000)
         page.wait_for_function("window.__rigSiap===true", timeout=240_000)
