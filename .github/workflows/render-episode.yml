@@ -1,0 +1,58 @@
+name: Render Episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "ID episode, contoh p01"
+        required: true
+        default: "p01"
+      html_path:
+        description: "Path file produksi HTML di repo"
+        required: true
+        default: "produksi/warung-produksi-p01.html"
+      durasi_detik:
+        description: "Perkiraan durasi render (detik), termasuk intro"
+        required: true
+        default: "75"
+      commit_hasil:
+        description: "Commit file video ke repo (selain artifact)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang Playwright + Chromium + ffmpeg
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Render episode (headless, tombol REKAM RENDER)
+        run: |
+          python pipeline/scripts/render_episode.py \
+            --episode-id "${{ inputs.episode_id }}" \
+            --html-path "${{ inputs.html_path }}" \
+            --durasi "${{ inputs.durasi_detik }}"
+      - name: Validasi hasil render
+        run: python pipeline/scripts/validate_render.py --episode-id "${{ inputs.episode_id }}"
+      - name: Upload artifact video
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.episode_id }}
+          path: episodes/${{ inputs.episode_id }}/render/
+          retention-days: 30
+      - name: Commit hasil (opsional)
+        if: ${{ inputs.commit_hasil }}
+        run: |
+          git config user.name "warung-semar-bot"
+          git config user.email "bot@warung-semar.local"
+          git add episodes/${{ inputs.episode_id }}/render/
+          git diff --cached --quiet || git commit -m "render ${{ inputs.episode_id }}"
+          git push
