@@ -1,0 +1,122 @@
+{
+  "episode_id": "p02",
+  "judul": "Warung Semar Ganti Ratu",
+  "musim": "musim1-bagong-njaga-warung",
+  "total_durasi_detik": 52,
+  "counter": "",
+  "parikan": "",
+  "tembang_penutup": "",
+  "petak_peta": 0,
+  "dialog": [
+    {
+      "pathet": "nem",
+      "beat": "hook",
+      "tokoh": "Bagong",
+      "register": "ngoko",
+      "dialog": "Mulai dina iki, warung iki takprentah dhewe!",
+      "durasi_detik": 4
+    },
+    {
+      "pathet": "nem",
+      "beat": "tanya",
+      "tokoh": "Gareng",
+      "register": "ngoko",
+      "dialog": "Lho, Bapak nang ndi?",
+      "durasi_detik": 3
+    },
+    {
+      "pathet": "nem",
+      "beat": "flashback",
+      "tokoh": "Semar",
+      "register": "ngoko",
+      "dialog": "Lo le lo le... aku kulakan crita dhisik.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "flashback",
+      "tokoh": "Semar",
+      "register": "ngoko",
+      "dialog": "Warung taktitipke sing paling wani crita.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "nem",
+      "beat": "tanya",
+      "tokoh": "Petruk",
+      "register": "ngoko",
+      "dialog": "Sing paling wani crita... Bagong?",
+      "durasi_detik": 4
+    },
+    {
+      "pathet": "sanga",
+      "beat": "hook",
+      "tokoh": "Bagong",
+      "register": "ngoko",
+      "dialog": "Krungu dhewe ta? Aku sing dipilih!",
+      "durasi_detik": 4
+    },
+    {
+      "pathet": "sanga",
+      "beat": "aturan",
+      "tokoh": "Bagong",
+      "register": "ngoko",
+      "dialog": "Aturan siji! Sing arep kopi, kudu ngundang Baginda dhisik!",
+      "durasi_detik": 6
+    },
+    {
+      "pathet": "sanga",
+      "beat": "reaksi",
+      "tokoh": "Gareng",
+      "register": "ngoko",
+      "dialog": "Baginda... kopine siji.",
+      "durasi_detik": 4
+    },
+    {
+      "pathet": "sanga",
+      "beat": "hook",
+      "tokoh": "Bagong",
+      "register": "ngoko",
+      "dialog": "Nah! Ngono kuwi rakyat sing apik!",
+      "durasi_detik": 4
+    },
+    {
+      "pathet": "sanga",
+      "beat": "reaksi",
+      "tokoh": "Petruk",
+      "register": "ngoko",
+      "dialog": "Aku njaluk kopi, Bagong. Ora nganggo Baginda.",
+      "durasi_detik": 5
+    },
+    {
+      "pathet": "sanga",
+      "beat": "konflik",
+      "tokoh": "Bagong",
+      "register": "ngoko",
+      "dialog": "Lho, iki pembangkangan!",
+      "durasi_detik": 3
+    },
+    {
+      "pathet": "manyura",
+      "beat": "tamu",
+      "tokoh": "Warga",
+      "register": "krama",
+      "dialog": "Baginda, kopine siji, utang dhisik nggih?",
+      "durasi_detik": 5
+    }
+  ],
+  "mode": "musim",
+  "format_output": [
+    {
+      "jenis": "short",
+      "rasio": "9:16"
+    }
+  ],
+  "catatan_produksi": [
+    "sh01 hook Bagong di kursi Semar, close-up DOF",
+    "sh03-sh04 flashback tint hangat, Semar di pintu bawa tas",
+    "aset baru: tas Semar, papan aturan 1",
+    "musik berhenti mendadak di kata utang sh12",
+    "sabet Bagong mantul terbesar sh09, berhenti total sh12"
+  ]
+}
