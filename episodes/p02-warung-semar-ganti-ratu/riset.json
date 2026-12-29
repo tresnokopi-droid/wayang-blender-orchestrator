@@ -1,0 +1,64 @@
+{
+  "episode_id": "p02",
+  "judul": "Warung Semar Ganti Ratu",
+  "mode": "musim",
+  "musim": "musim1-bagong-njaga-warung",
+  "fakta_inti": "Semar kulakan crita warga biasa, warung dititipkan ke Bagong yang paling wani crita, Bagong menafsirkan titipan sebagai tahta dan membuat aturan pertama: sing arep kopi kudu ngundang Baginda dhisik.",
+  "sumber": [
+    "docs/musim-01-outline.md: premis Bagong Njaga Warung, pola surat Semar dan papan aturan",
+    "P01 Warung Baru: hook sing didol crita, dudu mung kopi, punchline Bagong paling wani crita",
+    "Pola kejadian aktual Indonesia: titipan jabatan sementara ditafsirkan sebagai kuasa penuh, aturan simbolik dibuat sebelum kerja nyata"
+  ],
+  "crita_warga": "Warga biasa yang dititipi menjaga lapak tetangganya sehari, lalu membuat aturan panggilan hormat untuk pembeli, aturan pertamanya langsung dilanggar orang terdekat dan pembeli pertama justru datang mau utang.",
+  "mitos_awal": "Dititipi warung sama dengan diangkat jadi ratu.",
+  "kritik_sosial": "Kuasa kecil yang baru didapat sering dipakai dulu untuk minta dihormati, bukan untuk melayani.",
+  "parikan_awal": "Ngombe kopi neng pinggir dalan, Baginda teka rakyat kelangan.",
+  "hook_bagong": "Warung iki takprentah dhewe!",
+  "petak_peta": 0,
+  "koreografi": {
+    "masuk_keluar": "Bagong sudah ditancap di kursi Semar saat gunungan buka, hook dulu sebab kemudian. Flashback Semar disabet masuk dari kiri bawa tas, ditancap di pintu, keluar lagi ke kiri. Warga masuk dari kanan di shot terakhir, tanpa fade.",
+    "dua_tangan": "Bagong dua tangan membuka lebar saat mengaku ratu, tangan kanan menunjuk papan aturan, tangan kiri di pinggang. Semar tangan kanan memimpin menunjuk Bagong, tangan kiri memegang tas di perut. Petruk tangan kanan menolak santai, tangan kiri tetap melayani meja.",
+    "solah": {
+      "Gareng": "Pincang cekot, menoleh bingung, mencoba memanggil Baginda setengah hati, kepala miring.",
+      "Petruk": "Tegak lincah, hidung panjang kaku ikut kepala, menolak aturan tanpa berhenti kerja.",
+      "Bagong": "Nggleleng mantul paling besar saat dipanggil Baginda, berhenti total saat dengar kata utang. Tanpa kuncung.",
+      "Semar": "Berat pelan, tangan di perut, hanya dua shot flashback, lo le lo le tanpa blegegeg."
+    },
+    "gara_gara": "Tidak ada gara-gara penuh, hanya keprak kaget saat Petruk menolak dan hening satu ketuk saat Warga menyebut utang.",
+    "keprak_dhodhog": [
+      "dhodhog gunungan buka",
+      "keprak Bagong mengaku ratu",
+      "keprak Petruk menolak aturan",
+      "hening sebelum gunungan tutup"
+    ],
+    "momen_khas": [
+      "Bagong duduk di kursi Semar kaki naik",
+      "papan aturan pertama dipasang",
+      "Bagong membeku dengar kata utang"
+    ]
+  },
+  "musik": {
+    "laras": "slendro, meneruskan P01 supaya transisi musim terasa satu warung",
+    "pembuka": "talu pendek lalu srepeg nem langsung ke hook Bagong",
+    "nem": "ayak-ayak nem untuk flashback Semar pamit, suasana hangat",
+    "goro_goro": "penanda sanga pendek saat Bagong memasang papan aturan",
+    "sanga": "srepeg sanga ringan babak Baginda, ada-ada pendek saat Petruk menolak",
+    "manyura": "ladrang manyura tipis saat Warga masuk, berhenti mendadak di kata utang",
+    "penutup": "ayak-ayak manyura saat gunungan tutup, menggantung ke P03",
+    "sulukan": [
+      "pathetan nem sebelum flashback",
+      "pathetan sanga sebelum aturan pertama"
+    ],
+    "sfx": [
+      "keprak",
+      "dhodhog",
+      "papan kayu dipasang",
+      "hening satu ketuk"
+    ]
+  },
+  "pakem": "Gareng sengau alon takon polos, pincang cekot. Petruk lho/lha maksimal 2. Bagong nggleleng tanpa kuncung. Semar ayah memanggil le, kuncung hanya Semar, lo le lo le tidak digabung blegegeg. Adik memanggil kakak pakai nama, tidak pernah Kang.",
+  "aset_baru": [
+    "tas Semar",
+    "papan aturan 1"
+  ]
+}
