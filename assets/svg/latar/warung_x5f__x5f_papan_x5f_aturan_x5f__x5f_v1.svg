@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+<defs><linearGradient id="kayu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a67c52"/><stop offset=".5" stop-color="#8a5a33"/><stop offset="1" stop-color="#6b4226"/></linearGradient></defs>
+<rect x="285" y="0" width="30" height="70" fill="#5d3a1e"/>
+<g stroke="#3d2412" stroke-width="6">
+<rect x="40" y="60" width="520" height="110" rx="14" fill="url(#kayu)"/>
+<rect x="40" y="175" width="520" height="110" rx="14" fill="url(#kayu)"/>
+<rect x="40" y="290" width="520" height="110" rx="14" fill="url(#kayu)"/>
+</g>
+<g stroke="#5d3a1e" stroke-width="3" opacity=".55" fill="none">
+<path d="M60 105 Q300 90 540 108"/><path d="M60 230 Q300 215 540 232"/><path d="M60 345 Q300 330 540 348"/>
+</g>
+<g fill="#2b1a0c"><circle cx="70" cy="85" r="8"/><circle cx="530" cy="85" r="8"/><circle cx="70" cy="375" r="8"/><circle cx="530" cy="375" r="8"/></g>
+<g font-family="Georgia,serif" font-weight="bold" text-anchor="middle" fill="#f5f0e6" stroke="#2b1a0c" stroke-width="1.5">
+<text x="300" y="138" font-size="62" letter-spacing="4">ATURAN 1</text>
+<text x="300" y="248" font-size="44">SING AREP KOPI</text>
+<text x="300" y="362" font-size="44">NGUNDANG BAGINDA</text>
+</g></svg>
