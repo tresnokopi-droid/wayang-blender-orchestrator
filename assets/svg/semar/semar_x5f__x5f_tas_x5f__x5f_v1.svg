@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520">
+<defs><pattern id="anyam" width="36" height="36" patternUnits="userSpaceOnUse">
+<rect width="36" height="36" fill="#c9a227"/><rect width="18" height="18" fill="#a67c52"/><rect x="18" y="18" width="18" height="18" fill="#a67c52"/>
+</pattern></defs>
+<path d="M120 150 Q210 10 300 150" fill="none" stroke="#5d3a1e" stroke-width="22" stroke-linecap="round"/>
+<path d="M70 170 L350 170 L385 470 Q210 515 35 470 Z" fill="url(#anyam)" stroke="#3d2412" stroke-width="7"/>
+<rect x="55" y="150" width="310" height="55" rx="18" fill="#8a5a33" stroke="#3d2412" stroke-width="6"/>
+<path d="M55 300 L368 300" stroke="#6b4226" stroke-width="14"/>
+<g stroke="#3d2412" stroke-width="5" fill="#f5f0e6">
+<rect x="150" y="95" width="120" height="80" rx="8" transform="rotate(-8 210 135)"/>
+</g>
+<g stroke="#8a5a33" stroke-width="4"><path d="M170 120 L245 108"/><path d="M172 142 L248 130"/><path d="M175 162 L235 152"/></g>
+<circle cx="210" cy="300" r="20" fill="#c9a227" stroke="#3d2412" stroke-width="5"/>
+</svg>
