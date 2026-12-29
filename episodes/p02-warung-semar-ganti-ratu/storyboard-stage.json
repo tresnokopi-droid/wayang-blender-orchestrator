@@ -1,0 +1,728 @@
+{
+ "episode": "p02-warung-semar-ganti-ratu",
+ "shots": [
+  {
+   "shot_id": "sh01",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": null,
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "wide",
+    "dof": false
+   },
+   "overlay": null,
+   "pose": "ngobrol",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh02",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "bagong",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": "WARUNG GANTI RATU?",
+   "pose": "nggleleng",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh03",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "gareng",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": null,
+   "pose": "ngobrol",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh04",
+   "tokoh_tampil": [
+    "semar"
+   ],
+   "pembicara": "semar",
+   "posisi": {
+    "semar": {
+     "x": -4.7,
+     "z": -1.7,
+     "hadap": "kanan"
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "semar__tas__v1.svg",
+     "x": -3.78,
+     "y": 1.5,
+     "z": -0.55,
+     "lebar": 0.18,
+     "tampil_dari": "sh04"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": "KULAKAN CRITA",
+   "pose": "mimpin",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh05",
+   "tokoh_tampil": [
+    "semar"
+   ],
+   "pembicara": "semar",
+   "posisi": {
+    "semar": {
+     "x": -4.7,
+     "z": -1.7,
+     "hadap": "kanan"
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "semar__tas__v1.svg",
+     "x": -3.78,
+     "y": 1.5,
+     "z": -0.55,
+     "lebar": 0.18,
+     "tampil_dari": "sh04"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": null,
+   "pose": "mimpin",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh06",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "petruk",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": null,
+   "pose": "nunjuk",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh07",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "bagong",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": "AKU SING DIPILIH!",
+   "pose": "nggleleng",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh08",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "bagong",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "warung__papan_aturan__v1.svg",
+     "x": 2.1,
+     "y": 3.15,
+     "z": -2.3,
+     "lebar": 1.7,
+     "tampil_dari": "sh08"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": "ATURAN 1",
+   "pose": "nggleleng",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh09",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "gareng",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "warung__papan_aturan__v1.svg",
+     "x": 2.1,
+     "y": 3.15,
+     "z": -2.3,
+     "lebar": 1.7,
+     "tampil_dari": "sh08"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": null,
+   "pose": "ngobrol",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh10",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "bagong",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "warung__papan_aturan__v1.svg",
+     "x": 2.1,
+     "y": 3.15,
+     "z": -2.3,
+     "lebar": 1.7,
+     "tampil_dari": "sh08"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": "BAGINDA!",
+   "pose": "nggleleng",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh11",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "petruk",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "warung__papan_aturan__v1.svg",
+     "x": 2.1,
+     "y": 3.15,
+     "z": -2.3,
+     "lebar": 1.7,
+     "tampil_dari": "sh08"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": null,
+   "pose": "nunjuk",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh12",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong"
+   ],
+   "pembicara": "bagong",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "warung__papan_aturan__v1.svg",
+     "x": 2.1,
+     "y": 3.15,
+     "z": -2.3,
+     "lebar": 1.7,
+     "tampil_dari": "sh08"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "close_up",
+    "dof": true
+   },
+   "overlay": "PEMBANGKANGAN!",
+   "pose": "nggleleng",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh13",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong",
+    "warga"
+   ],
+   "pembicara": "warga",
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    },
+    "warga": {
+     "x": 5.6,
+     "z": 3.2,
+     "hadap": "kiri"
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "warung__papan_aturan__v1.svg",
+     "x": 2.1,
+     "y": 3.15,
+     "z": -2.3,
+     "lebar": 1.7,
+     "tampil_dari": "sh08"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "medium",
+    "dof": true
+   },
+   "overlay": "UTANG?",
+   "pose": "ngobrol",
+   "sfx": []
+  },
+  {
+   "shot_id": "sh14",
+   "tokoh_tampil": [
+    "gareng",
+    "petruk",
+    "bagong",
+    "warga"
+   ],
+   "pembicara": null,
+   "posisi": {
+    "gareng": {
+     "x": -2.1,
+     "z": 2.9,
+     "hadap": "kanan"
+    },
+    "petruk": {
+     "x": 0.7,
+     "z": -1.7,
+     "hadap": "kiri"
+    },
+    "bagong": {
+     "x": 3.7,
+     "z": 3.0,
+     "hadap": "kiri",
+     "duduk": "kursi_semar",
+     "turun_badan": 0.75
+    },
+    "warga": {
+     "x": 5.6,
+     "z": 3.2,
+     "hadap": "kiri"
+    }
+   },
+   "properti": [
+    {
+     "nama": "kursi_semar",
+     "x": 3.55,
+     "z": 3.05,
+     "tampil_dari": "sh01"
+    }
+   ],
+   "aset": [
+    {
+     "file": "warung__papan_aturan__v1.svg",
+     "x": 2.1,
+     "y": 3.15,
+     "z": -2.3,
+     "lebar": 1.7,
+     "tampil_dari": "sh08"
+    }
+   ],
+   "kamera": {
+    "awal": "tengah_blocking",
+    "akhir": "pembicara",
+    "transisi_detik": 0.9,
+    "jenis": "wide",
+    "dof": false
+   },
+   "overlay": null,
+   "pose": "ngobrol",
+   "sfx": []
+  }
+ ]
+}
