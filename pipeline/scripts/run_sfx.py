@@ -6,7 +6,7 @@ Butuh env ELEVENLABS_API_KEY.
 import os, sys, urllib.request, json
 
 API = "https://api.elevenlabs.io/v1/sound-generation"
-OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "sfx")
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "sfx")
 
 SFX = {
     "gunungan_buka.mp3": (2.0, False, "Traditional Javanese wayang kulit performance opening, a large leather puppet being swept swiftly across the screen, deep whoosh of stiff buffalo leather, single soft gong resonance at the end, no music, no voices"),
