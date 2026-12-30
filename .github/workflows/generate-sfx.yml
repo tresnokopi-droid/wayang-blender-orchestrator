@@ -2,6 +2,10 @@ name: Generate SFX
 on:
   workflow_dispatch:
     inputs:
+      file:
+        description: "Generate ulang satu file saja, contoh gunungan_tutup.mp3 (kosongkan untuk semua)"
+        type: string
+        default: ""
       paksa:
         description: "Generate ulang semua, termasuk yang sudah ada"
         type: boolean
@@ -19,7 +23,7 @@ jobs:
       - name: Generate SFX ElevenLabs
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: python pipeline/scripts/run_sfx.py ${{ inputs.paksa && '--paksa' || '' }}
+        run: python pipeline/scripts/run_sfx.py ${{ inputs.file }} ${{ inputs.paksa && '--paksa' || '' }}
       - name: Commit hasil ke assets/sfx
         run: |
           git config user.name "github-actions[bot]"
