@@ -16,7 +16,7 @@ SFX = {
     "kursi_bagong.mp3": (2.0, False, "Heavy wooden chair creaking under weight as someone sits down proudly, old teak wood groaning, comedic timing, no music, no voices"),
     "sabet_transisi.mp3": (1.0, False, "Single swift whoosh of a wayang kulit leather puppet sweeping through air, dry leather flutter, very short, no music, no voices"),
     "langkah_warga.mp3": (3.0, False, "Bare feet in sandals walking slowly on packed dirt floor entering a small stall, soft shuffling steps approaching, no music, no voices"),
-    "gunungan_tutup.mp3": (2.0, False, "Traditional Javanese wayang kulit closing, leather puppet swept slowly across screen, deep soft gong fading out, calm ending, no music, no voices"),
+    "gunungan_tutup.mp3": (2.0, False, "Traditional Javanese wayang kulit closing, a large stiff leather puppet swept slowly through air, dry leather flutter and soft whoosh only, ending with one very deep low bronze gong boom that fades slowly, low pitch, no whistle, no train sound, no high pitched tone, no music, no voices"),
     "kentongan.mp3": (2.0, False, "Javanese wooden slit drum kentongan struck three times, hollow bamboo tok tok tok, village announcement signal, no music, no voices"),
     "reaksi_tawa_warung.mp3": (3.0, False, "Small group of Indonesian villagers laughing warmly at a joke in a coffee stall, a few people chuckling, one or two light hand claps, natural and restrained, not a TV laugh track, no music, no speech"),
 }
@@ -27,9 +27,12 @@ def main():
         sys.exit("ELEVENLABS_API_KEY belum diset")
     os.makedirs(OUT, exist_ok=True)
     paksa = "--paksa" in sys.argv
+    hanya = [a for a in sys.argv[1:] if a.endswith(".mp3")]
     for nama, (durasi, loop, prompt) in SFX.items():
         tujuan = os.path.join(OUT, nama)
-        if os.path.exists(tujuan) and not paksa:
+        if hanya and nama not in hanya:
+            continue
+        if os.path.exists(tujuan) and not paksa and nama not in hanya:
             print(f"lewati {nama} (sudah ada)")
             continue
         body = json.dumps({"text": prompt, "duration_seconds": durasi,
