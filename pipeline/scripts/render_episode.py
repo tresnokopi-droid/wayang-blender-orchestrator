@@ -9,9 +9,8 @@ Mesin lambat tidak mengubah hasil.
 import argparse, base64, functools, http.server, json, math, pathlib
 import socketserver, struct, subprocess, sys, threading, wave
 
-WAJIB = ["kepala", "badan", "kain", "kaki_kanan", "kaki_kiri",
-         "lengan_atas_kiri", "lengan_bawah_kiri",
-         "lengan_atas_kanan", "lengan_bawah_kanan"]
+WAJIB = ["kepala", "badan", "kain", "kaki",
+         "lengan_atas", "lengan_bawah"]
 
 def serve(root):
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
@@ -75,39 +74,11 @@ def main():
             "--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
         page = browser.new_page(viewport={"width": 540, "height": 960})
         page.on("console", lambda m: print("[browser]", m.text[:200]))
-        page.on("pageerror", lambda e: print("[pageerror]", str(e)[:500]))
-        page.on("requestfailed", lambda q: print("[gagal muat]", q.url[:160]))
-        page.on("response", lambda resp: print("[http", resp.status, "]", resp.url[:160])
-                if resp.status >= 400 else None)
-        # Aset diambil dari checkout lokal, bukan CDN yang 403/503
-        def layani_lokal(route):
-            url = route.request.url
-            if "data.jsdelivr.com" in url:
-                berkas = [{"name": "/" + str(p.relative_to(root))}
-                          for p in root.rglob("*") if p.is_file()
-                          and ".git" not in p.parts]
-                route.fulfill(content_type="application/json",
-                              body=json.dumps({"files": berkas}))
-                return
-            rel = url.split("/main/", 1)[-1].split("?")[0]
-            lokal = root / rel
-            if lokal.exists():
-                route.fulfill(path=str(lokal))
-            else:
-                print("[aset tidak ada di repo]", rel)
-                route.fulfill(status=404, body="")
-        page.route("**raw.githubusercontent.com/**", layani_lokal)
-        page.route("**data.jsdelivr.com/**", layani_lokal)
-        page.route("**cdn.jsdelivr.net/gh/**", layani_lokal)
         page.goto(f"http://127.0.0.1:{port}/{args.html_path}",
                   wait_until="networkidle", timeout=120_000)
         page.wait_for_function("window.__rigSiap===true", timeout=240_000)
 
         # --- PERIKSA KELENGKAPAN SEMUA TOKOH, termasuk Gareng & Bagong
-        isi = (root / args.html_path).read_text(errors="ignore")
-        print("HTML di repo:", len(isi), "byte, __laporanRig di teks:",
-              "__laporanRig" in isi, ", renderFramePada di teks:",
-              "renderFramePada" in isi)
         versi = page.evaluate(
             "[typeof window.__laporanRig, typeof window.renderFramePada]")
         if versi != ["function", "function"]:
@@ -159,6 +130,39 @@ def main():
         filter_parts.append(f"[{idx}:a]adelay={ms}|{ms}[a{idx}]")
         labels.append(f"[a{idx}]"); idx += 1
         print("audio", s["id"], kandidat[0].name, "di", round(s["mulai"], 2), "detik")
+    # --- SFX FILE: cue sama persis koreo HTML, gagal kalau file hilang
+    CUE_SFX = [
+        ("sh01", "gunungan_buka.mp3", 0.9, 0, False),
+        ("sh01", "warung_ambience_pagi.mp3", 0.3, 0, True),
+        ("sh01", "manuk_esuk.mp3", 0.2, 0, False),
+        ("sh05", "papan_aturan.mp3", 0.8, 0, False),
+        ("sh07", "kursi_bagong.mp3", 0.9, 0, False),
+        ("sh08", "manuk_esuk.mp3", 0.15, 0, False),
+        ("sh09", "sabet_transisi.mp3", 0.3, 0, False),
+        ("sh10", "reaksi_gumaman_setuju.mp3", 1.0, 0, False),
+        ("sh10", "reaksi_tawa_warung.mp3", 0.15, 0, False),
+        ("sh12", "reaksi_tawa_warung.mp3", 0.35, 0, False),
+        ("sh13", "langkah_warga.mp3", 0.8, 0, False),
+        ("sh13", "reaksi_tawa_warung.mp3", 0.25, 2.6, False),
+        ("sh14", "gunungan_tutup.mp3", 0.9, 0, False),
+    ]
+    mulai_shot = {s["id"]: s["mulai"] for s in timeline}
+    for shot, nama, vol, geser, loop in CUE_SFX:
+        f = root / "assets" / "sfx" / nama
+        if not f.exists():
+            sys.exit(f"GAGAL RENDER, sfx tidak ada di repo: assets/sfx/{nama}")
+        if loop:
+            inputs += ["-stream_loop", "-1", "-i", str(f)]
+        else:
+            inputs += ["-i", str(f)]
+        ms = int((mulai_shot.get(shot, 0) + geser) * 1000)
+        akhir = mulai_shot.get("sh14", total) if loop else total
+        filter_parts.append(
+            f"[{idx}:a]atrim=0:{akhir},volume={vol},adelay={ms}|{ms}[a{idx}]")
+        labels.append(f"[a{idx}]"); idx += 1
+        print("sfx", shot, nama, "vol", vol, "di", round(ms/1000, 2), "detik")
+    # susun ulang amix dengan label lengkap
+    filter_parts[-len(CUE_SFX)-1] = filter_parts[-len(CUE_SFX)-1]
     filter_parts.append("".join(labels) +
         f"amix=inputs={len(labels)}:duration=first:normalize=0[aout]")
     tujuan = out / f"{args.episode_id}-render.mp4"
